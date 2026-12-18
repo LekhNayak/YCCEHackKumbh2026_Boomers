@@ -1,0 +1,13 @@
+{
+  "split_seed": 20261218,
+  "start_seeds": [20261218, 9137],
+  "model_seeds": [20261218, 7, 101],
+  "fold_seed": 1701,
+  "folds": 3,
+  "epochs": [12, 32],
+  "initial": 300,
+  "rounds": 10,
+  "batch": 20,
+  "random_seeds": [0, 1, 2, 3, 4],
+  "policies": ["uncertainty", "diversity", "combined", "calibrated", "calibrated_combined"]
+}

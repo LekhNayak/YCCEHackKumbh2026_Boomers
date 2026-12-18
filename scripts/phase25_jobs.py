@@ -1,0 +1,119 @@
+"""Launch both CPU workers, or read their persisted status on demand. No notifications."""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = ROOT / "outputs" / "phase25"
+LINES = ("K562", "RPE1")
+
+
+def now():
+    return datetime.now(timezone.utc)
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8-sig")) if path.exists() else {}
+
+
+def write(path, data):
+    temp = path.with_suffix(".tmp")
+    temp.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    os.replace(temp, path)
+
+
+def age(job):
+    return (now() - datetime.fromisoformat(job["heartbeat"])).total_seconds()
+
+
+def status(folder):
+    info = read(folder / "job.json")
+    if not info:
+        raise SystemExit("No job file in the requested directory.")
+    if info["state"] == "running" and age(info) > 60:
+        info["state"] = "stale heartbeat, process state unknown"
+    info["heartbeat_age_sec"] = round(age(info))
+    info["workers"] = {line: read(folder / line / "status.json") for line in LINES}
+    print(json.dumps(info, indent=2))
+
+
+def memory_available_mb():
+    try:
+        import psutil
+        return int(psutil.virtual_memory().available / 2**20)
+    except ImportError:
+        return 0
+
+
+def supervise(folder, sequential=False):
+    path = folder / "job.json"
+    previous = read(path)
+    if previous.get("state") == "running" and age(previous) < 60:
+        raise SystemExit("This run already has a live supervisor.")
+    pending = list(LINES)
+    active = {}
+    codes = {}
+    log = {"state": "running", "started": now().isoformat(), "pid": os.getpid(),
+           "run": folder.name, "exit_codes": codes, "parallel_used": False}
+    write(BASE / "latest.json", {"run": folder.name})
+    last_spawn = 0.
+    while pending or active:
+        for line in list(active):
+            code = active[line].poll()
+            if code is not None:
+                codes[line] = code
+                del active[line]
+        available = memory_available_mb()
+        # Stagger H5AD loading and avoid starting another interpreter under memory pressure.
+        if pending and (not active or (not sequential and available >= 900
+                                      and time.monotonic() - last_spawn > 22)):
+            line = pending.pop(0)
+            cmd = [sys.executable, "-B", "-u", str(ROOT / "scripts/run_phase25.py"),
+                   "--line", line, "--out", str(folder)]
+            with (folder / (line + ".log")).open("ab") as fp:
+                active[line] = subprocess.Popen(cmd, cwd=ROOT, stdin=subprocess.DEVNULL,
+                                                stdout=fp, stderr=subprocess.STDOUT,
+                                                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+            log["parallel_used"] |= len(active) > 1
+            last_spawn = time.monotonic()
+        log.update(heartbeat=now().isoformat(), active={k: v.pid for k, v in active.items()},
+                   pending=pending, free_mb=available)
+        if not active and not pending:
+            log["state"] = "failed" if any(codes.values()) else "completed"
+        write(path, log)
+        if pending or active:
+            time.sleep(5)
+    return 1 if any(codes.values()) else 0
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", choices=["start", "resume", "status"])
+    parser.add_argument("--run")
+    parser.add_argument("--sequential", action="store_true")
+    args = parser.parse_args()
+    name = args.run
+    if not name:
+        name = (now().strftime("run_%Y%m%dT%H%M%SZ") if args.action == "start"
+                else read(BASE / "latest.json").get("run"))
+    if not name or not re.fullmatch(r"[a-zA-Z0-9_-]+", name):
+        raise SystemExit("Specify an existing run ID or start a new run.")
+    folder = BASE / name
+    if args.action == "status":
+        status(folder)
+    else:
+        if args.action == "start":
+            folder.mkdir(parents=True, exist_ok=False)
+        elif not (folder / "job.json").exists():
+            raise SystemExit("Missing run to resume.")
+        print(f"Run directory {folder}", flush=True)
+        sys.exit(supervise(folder, args.sequential))
+
