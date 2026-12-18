@@ -4,8 +4,8 @@ Written for: you, and anyone asking the dashboard why it loaded what it loaded.
 
 ## 1. The numbers
 
-Same development partition, same evaluator, same split seed (`20261218`). Rows
-`mean`…`phase30` are your recorded run, `outputs/phase30/run_20261218T103835Z/<line>/scores.json`;
+Same development partition, same evaluator, same split seed (`20261218`). The `vcnext` row carries the shipped constant gain **and** the per-gene
+reallocation. Rows `mean`…`phase30` are your recorded run, `outputs/phase30/run_20261218T103835Z/<line>/scores.json`;
 `vcnext` was scored live through `POST /api/prediction/evaluate` in this checkout. The
 baselines agree to ten digits across the two sources, which is what makes the rows
 comparable.
@@ -20,7 +20,7 @@ comparable.
 | phase26 | 0.620 | 0.563 | **0.1074** | 0.103 | 0.799 | 0.538 | 1.10 | 31 |
 | phase27 | 0.609 | 0.582 | 0.1086 | 0.112 | 0.799 | 0.539 | 1.10 | 64 |
 | phase30 | 0.667 | 0.612 | 0.1125 | 0.144 | 0.759 | 0.486 | 2.05 | 195 |
-| **vcnext** | **0.795** | **0.698** | 0.1086 | **0.203** | **0.818** | **0.621** | **2.37** | **217** |
+| **vcnext** | **0.802** | **0.705** | 0.1099 | **0.206** | **0.815** | **0.621** | **2.47** | **240** |
 
 **RPE1** (n = 359)
 
@@ -32,20 +32,20 @@ comparable.
 | phase26 | 0.582 | 0.594 | 0.1567 | 0.117 | **0.809** | 0.642 | 0.66 | 249 |
 | phase27 | 0.577 | 0.585 | 0.1552 | 0.098 | 0.802 | **0.642** | 0.61 | 180 |
 | phase30 | 0.616 | 0.618 | 0.1597 | 0.133 | 0.779 | 0.601 | 1.01 | 405 |
-| **vcnext** | **0.689** | **0.678** | **0.1530** | **0.179** | 0.800 | 0.640 | **1.18** | **488** |
+| **vcnext** | **0.692** | **0.680** | **0.1536** | **0.181** | 0.798 | 0.640 | **1.20** | **504** |
 
 ## 2. The verdict
 
 **`vcnext` is the best Stage 1 model on both cell lines.** It wins PDS — the metric the
-rules actually gate on — by a wide margin: +0.128 cosine / +0.085 L1 over the next best on
-K562, +0.073 / +0.060 on RPE1. It also wins DES overlap outright and is the only model that
+rules actually gate on — by a wide margin: +0.135 cosine / +0.092 L1 over the next best on
+K562, +0.076 / +0.062 on RPE1. It also wins DES overlap outright and is the only model that
 gets within reach of the true dispersion and the true DEG call count, which is where the
 other three of the six scored cell-eval2 members are capped.
 
 It is **not** a clean sweep, and the losses are worth knowing:
 
-- **K562 MAE**: `phase26` holds it at 0.1074 vs 0.1086. Second place, by 0.0012.
-- **RPE1 DE-direction**: `phase26` holds it at 0.809 vs 0.800.
+- **K562 MAE**: `phase26` holds it at 0.1074 vs 0.1099. Second place, by 0.0025.
+- **RPE1 DE-direction**: `phase26` holds it at 0.809 vs 0.798.
 - **RPE1 Δ Pearson on DEGs**: `phase27` holds it at 0.6417 vs 0.6399 — a 0.0018 gap.
 
 All three are the deviation gain trading a little direction and amplitude accuracy for a lot

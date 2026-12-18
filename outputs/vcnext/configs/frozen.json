@@ -1,75 +1,147 @@
 {
-  "stage1": {
-    "kernel_weights": {
-      "response": 0.8,
-      "donor": 0.4,
-      "name": 0.0,
-      "alpha": 0.5,
-      "centering": 1.25
-    },
-    "selected_on": "split seed 20261218, val partition only, 10x6 grid",
-    "selection_rule": "maximise val PDS-L1 subject to (a) MAE and DES surrogate both at least as good as Perturbation-Mean on val, and (b) MAE within 0.5% of the best MAE anywhere in the grid",
-    "ungated_argmax": {
-      "centering": 3.0,
-      "donor_weight": 2.4
-    },
-    "donor_rank": 64,
-    "output_eigenbasis_rank": 32,
-    "frozen_for_all_other_split_seeds": true,
-    "deviation_gain": {
-      "K562": 1.4,
-      "RPE1": 1.3
-    },
-    "deviation_gain_selection_rule": "maximise val PDS-L1 subject to val MAE <= Perturbation-Mean val MAE AND val DE-direction >= Perturbation-Mean val DE-direction; selected per line on split seed 20261218 (scripts/15_gain_selection.py)",
-    "deviation_gain_replication_rule": "a selected gain is ELIGIBLE only if, with everything frozen, it beats Perturbation-Mean on PDS-L1, MAE and DE-direction simultaneously on the dev panel of all five split seeds (scripts/16_gain_replication.py)",
-    "deviation_gain_selected_then_rejected": {
-      "K562": {
-        "selected_on_seed_20261218": 1.55,
-        "rejected_because": "dev MAE 0.11875 vs Perturbation-Mean 0.11801 on split seed 777 -- crosses a mandatory gate; 4/5 not 5/5",
-        "shipped_instead": 1.4
-      }
-    },
-    "deviation_gain_binding_constraint": {
-      "K562": "MAE",
-      "RPE1": "DE-direction"
-    },
-    "deviation_gain_changes": "amplitude only; direction and composition untouched, on-target dip restored after scaling"
+ "stage1": {
+  "kernel_weights": {
+   "response": 0.8,
+   "donor": 0.4,
+   "name": 0.0,
+   "alpha": 0.5,
+   "centering": 1.25
   },
-  "stage2": {
-    "primary_policy": "effect_weighted",
-    "primary_policy_declared_before_run": "its docstring and docs/METHOD.md name it as the contribution; donor_strength is labelled an ablation in the same file",
-    "rounds": 10,
-    "batch": 20,
-    "n_initial": 300,
-    "pool": "train partition only",
-    "evaluation_panel": "dev partition only",
-    "random_seeds_per_start": 5,
-    "starting_subsets": [
-      20261218,
-      9137,
-      777
-    ],
-    "model_weights_inherited_from_stage1_and_never_retuned": true
+  "selected_on": "split seed 20261218, val partition only, 10x6 grid",
+  "selection_rule": "maximise val PDS-L1 subject to (a) MAE and DES surrogate both at least as good as Perturbation-Mean on val, and (b) MAE within 0.5% of the best MAE anywhere in the grid",
+  "ungated_argmax": {
+   "centering": 3.0,
+   "donor_weight": 2.4
   },
-  "uncertainty": {
-    "fitted_on": "calib partition",
-    "scored_on": "dev partition",
-    "heads": [
-      "estimated_mae",
-      "estimated_relative_error"
-    ]
+  "donor_rank": 64,
+  "output_eigenbasis_rank": 32,
+  "frozen_for_all_other_split_seeds": true,
+  "deviation_gain": {
+   "K562": 1.4,
+   "RPE1": 1.3
   },
-  "never_read": [
-    "final"
-  ],
-  "data": {
+  "deviation_gain_selection_rule": "maximise val PDS-L1 subject to val MAE <= Perturbation-Mean val MAE AND val DE-direction >= Perturbation-Mean val DE-direction; selected per line on split seed 20261218 (scripts/15_gain_selection.py)",
+  "deviation_gain_replication_rule": "a selected gain is ELIGIBLE only if, with everything frozen, it beats Perturbation-Mean on PDS-L1, MAE and DE-direction simultaneously on the dev panel of all five split seeds (scripts/16_gain_replication.py)",
+  "deviation_gain_selected_then_rejected": {
+   "K562": {
+    "selected_on_seed_20261218": 1.55,
+    "rejected_because": "dev MAE 0.11875 vs Perturbation-Mean 0.11801 on split seed 777 -- crosses a mandatory gate; 4/5 not 5/5",
+    "shipped_instead": 1.4
+   }
+  },
+  "deviation_gain_binding_constraint": {
+   "K562": "MAE",
+   "RPE1": "DE-direction"
+  },
+  "deviation_gain_changes": "amplitude only; direction and composition untouched, on-target dip restored after scaling",
+  "gene_reallocation": {
+   "arm": {
+    "K562": "gene_var",
+    "RPE1": "gene_var"
+   },
+   "lam": {
+    "K562": 10.0,
+    "RPE1": 30.0
+   },
+   "clip": [
+    0.1,
+    8.0
+   ],
+   "fitted_on": "calib partition only, each target's own transcript masked out of both moments",
+   "estimator": "per-gene sd ratio sd(y_j)/sd(v_j) -- VARIANCE matching, shrunk toward the constant gain by lam; lam -> inf is exactly the constant",
+   "why_not_least_squares": "the MSE-optimal amplitude <v,y>/<v,v> is bounded above by the norm-matching value by Cauchy-Schwarz, so regression can only shrink; measured, and it loses PDS, calls and overlap on both lines (outputs/magnitude_head.json)",
+   "selection_rule": "largest aggressiveness (lowest lam) clearing PDS-L1, MAE and DE-direction vs Perturbation-Mean on 5/5 dev panels AND beating the constant gain on BOTH PDS variants on 5/5 (scripts/21_reallocation_lambda_replication.py)",
+   "rejected_for_failing_the_cosine_clause": [
+    "gene_abs_fixed (all lam)",
+    "gene_var_fixed on RPE1 (all lam)"
+   ],
+   "more_aggressive_rejected": {
     "K562": {
-      "fingerprint": "79766954:620e1b0352f02d0f",
-      "url": "https://ndownloader.figshare.com/files/35780870"
+     "lam_5": "4/5 on the gates, +0.01177 PDS-L1, +53.7 calls",
+     "lam_3": "2/5 on the gates, +0.01712 PDS-L1, +85.2 calls"
     },
     "RPE1": {
-      "fingerprint": "95350546:bcc5936126bc9a9b",
-      "url": "https://ndownloader.figshare.com/files/35775512"
+     "lam_10": "3/5 on the gates, +0.00619 PDS-L1, +48.1 calls",
+     "lam_3": "0/5 on the gates, +0.01644 PDS-L1, +145.2 calls"
     }
+   },
+   "binding_constraint": {
+    "K562": "MAE (margin 0.00064 at the shipped lam)",
+    "RPE1": "DE-direction (margin 0.00109 at the shipped lam)"
+   },
+   "measured_gain_over_constant": {
+    "K562": {
+     "d_pds_l1": 0.00707,
+     "d_pds_cosine": 0.00672,
+     "d_calls": 23.3
+    },
+    "RPE1": {
+     "d_pds_l1": 0.00217,
+     "d_pds_cosine": 0.00286,
+     "d_calls": 15.9
+    }
+   },
+   "gene_gain_median": {
+    "K562": 1.5088,
+    "RPE1": 1.3371
+   },
+   "note": "the uncertainty head is also fitted on calib, on predictions that already carry this vector, so sigma inherits a little in-sample optimism from it; both are post-hoc uses of the reserved partition and neither touches dev or final"
+  },
+  "shipped_dev_scores": {
+   "K562": {
+    "pds_l1": 0.70488,
+    "pds_cosine": 0.80207,
+    "mae": 0.10989,
+    "calls": 239.9,
+    "des_overlap_proxy": 0.20574,
+    "dispersion_ratio": 2.466
+   },
+   "RPE1": {
+    "pds_l1": 0.68039,
+    "pds_cosine": 0.69225,
+    "mae": 0.15356,
+    "calls": 504.4,
+    "des_overlap_proxy": 0.18093,
+    "dispersion_ratio": 1.196
+   },
+   "measured_through": "the peer project's own Evaluator on the canonical split seed"
   }
+ },
+ "stage2": {
+  "primary_policy": "effect_weighted",
+  "primary_policy_declared_before_run": "its docstring and docs/METHOD.md name it as the contribution; donor_strength is labelled an ablation in the same file",
+  "rounds": 10,
+  "batch": 20,
+  "n_initial": 300,
+  "pool": "train partition only",
+  "evaluation_panel": "dev partition only",
+  "random_seeds_per_start": 5,
+  "starting_subsets": [
+   20261218,
+   9137,
+   777
+  ],
+  "model_weights_inherited_from_stage1_and_never_retuned": true
+ },
+ "uncertainty": {
+  "fitted_on": "calib partition",
+  "scored_on": "dev partition",
+  "heads": [
+   "estimated_mae",
+   "estimated_relative_error"
+  ]
+ },
+ "never_read": [
+  "final"
+ ],
+ "data": {
+  "K562": {
+   "fingerprint": "79766954:620e1b0352f02d0f",
+   "url": "https://ndownloader.figshare.com/files/35780870"
+  },
+  "RPE1": {
+   "fingerprint": "95350546:bcc5936126bc9a9b",
+   "url": "https://ndownloader.figshare.com/files/35775512"
+  }
+ }
 }
