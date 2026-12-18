@@ -1,0 +1,23 @@
+{
+  "n_obs": 2285,
+  "n_genes_raw": 8563,
+  "n_control_rows": 109,
+  "n_core_control_rows": 97,
+  "core_control_matches_name": false,
+  "nonfinite_cells": 0,
+  "duplicate_obs_names": 0,
+  "duplicate_gene_ids": 0,
+  "duplicate_gene_symbols": 2,
+  "dropped_genes": [],
+  "n_genes": 8563,
+  "n_perturbation_rows": 2176,
+  "n_unique_targets": 2057,
+  "replicate_histogram": {
+    "1": 1939,
+    "2": 117,
+    "3": 1
+  },
+  "n_targets_measured": 1868,
+  "self_knockdown_median": -0.7119094133377075,
+  "fingerprint": "79766954:620e1b0352f02d0f"
+}

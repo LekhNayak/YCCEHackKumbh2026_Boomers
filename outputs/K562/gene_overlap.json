@@ -1,0 +1,35 @@
+{
+  "other": "RPE1",
+  "genes_a": 8563,
+  "genes_b": 8747,
+  "genes_shared": 7226,
+  "targets_a": 2057,
+  "targets_b": 2391,
+  "targets_shared": 2055,
+  "other_audit": {
+    "n_obs": 2679,
+    "n_genes_raw": 8749,
+    "n_control_rows": 130,
+    "n_core_control_rows": 113,
+    "core_control_matches_name": false,
+    "nonfinite_cells": 253,
+    "duplicate_obs_names": 0,
+    "duplicate_gene_ids": 0,
+    "duplicate_gene_symbols": 1,
+    "dropped_genes": [
+      "ATF3",
+      "CCL2"
+    ],
+    "n_genes": 8747,
+    "n_perturbation_rows": 2549,
+    "n_unique_targets": 2391,
+    "replicate_histogram": {
+      "1": 2257,
+      "2": 114,
+      "3": 18,
+      "5": 2
+    },
+    "n_targets_measured": 2107,
+    "self_knockdown_median": -0.6398200392723083
+  }
+}
