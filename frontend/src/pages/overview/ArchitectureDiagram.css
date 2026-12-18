@@ -1,0 +1,44 @@
+/* Architecture diagram: nodes in two stage panels, SVG connectors measured from the nodes. */
+.arch-scroll { overflow-x: auto; }
+.arch-canvas {
+  position: relative; min-width: 880px;
+  display: grid; grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+  column-gap: var(--sp-5); row-gap: 40px;
+}
+.arch-top { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 28px; }
+.arch-top .arch-node { width: 260px; }
+.arch-divider { background: var(--line-strong); }
+
+.arch-edges { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.arch-edge { fill: none; stroke: var(--line-strong); stroke-width: 1; transition: stroke var(--dur-base) var(--ease); }
+.arch-edge.is-lit { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 6 8; animation: arch-flow 2.4s linear infinite; }
+@keyframes arch-flow { to { stroke-dashoffset: -14px; } }
+.arch-arrow { fill: var(--line-strong); }
+.arch-arrow.is-lit { fill: var(--ink); }
+
+.arch-stage { display: flex; flex-direction: column; gap: var(--sp-4); padding: var(--sp-4); min-width: 0; }
+.arch-stage-head { display: flex; flex-direction: column; gap: 2px; }
+.arch-flow { flex: 1; display: grid; align-items: center; gap: 36px 32px; }
+.arch-flow--s1 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.arch-flow--s2 { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, auto); align-content: center; }
+.arch-fan { display: flex; flex-direction: column; gap: var(--sp-3); }
+
+.arch-node {
+  display: flex; flex-direction: column; gap: 2px; width: 100%; padding: 10px 12px; text-align: left;
+  background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg);
+  transition: border-color var(--dur-base) var(--ease), background-color var(--dur-base) var(--ease);
+}
+.arch-node:hover, .arch-node:focus-visible { border-color: var(--line-focus); }
+.arch-node.is-active { border-color: var(--ink); }
+.arch-node.is-pinned { background: var(--surface-field); }
+.arch-node.is-muted { border-style: dashed; background: transparent; }
+.arch-node-title { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--text); }
+.arch-node.is-muted .arch-node-title { color: var(--text-faint); font-weight: 500; }
+.arch-node-sub { font-size: var(--fs-label); line-height: 1.4; color: var(--text-subtle); }
+.arch-node-chip { font-size: 10px; padding: 1px 7px; font-variant-numeric: tabular-nums; }
+
+.arch-caption {
+  min-height: 44px; display: flex; align-items: center; padding: 10px 12px;
+  background: var(--surface-field); border: 1px solid var(--line); border-radius: var(--r-lg);
+  font-size: var(--fs-xs); line-height: 16px; color: var(--text-muted);
+}

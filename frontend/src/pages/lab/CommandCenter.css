@@ -1,0 +1,30 @@
+.cc { gap: var(--sp-4); }
+.cc-notice { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap; width: 100%; }
+
+.cc-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--sp-4); align-items: start; }
+.cc-field { display: flex; flex-direction: column; min-width: 0; }
+.cc-field .seg { width: 100%; }
+.cc-error { font-size: var(--fs-label); color: var(--bad-fg); margin-top: 4px; }
+
+.cc-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
+.cc-protocol { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.cc-protocol .label-micro { margin-right: 4px; }
+.cc-toggle { margin-left: auto; }
+
+.cc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.cc-grow { flex: 1 1 260px; min-width: 0; }
+.cc-working { display: inline-flex; align-items: center; gap: 6px; }
+.cc-speed { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+.cc-speed .seg { width: auto; }
+.cc-replay { display: flex; flex-direction: column; gap: var(--sp-3); }
+.cc-check { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-xs); color: var(--text-muted); cursor: pointer; width: fit-content; }
+
+.cc-status-block { display: flex; flex-direction: column; gap: var(--sp-2); }
+.cc-status { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: var(--sp-3); }
+.cc-status .tile { min-width: 0; }
+.cc-stat-text { display: block; font-size: var(--fs-base); font-weight: 600; line-height: 24px; color: var(--text); overflow-wrap: anywhere; }
+
+.cc-progress { height: 8px; border-radius: var(--r-pill); background: var(--line-faint); overflow: hidden; }
+.cc-progress > span { display: block; height: 100%; border-radius: inherit; background: var(--ink); transition: width 700ms var(--ease-out); }
+.cc-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap; }
+.cc-source { display: inline-flex; align-items: center; gap: 8px; }

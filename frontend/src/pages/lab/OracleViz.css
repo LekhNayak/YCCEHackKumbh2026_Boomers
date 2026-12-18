@@ -1,0 +1,22 @@
+/* Simulated Oracle diagram: selected targets -> oracle -> learner. */
+.oracle-flow { display: grid; grid-template-columns: minmax(0, 1fr) 40px 88px 16px 88px; align-items: center; }
+.oracle-col { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.oracle-chips { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 4px; }
+.oracle-chip { font-size: var(--fs-micro); line-height: 14px; padding: 2px 6px; border: 1px solid var(--line); border-radius: var(--r-pill);
+  background: #fff; color: var(--text-body); white-space: nowrap; }
+
+.oracle-lane { position: relative; align-self: stretch; min-height: 96px; }
+.oracle-lane::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px dashed var(--line-strong); }
+.oracle-travel { position: absolute; left: 0; font-size: var(--fs-micro); line-height: 14px; padding: 2px 6px; border-radius: var(--r-pill);
+  background: var(--ink); color: #fff; white-space: nowrap; pointer-events: none; }
+
+.oracle-box { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 80px; padding: 8px;
+  border: 1px solid var(--line-strong); border-radius: var(--r-lg); background: #fff; color: var(--text-body); font-size: var(--fs-label);
+  line-height: 14px; text-align: center; }
+.oracle-box--learner { border-color: var(--line); }
+.oracle-box.is-flash { animation: oracle-flash .9s var(--ease-out) 1; }
+@keyframes oracle-flash { 0%, 100% { background: #fff; } 35% { background: var(--surface-hover); } }
+.oracle-arrow { color: var(--text-faint); justify-self: center; }
+
+.oracle-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); }
+.oracle-stats .tile { padding: 10px 12px; }

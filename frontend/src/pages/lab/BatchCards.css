@@ -1,0 +1,33 @@
+/* Batch cards: one tile per acquired target, in acquisition order. */
+.batch-cards { height: 100%; }
+.batch-cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--sp-2); }
+.batch-cards-tile {
+  display: flex; flex-direction: column; align-items: stretch; gap: 3px; min-width: 0; padding: 10px 12px;
+  text-align: left; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg);
+  transition: border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+}
+.batch-cards-tile:hover { background: var(--surface-field); border-color: var(--line-strong); }
+.batch-cards-tile[aria-pressed='true'] { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.batch-cards-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
+.batch-cards-top .tag, .batch-cards-top .chip { font-size: var(--fs-micro); padding: 1px 6px; }
+.batch-cards-pos { font-size: var(--fs-label); font-weight: 600; color: var(--text-faint); font-variant-numeric: tabular-nums; }
+.batch-cards-sym { font-size: var(--fs-sm); font-weight: 600; color: var(--text-strong); min-width: 0; }
+.batch-cards-key { font-size: var(--fs-label); color: var(--text-faint); min-width: 0; }
+.batch-cards-metric { font-size: var(--fs-label); color: var(--text-subtle); min-width: 0; }
+.batch-cards-bar { display: block; height: 3px; margin-top: auto; padding-top: 4px; }
+.batch-cards-bar > span { display: block; height: 3px; border-radius: 2px; background: var(--text-subtle); }
+.batch-cards-skel {
+  display: block; height: 92px; border: 1px solid var(--line); border-radius: var(--r-lg); background: #fff;
+  animation: batch-cards-pulse 1.6s ease-in-out infinite;
+}
+@keyframes batch-cards-pulse { 50% { opacity: .45; } }
+.batch-cards-legend { display: flex; flex-wrap: wrap; gap: 6px; }
+.batch-cards-inspector { display: flex; flex-direction: column; gap: var(--sp-3); }
+.batch-cards-inspector-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-3); }
+.batch-cards-inspector-title { font-size: var(--fs-base); font-weight: 600; color: var(--text-strong); }
+.batch-cards-signals { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--sp-3); margin: 0; }
+.batch-cards-signal { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.batch-cards-signal-wide { grid-column: 1 / -1; }
+.batch-cards-signal dt { font-size: var(--fs-label); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--text-faint); }
+.batch-cards-signal dd { margin: 0; font-size: var(--fs-sm); color: var(--text-strong); overflow-wrap: anywhere; }
+.batch-cards-signal small { line-height: 16px; }

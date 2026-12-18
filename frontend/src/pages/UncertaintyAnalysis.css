@@ -1,0 +1,24 @@
+/* Uncertainty Analysis: two equal-height columns, stacked below 1000px. Classes prefixed unc-. */
+.unc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--sp-4); align-items: stretch; }
+@media (max-width: 999px) { .unc-grid { grid-template-columns: minmax(0, 1fr); } }
+.unc-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-3); align-items: start; }
+@media (max-width: 560px) { .unc-controls { grid-template-columns: minmax(0, 1fr); } }
+
+.unc-strip { display: flex; flex-direction: column; gap: 2px; }
+.unc-strip svg { display: block; overflow: visible; }
+.unc-strip line { vector-effect: non-scaling-stroke; }
+.unc-strip-axis { stroke: var(--line-strong); stroke-width: 1; }
+.unc-strip-tick { stroke: var(--text-faint); stroke-width: 1; }
+.unc-strip-marker { stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
+.unc-strip-scale { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+
+.unc-signals { display: flex; flex-direction: column; gap: var(--sp-3); }
+.unc-signal { display: flex; flex-direction: column; gap: 4px; }
+.unc-signal-head { display: flex; justify-content: space-between; font-size: var(--fs-xs); color: var(--text-body); }
+
+.unc-round { display: flex; flex-direction: column; gap: 6px; }
+.unc-round input[type='range'] { width: 100%; accent-color: var(--ink); }
+
+.unc-details summary { cursor: pointer; font-size: var(--fs-xs); color: var(--text-subtle); }
+.unc-details p { margin-top: 6px; font-size: var(--fs-xs); color: var(--text-muted); }
+.unc-caveat p + p { margin-top: 4px; }

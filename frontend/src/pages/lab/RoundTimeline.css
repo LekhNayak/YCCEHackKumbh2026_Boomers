@@ -1,0 +1,33 @@
+/* Ten rounds: connected timeline of 11 cells plus a budget table. */
+.round-timeline-card { height: 100%; }
+.round-timeline-scroll { overflow-x: auto; padding-bottom: 2px; }
+.round-timeline-track { position: relative; list-style: none; margin: 0; padding: 0; display: grid;
+  grid-template-columns: repeat(11, minmax(52px, 1fr)); min-width: 600px; }
+/* Dashed connector between the centres of the first and last cell (THEME 9.14). */
+.round-timeline-track::before { content: ''; position: absolute; top: 11px; left: calc(100% / 22); right: calc(100% / 22);
+  border-top: 2px dashed var(--line-strong); }
+
+.round-timeline-cell { position: relative; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.round-timeline-dot { position: relative; z-index: 1; width: 24px; height: 24px; padding: 0; border-radius: var(--r-pill);
+  display: grid; place-items: center; border: 1.5px solid var(--line-strong); background: #fff; color: var(--ink);
+  transition: background-color var(--dur-slow) var(--ease), border-color var(--dur-slow) var(--ease),
+    transform var(--dur-slow) var(--ease), color var(--dur-slow) var(--ease), box-shadow var(--dur-base) var(--ease); }
+.round-timeline-dot.is-processing, .round-timeline-dot.is-select, .round-timeline-dot.is-oracle,
+.round-timeline-dot.is-update, .round-timeline-dot.is-evaluating { border-color: var(--ink); transform: scale(.92); }
+.round-timeline-dot.is-complete { background: var(--ink); border-color: var(--ink); color: #fff; transform: none; }
+.round-timeline-dot.is-selected { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ink); }
+button.round-timeline-dot:hover { background: var(--surface-hover); }
+button.round-timeline-dot.is-complete:hover { background: var(--ink-hover); }
+.round-timeline-pip { width: 6px; height: 6px; border-radius: var(--r-pill); background: var(--ink); }
+
+.round-timeline-num { font-size: var(--fs-xs); font-weight: 600; line-height: 16px; color: var(--text-body); }
+.round-timeline-delta, .round-timeline-total { font-size: var(--fs-label); line-height: 14px; color: var(--text-subtle); font-variant-numeric: tabular-nums; }
+.round-timeline-cell.is-pending .round-timeline-num, .round-timeline-cell.is-pending .round-timeline-delta,
+.round-timeline-cell.is-pending .round-timeline-total { color: var(--text-faint); }
+
+.round-timeline-status { margin-top: var(--sp-2); font-size: var(--fs-xs); color: var(--text-muted); }
+
+.round-timeline-table { overflow-x: auto; }
+.round-timeline-table table.data { min-width: 320px; }
+.round-timeline-table tr.is-future td { color: var(--text-faint); }
+.round-timeline-table tr.is-selected td { background: var(--surface-field); color: var(--text-strong); font-weight: 600; }

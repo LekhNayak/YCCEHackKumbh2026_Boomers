@@ -1,0 +1,48 @@
+/* Evaluation & Comparison page. Tokens come from styles/tokens.css; shared classes from styles/base.css. */
+.eval-page { padding: var(--sp-4); }
+.eval-section { gap: var(--sp-3); padding: var(--sp-4); min-width: 0; }
+
+.eval-head { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; min-height: 28px; }
+.eval-chip { font-size: var(--fs-label); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; padding: 4px 10px; }
+.eval-title { font-size: var(--fs-lg); font-weight: 600; color: var(--text); }
+.eval-aside { margin-left: auto; display: flex; align-items: flex-end; gap: var(--sp-3); flex-wrap: wrap; }
+.eval-sub { font-size: var(--fs-xs); color: var(--text-subtle); margin-top: -4px; }
+.eval-row-between { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap; }
+
+.eval-controls { display: flex; align-items: flex-end; gap: var(--sp-3); flex-wrap: wrap; }
+.eval-controls > div { min-width: 220px; }
+.eval-controls .btn { height: 36px; }
+.eval-toggle[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+.eval-left { text-align: left !important; }
+.eval-table-wrap { overflow-x: auto; }
+table.data th .dir { white-space: nowrap; }
+
+/* Stage 1 bars */
+.eval-bars { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--sp-4); }
+.eval-bars-fig { margin: 0; display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
+.eval-bars-cap { display: flex; align-items: baseline; gap: var(--sp-2); flex-wrap: wrap; }
+.eval-bars-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
+.eval-bar { display: grid; grid-template-columns: minmax(110px, 160px) 1fr 56px; align-items: center; gap: var(--sp-2); font-size: var(--fs-xs); }
+.eval-bar-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-body); }
+.eval-bar-track { position: relative; height: 12px; background: var(--line-faint); border-radius: var(--r-pill); }
+.eval-bar-fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--text-body); border-radius: var(--r-pill); transition: width 900ms var(--ease-out); }
+.eval-bar-ref { position: absolute; top: -6px; bottom: -6px; width: 2px; margin-left: -1px; background: var(--warn); border-radius: 2px; box-shadow: 0 0 0 2px #fff; }
+.eval-bar-key { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font-size: var(--fs-xs); font-weight: 600; color: var(--warn-fg); }
+.eval-bar-key i { display: block; width: 2px; height: 12px; background: var(--warn); border-radius: 2px; }
+
+/* Stage 2 tiles */
+.eval-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--sp-3); }
+
+/* Archive */
+.eval-tag { display: inline-flex; align-items: center; gap: 4px; border-radius: var(--r-pill); border: 1px solid var(--line); background: #fff; color: var(--text-muted); font-size: var(--fs-label); font-weight: 500; padding: 2px 8px; white-space: nowrap; }
+.eval-tag.below { border-color: var(--bad-line); color: var(--bad-fg); }
+.eval-splits-block { display: flex; flex-direction: column; gap: var(--sp-2); }
+.eval-splits { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--sp-3); }
+.eval-split { display: flex; flex-direction: column; gap: var(--sp-2); }
+.eval-gains { display: flex; flex-wrap: wrap; gap: 4px; }
+
+@media (max-width: 900px) {
+  .eval-page { padding: var(--sp-3); }
+  .eval-aside { margin-left: 0; }
+}

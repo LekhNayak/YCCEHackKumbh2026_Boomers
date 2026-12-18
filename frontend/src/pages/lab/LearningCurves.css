@@ -1,0 +1,5 @@
+/* Learning curves: metric switch, direction and proxy chip above the chart. */
+.learning-curves-title { display: inline-flex; align-items: center; gap: var(--sp-2); }
+.learning-curves-head { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); }
+.learning-curves-head .seg { flex: 0 1 auto; }
+.learning-curves-head .chip { cursor: help; }
