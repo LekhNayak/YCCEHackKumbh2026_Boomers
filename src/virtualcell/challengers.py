@@ -130,11 +130,11 @@ class Geometry:
 
 
 class Residual(nn.Module):
-    def __init__(self, n_in, k, width=128):
+    def __init__(self, n_in, k, width=128, dropout=.2):
         super().__init__()
         self.first = nn.Sequential(nn.Linear(n_in, width), nn.LayerNorm(width), nn.GELU())
-        self.block = nn.Sequential(nn.Dropout(.2), nn.Linear(width, width),
-                                   nn.LayerNorm(width), nn.GELU(), nn.Dropout(.2))
+        self.block = nn.Sequential(nn.Dropout(dropout), nn.Linear(width, width),
+                                   nn.LayerNorm(width), nn.GELU(), nn.Dropout(dropout))
         self.head = nn.Linear(width, k)
 
     def forward(self, x):

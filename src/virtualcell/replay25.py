@@ -5,6 +5,7 @@ from dataclasses import dataclass
 import json
 from datetime import datetime, timezone
 import os
+import time
 
 import numpy as np
 import torch
@@ -24,7 +25,16 @@ def save(path, record):
     text = json.dumps(record, default=convert, allow_nan=False, indent=2)
     temp = path.with_suffix(".tmp")
     temp.write_text(text, encoding="utf-8")
-    os.replace(temp, path)
+    # On Windows a concurrent reader (status command, editor, scanner) can hold the
+    # target open for a moment and make the rename fail. Retry before giving up.
+    for attempt in range(8):
+        try:
+            os.replace(temp, path)
+            return
+        except PermissionError:
+            if attempt == 7:
+                raise
+            time.sleep(.25)
 
 
 def update(path, **record):

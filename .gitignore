@@ -56,3 +56,13 @@ outputs/phase27/*/*.log
 outputs/phase27/*/*/status.json
 outputs/phase27/**/*.tmp
 outputs/phase27/**/*.part
+
+# Phase 3.0 local runtime state and smoke runs
+outputs/phase30_smoke/
+outputs/phase30_launch.log
+outputs/phase30/latest.json
+outputs/phase30/*/job.json
+outputs/phase30/*/*.log
+outputs/phase30/*/*/status.json
+outputs/phase30/**/*.tmp
+outputs/phase30/**/*.part
