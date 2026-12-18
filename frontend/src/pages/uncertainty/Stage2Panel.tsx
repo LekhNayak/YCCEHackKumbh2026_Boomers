@@ -36,6 +36,7 @@ function Stage2Body({ state, shown }: { state: SimState; shown: number }) {
   const cur = blocks.rounds[r]
   const block = cur?.uncertainty[kind]
 
+  const trend = <Trend blocks={blocks} kind={kind} shown={shown} />
   let readout
   if (!cur) {
     readout = blocks.error ? <Notice tone="bad">{blocks.error}</Notice>
@@ -48,7 +49,7 @@ function Stage2Body({ state, shown }: { state: SimState; shown: number }) {
   } else if (!block) {
     readout = <Notice>This block is not stored for this run.</Notice>
   } else {
-    readout = <BlockReadout kind={kind} block={block} />
+    readout = <BlockReadout kind={kind} block={block} trend={trend} />
   }
 
   return (
@@ -71,7 +72,7 @@ function Stage2Body({ state, shown }: { state: SimState; shown: number }) {
         <input id={sliderId} type="range" min={0} max={shown} step={1} value={r} onChange={e => setRound(Number(e.target.value))} />
       </div>
       {readout}
-      <Trend blocks={blocks} kind={kind} shown={shown} />
+      {!(cur && block) && trend}
       <details className="unc-details">
         <summary>Calibration note</summary>
         <p>The calibrated map was fitted on the 300 initial labels only and is not refit as labels are added.</p>

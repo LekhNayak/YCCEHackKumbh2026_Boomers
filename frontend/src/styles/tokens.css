@@ -29,7 +29,7 @@
   --ease: cubic-bezier(.4, 0, .2, 1); --ease-out: cubic-bezier(0, 0, .2, 1);
   --dur-fast: 150ms; --dur-base: 200ms; --dur-med: 300ms; --dur-slow: 500ms; --dur-slower: 700ms;
 
-  --sidebar-w: 248px; --sidebar-w-collapsed: 56px; --rail-w: 320px; --chat-w: 380px;
+  --sidebar-w: 248px; --sidebar-w-collapsed: 68px; --rail-w: 320px; --chat-w: 380px;
   --focus-ring: 0 0 0 3px rgb(37 37 37 / .25);
 
   /* chart roles (monochrome first; hue only where it is a signal) */

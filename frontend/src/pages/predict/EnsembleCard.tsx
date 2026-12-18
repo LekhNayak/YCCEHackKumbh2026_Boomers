@@ -18,7 +18,7 @@ function StatTile({ label, l2, mean, cos }: { label: string; l2: number; mean: n
       <span className="label-micro">{label}</span>
       <span className="xs">L2 {fmt(l2)}</span>
       <span className="xs">mean |Δ| {fmt(mean)}</span>
-      {cos !== undefined && <span className="xs">cosine to final {fmt(cos, 2)}</span>}
+      {cos !== undefined && <span className="xs">cos to final {fmt(cos, 2)}</span>}
     </div>
   )
 }
@@ -58,9 +58,7 @@ export function EnsembleCard({ run, rows }: { run: PredictionRun; rows: number[]
     <Card title={title} tour="ensemble-card">
       {!mixture && (
         <p className="xs muted">
-          {memberLabel(keys[0])} and {memberLabel(keys[1])} are an additive decomposition, not a
-          mixture: they do not average to the final prediction. Their disagreement is a signal,
-          not an ensemble variance.
+          Additive decomposition, not a mixture: the parts do not average to the final prediction.
         </p>
       )}
       {mixture && total > 0 && (
@@ -111,7 +109,7 @@ export function EnsembleCard({ run, rows }: { run: PredictionRun; rows: number[]
         <span><i className="predict-sw predict-sw-mlp" /> {series[0].label}</span>
         <span><i className="predict-sw predict-sw-kernel" /> {series[1].label}</span>
         <span><i className="predict-sw predict-sw-final" /> {finalLabel}</span>
-        <span className="faint">Zero line = no predicted shift; one shared scale.</span>
+        <span className="faint">Zero line = no shift.</span>
       </div>
 
       <div className="predict-stats">

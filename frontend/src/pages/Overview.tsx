@@ -12,7 +12,7 @@ export function Overview() {
     <div className="page overview">
       <PageHead
         title="The Virtual Cell"
-        sub="Predicting cellular responses to unseen genetic perturbations and intelligently selecting the next experiments through active learning."
+        sub="Predict cell responses to unseen perturbations, then pick the next experiments by active learning."
       >
         <Link to="/app/lab" className="btn btn-primary">Open Active Learning Lab</Link>
         <Link to="/app/predict" className="btn btn-outline">Prediction Explorer</Link>

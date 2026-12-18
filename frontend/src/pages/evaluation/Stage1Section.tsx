@@ -78,9 +78,8 @@ export function Stage1Section() {
             <ScoreBars title="PDS cosine" note="Higher is better · 0.5 = chance" items={pdsItems} max={1} reference={{ value: 0.5, label: 'chance' }} />
             <ScoreBars title="MAE" note="Lower is better" items={maeItems} max={maeMax} />
           </div>
-          {n !== null && <p className="xs faint">Scored on {n} held-out development targets.</p>}
           <MetricTable rows={rows} />
-          <p className="xs faint">PDS is the metric compatible with cell-eval2. The DES figures are overlap proxies, not the official DES.</p>
+          <p className="xs faint">{n !== null && `${n} held-out targets · `}PDS matches cell-eval2; DES figures are overlap proxies.</p>
         </>
       )}
     </section>

@@ -100,7 +100,7 @@ export function PredictionExplorer() {
   return (
     <div className="predict-page">
       <div className="predict-head">
-        <PageHead title="Prediction Explorer" sub="Predicted expression shift for a held-out development target. Frozen Stage 1 model." />
+        <PageHead title="Prediction Explorer" sub="Predicted expression shift for a held-out target." />
       </div>
       <div className="predict-body">
         <aside className="predict-rail" data-tour="predict-controls" aria-label="Prediction controls">
@@ -140,8 +140,8 @@ export function PredictionExplorer() {
           ) : (
             <Empty title={stage1.loaded ? 'No prediction yet' : 'No checkpoint loaded'}>
               {stage1.loaded
-                ? 'Choose a held-out target on the left and run inference. Selecting another target re-runs it.'
-                : 'The frozen Stage 1 checkpoint loads automatically for the active cell line.'}
+                ? 'Pick a held-out target and run inference.'
+                : 'The model loads automatically for this cell line.'}
             </Empty>
           )}
         </section>

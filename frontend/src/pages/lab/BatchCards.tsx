@@ -79,10 +79,9 @@ function BatchInspector({ t, onClose }: { t: BatchTarget; onClose: () => void })
           <dd>{t.reason}</dd>
         </div>
         {SIGNALS.map(s => (
-          <div key={s.key} className="batch-cards-signal">
+          <div key={s.key} className="batch-cards-signal" title={s.meaning}>
             <dt>{s.name}</dt>
             <dd className="tnum">{signalValue(t, s.key)}</dd>
-            <small className="xs muted">{s.meaning}</small>
           </div>
         ))}
       </dl>

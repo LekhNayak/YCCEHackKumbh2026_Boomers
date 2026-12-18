@@ -34,12 +34,12 @@ export function GapTiles({ metric, summary, pds, complete, randomSeeds }: Props)
           sub={meta.higherIsBetter ? 'Higher is better' : 'Lower MAE is better'} />
         <Stat label="Relative gain" value={rel === null ? 'n/a' : `${fmtSigned(rel * 100, 2)}%`} sub="Gap ÷ |Random ALC-AUC|" />
         <Stat label="Random ALC-AUC mean ± SD" value={`${fmt(rmean, 4)} ± ${fmt(rsd, 4)}`}
-          sub={`Random seeds: ${randomSeeds}${rsd === null ? ' · SD: n/a (one Random seed)' : ''}`} />
+          sub={`${randomSeeds} Random seed${randomSeeds === 1 ? '' : 's'}${rsd === null ? ' · SD n/a' : ''}`} />
         <Stat label="Final PDS gap vs Random" value={fmtSigned(finalGap, 4)}
           sub={complete ? 'Round 10, selected − Random mean' : 'Available at round 10'} />
       </div>
       {withinNoise && (
-        <p className="xs muted">The gap is within Random seed variation (or SD is unavailable); this is not evidence of a win.</p>
+        <p className="xs muted">Within Random seed variation: not evidence of a win.</p>
       )}
     </>
   )

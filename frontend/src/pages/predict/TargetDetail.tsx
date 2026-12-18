@@ -20,7 +20,7 @@ function EstimateText({ estimate }: { estimate: Estimate }) {
     <p className="predict-estimate-value">
       <span className="big-num">{fmt(value, 3)}</span>
       <span className="xs muted">
-        {percentile !== null ? `higher than ${Math.round(percentile)}% of development targets` : 'percentile n/a'} (advisory)
+        {percentile !== null ? `above ${Math.round(percentile)}% of targets` : 'percentile n/a'} · advisory
       </span>
     </p>
   )
@@ -39,7 +39,7 @@ export function TargetDetail({ run }: { run: PredictionRun }) {
   }, [run])
 
   return (
-    <Card title="Target detail" tour="target-detail">
+    <Card title="Target detail" tour="target-detail" aside={<span className="chip outline" title="Held out of training, so the model never fitted to it">held out</span>}>
       <div className="predict-target-head">
         <span className="predict-target-symbol">{run.target.symbol}</span>
         <code className="predict-target-key">{run.target.key}</code>
@@ -55,7 +55,6 @@ export function TargetDetail({ run }: { run: PredictionRun }) {
           ? <EstimateText estimate={estimate} />
           : <p className="xs muted">Estimated error is not available for this model</p>}
       </div>
-      <p className="xs muted">Why a held-out target? It was held out of training, so the model never fitted to it.</p>
       <div>
         <Link to="/app/uncertainty" className="btn btn-outline sm">Open Uncertainty analysis</Link>
       </div>

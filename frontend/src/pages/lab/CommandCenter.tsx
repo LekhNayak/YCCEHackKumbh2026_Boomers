@@ -324,7 +324,7 @@ function StatusStrip({ config, source, preview }: { config: AppConfig; source: F
         <p className="xs muted" aria-live="polite">{active ? `Round ${shown} of ${total}` : 'No run yet'}</p>
         <p className="cc-source xs">
           <span className={`chip ${source === 'live' ? 'dark' : 'warn'}`}>{source === 'live' ? 'LIVE' : 'REPLAY'}</span>
-          <span className="muted">{source === 'live' ? 'computed now on this machine' : 'stored file, nothing is recomputed'}</span>
+          <span className="muted">{source === 'live' ? 'computed now' : 'stored file'}</span>
         </p>
       </div>
     </div>

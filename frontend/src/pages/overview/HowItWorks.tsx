@@ -2,9 +2,9 @@ import { AcquireDemo, LearnDemo, PredictDemo } from '../../explainers'
 import { Card } from '../../components/ui'
 
 const STEPS = [
-  { title: 'Predict', caption: 'Ask the frozen model for the effect of a held-out perturbation.', Demo: PredictDemo },
-  { title: 'Choose', caption: 'The policy picks 20 targets; the Simulated Oracle reveals their archived labels.', Demo: AcquireDemo },
-  { title: 'Learn', caption: 'The learner refits and the held-out score is measured again.', Demo: LearnDemo },
+  { title: 'Predict', caption: 'Ask the model for a held-out perturbation’s effect.', Demo: PredictDemo },
+  { title: 'Choose', caption: 'The policy picks 20 targets; the Oracle reveals their labels.', Demo: AcquireDemo },
+  { title: 'Learn', caption: 'Refit, then re-score on held-out targets.', Demo: LearnDemo },
 ]
 
 export function HowItWorks() {

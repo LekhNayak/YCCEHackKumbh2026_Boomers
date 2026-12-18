@@ -77,3 +77,4 @@
 .predict-target-symbol { font-size: 24px; line-height: 32px; font-weight: 600; color: var(--text-strong); }
 .predict-target-head .predict-target-key { font-size: var(--fs-xs); color: var(--text-subtle); }
 .predict-estimate-value { display: flex; align-items: baseline; gap: var(--sp-2); flex-wrap: wrap; margin: 0; }
+.predict-details summary { cursor: pointer; font-size: var(--fs-xs); color: var(--text-subtle); } .predict-details[open] summary { margin-bottom: 6px; }

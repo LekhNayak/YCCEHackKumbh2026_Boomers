@@ -32,15 +32,15 @@ export function Stage2Section() {
             <Segmented value={metric} onChange={setMetric} options={METRICS.map(m => ({ value: m.key, label: m.short }))} />
           </div>
           {!cmp.complete && (
-            <Notice>Partial run after round {cmp.n_rounds}. ALC-AUC uses the rounds so far and is not comparable to a complete run.</Notice>
+            <Notice>Partial run (round {cmp.n_rounds}): not comparable to a complete run.</Notice>
           )}
           {!summary || !scored ? (
-            <Notice>{summary ? 'No round has been scored yet.' : 'This metric is not defined for the current run (a null value in the comparison).'}</Notice>
+            <Notice>{summary ? 'No round has been scored yet.' : 'This metric is not defined for this run.'}</Notice>
           ) : (
             <>
               <Stage2Chart metric={metric} summary={summary} nRounds={cmp.n_rounds} policy={policy} />
               <GapTiles metric={metric} summary={summary} pds={pds} complete={cmp.complete} randomSeeds={randomSeeds} />
-              <p className="xs muted">Normalised area under the curve over rounds 1–10; round 0 is excluded.</p>
+              <p className="xs faint">ALC-AUC: normalised area over rounds 1–10, round 0 excluded.</p>
               <ArmTable summary={summary} policy={policy} complete={cmp.complete} nRounds={cmp.n_rounds} />
             </>
           )}

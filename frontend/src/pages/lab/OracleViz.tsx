@@ -79,7 +79,6 @@ export function OracleViz() {
         <Stat label="Newly labelled" value={revealedPhase && detail ? detail.newly_labelled : dash} />
         <Stat label="Cumulative labelled budget" value={learner ?? dash} sub={budget !== undefined ? `of ${budget}` : undefined} />
       </div>
-      <p className="xs faint">Retrospective simulation: no wet-lab experiment is run.</p>
     </Card>
   )
 }

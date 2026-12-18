@@ -108,7 +108,6 @@ export function PartitionMap() {
   return (
     <Card tour="partition-map" title="What the learner knows"
       aside={mode === 'replay' ? <span className="chip warn">REPLAY</span> : undefined}>
-      <p className="xs muted">Labelled targets, remaining candidates and the locked final partition.</p>
       <svg className="pm-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={summary}>
         {([[LABELLED, 'Labelled'], [POOL, 'Unlabelled candidates'], [HELD, 'Held-out evaluation']] as const).map(([b, name]) => (
           <g key={name}>

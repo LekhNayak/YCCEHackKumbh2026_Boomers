@@ -36,18 +36,18 @@ export function ImpactCase() {
       <div className="impact">
         <div className="impact-story">
           <h2 className="impact-head">Test the right 500 targets, not a random 500.</h2>
-          <p className="muted">Every wet-lab perturbation costs money and time, and a screen can only afford a few hundred of thousands of candidates. The Virtual Cell decides which ones are worth running.</p>
+          <p className="muted">A screen can only afford a few hundred of thousands of candidates. The Virtual Cell picks which to run.</p>
           <ol className="impact-steps">
-            <li><span className="impact-ico"><Target size={16} /></span><div><b>Predict</b><span>Stage 1 estimates how a knockdown shifts the cell before any experiment{ev ? `, discriminating perturbations at PDS ${fmt(ev.scores.full.pds_cosine)} (0.5 = chance)` : ''}.</span></div></li>
-            <li><span className="impact-ico"><FlaskConical size={16} /></span><div><b>Choose</b><span>Stage 2 picks the next 20 targets to measure, with a recorded reason for each, over {fixed.rounds} rounds.</span></div></li>
-            <li><span className="impact-ico"><ArrowRight size={16} /></span><div><b>Validate</b><span>The ranked shortlist goes to the wet lab. This product narrows what to test; a real experiment confirms it.</span></div></li>
+            <li><span className="impact-ico"><Target size={16} /></span><div><b>Predict</b><span>Estimate each knockdown’s effect{ev ? ` · PDS ${fmt(ev.scores.full.pds_cosine)} (0.5 = chance)` : ''}.</span></div></li>
+            <li><span className="impact-ico"><FlaskConical size={16} /></span><div><b>Choose</b><span>Pick the next {fixed.batch} targets, {fixed.rounds} rounds, with a reason each.</span></div></li>
+            <li><span className="impact-ico"><ArrowRight size={16} /></span><div><b>Validate</b><span>The shortlist goes to the wet lab, which confirms it.</span></div></li>
           </ol>
           <div className="impact-funnel" aria-label="From candidates to a validated shortlist">
-            <div><b className="tnum">{library ? library.toLocaleString('en-IN') : '2,000+'}</b><span>candidate targets in the {line} panel</span></div>
+            <div><b className="tnum">{library ? library.toLocaleString('en-IN') : '2,000+'}</b><span>candidates ({line})</span></div>
             <ArrowRight size={14} aria-hidden />
-            <div><b className="tnum">{planned}</b><span>labelled by active learning ({fixed.initial} + {fixed.batch * fixed.rounds})</span></div>
+            <div><b className="tnum">{planned}</b><span>labelled ({fixed.initial} + {fixed.batch * fixed.rounds})</span></div>
             <ArrowRight size={14} aria-hidden />
-            <div><b>Shortlist</b><span>sent to wet-lab validation</span></div>
+            <div><b>Shortlist</b><span>to the wet lab</span></div>
           </div>
         </div>
 
@@ -72,7 +72,7 @@ export function ImpactCase() {
             <div><span className="label-micro">Per screen</span><b className="tnum">{inr(money.perScreen)}</b><span className="xs muted">{Math.round(money.avoided)} fewer experiments</span></div>
             <div><span className="label-micro">Per year</span><b className="tnum">{inr(money.yearly)}</b><span className="xs muted">{screens} screens</span></div>
           </div>
-          <p className="xs faint">Savings = {planned} × {pct}% × cost × screens. The cost per perturbation is an assumption: replace it with your lab's quote.</p>
+          <p className="xs faint">Savings = {planned} × {pct}% × cost × screens. Cost is an assumption: use your lab's quote.</p>
         </div>
       </div>
 
@@ -82,7 +82,7 @@ export function ImpactCase() {
           <li>Stage 1: {ev ? <>PDS <b>{fmt(ev.scores.full.pds_cosine)}</b> against <b>{fmt(ev.scores.mean.pds_cosine)}</b> for Perturbation-Mean and <b>{fmt(ev.scores.ridge.pds_cosine)}</b> for Ridge-Linear ({modelLabel(ev.model)}, held-out development targets).</> : <>not computed yet. Run the Stage 1 scores below.</>}</li>
           <li>Stage 2: {cmp && gain !== undefined && gain !== null ? <>this run's ALC-AUC gain over Random is <b>{fmtSigned(gain, 4)}</b>{sd !== null && sd !== undefined && Math.abs(gain) < sd ? ', within Random seed variation.' : '.'}</> : <>no run yet. Open the Active Learning Lab.</>}</li>
         </ul>
-        <Notice>The share of experiments avoided is what a lab would need to confirm. Our archived benchmarks show the active-learning gain over Random is small and varies by split, so the conservative scenario is the honest starting point.</Notice>
+        <Notice>Archived benchmarks show the gain over Random is small and varies by split, so start with the conservative scenario.</Notice>
       </div>
     </Card>
   )

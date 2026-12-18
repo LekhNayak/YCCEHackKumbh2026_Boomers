@@ -2,7 +2,11 @@
 .shell { height: 100dvh; display: flex; overflow: hidden; background: #fff; }
 .side-wrap { flex: none; background: #fff; border-right: 1px solid var(--line); padding: 8px; transition: width var(--dur-med) var(--ease); }
 .side-panel { height: 100%; overflow-y: auto; display: flex; flex-direction: column; justify-content: space-between; padding: 0 16px; transition: padding var(--dur-med) var(--ease); }
-.side-panel[data-collapsed='true'] { padding: 0 8px; }
+.side-panel { overflow-x: hidden; }
+.side-panel[data-collapsed='true'] { padding: 0 4px; }
+.side-panel[data-collapsed='true'] .nav-item { justify-content: center; height: 40px; }
+.side-panel[data-collapsed='true'] .side-head { align-items: center; }
+.side-panel[data-collapsed='true'] .brand { justify-content: center; }
 .side-head { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--line-strong); }
 .side-panel[data-collapsed='true'] .side-head { flex-direction: column; justify-content: center; height: 88px; gap: 4px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }

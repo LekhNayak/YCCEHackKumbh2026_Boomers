@@ -14,8 +14,8 @@ const LATER = new Set(['confirmation_777', 'grouped_2026', 'calibrated_grouped_2
 function laterSummary(later: ArchiveRun[]): { verdict: string; details: string } {
   const above = later.filter(r => r.gain > 0).length
   const verdict = above === 0
-    ? 'Checks run after the policy was chosen (split 777 and the name-group stress tests) did not win: Selected was not above Random on ALC-AUC in any of them.'
-    : `Checks run after the policy was chosen (split 777 and the name-group stress tests): Selected was above Random in ${above} of ${later.length}.`
+    ? 'Post-hoc checks (split 777, name-group stress tests): Selected never beat Random on ALC-AUC.'
+    : `Post-hoc checks (split 777, name-group stress tests): Selected beat Random in ${above} of ${later.length}.`
   const details = later.map(r => `${r.source}, ${r.dataset} ${fmtSigned(r.gain, 4)}`).join(' · ')
   return { verdict, details }
 }
@@ -51,7 +51,7 @@ export function ArchiveSection() {
           </button>
         }
       />
-      <p className="eval-sub">Stored results from this repository (outputs/live_demo). Not recomputed here.</p>
+      <p className="eval-sub">Stored results, not recomputed here.</p>
       {error && <Notice tone="bad">{error}</Notice>}
       {!archive && !error && <Loading label="Reading archived benchmark runs…" />}
       {archive && (

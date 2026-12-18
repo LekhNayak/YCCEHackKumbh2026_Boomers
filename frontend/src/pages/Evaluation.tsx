@@ -9,7 +9,7 @@ export function Evaluation() {
     <div className="page eval-page">
       <PageHead
         title="Evaluation & Comparison"
-        sub="Held-out scores, reported honestly. Stage 1 and Stage 2 use different models, partitions and protocols; they are never compared with each other."
+        sub="Held-out scores. Stage 1 and Stage 2 use different protocols and are never compared."
       />
       <Stage1Section />
       <Stage2Section />

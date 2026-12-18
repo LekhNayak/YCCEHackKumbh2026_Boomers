@@ -33,7 +33,7 @@ export function ShiftCard({ run, rows, k, hideSelf, onHideSelf }: Props) {
         </label>
       }
     >
-      <p className="xs muted">Ranked predicted effects (delta vs non-targeting control). Not statistical significance calls.</p>
+      <p className="xs muted">Predicted delta vs non-targeting control, ranked. Not significance calls.</p>
       <RankedBars
         items={items}
         selectedKey={picked !== null && sel ? String(picked) : null}

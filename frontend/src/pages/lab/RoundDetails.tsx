@@ -116,16 +116,15 @@ export function RoundDetails() {
                 <dd className="tnum">{detail.batch.length ? explore : 'not recorded'}</dd>
               </div>
               {DIAGNOSTICS.map(d => (
-                <div key={d.key} className="round-details-diag">
+                <div key={d.key} className="round-details-diag" title={d.meaning}>
                   <dt>{d.label}</dt>
                   <dd className="tnum">{diagText(detail.diagnostics[d.key])}</dd>
-                  <small className="xs muted">{d.meaning}</small>
                 </div>
               ))}
             </dl>
           </div>
         </div>
-        <p className="xs muted round-details-note">Differences between arms are small; one round is not evidence of a win.</p>
+        <p className="xs muted round-details-note">Small gaps between arms are not evidence of a win.</p>
       </div>
     )
   }

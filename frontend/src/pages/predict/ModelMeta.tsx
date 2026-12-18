@@ -14,9 +14,14 @@ export function ModelMeta({ name, meta }: { name: string; meta: ModelMetadata })
         <dt>Kind</dt><dd>{meta.kind}</dd>
         <dt>Train n</dt><dd>{fmt(meta.n_train, 0)}</dd>
         <dt>Features</dt><dd>{fmt(meta.n_features, 0)}</dd>
-        <dt>Fingerprint</dt><dd title={meta.fingerprint}>{meta.fingerprint.slice(0, 12)}</dd>
-        <dt>Digest</dt><dd title={meta.digest}>{meta.digest ? meta.digest.slice(0, 12) : 'n/a'}</dd>
       </dl>
+      <details className="predict-details">
+        <summary>Checksums</summary>
+        <dl className="predict-kv">
+          <dt>Fingerprint</dt><dd title={meta.fingerprint}>{meta.fingerprint.slice(0, 12)}</dd>
+          <dt>Digest</dt><dd title={meta.digest}>{meta.digest ? meta.digest.slice(0, 12) : 'n/a'}</dd>
+        </dl>
+      </details>
       {weights.length > 0 && (
         <div className="hstack">
           {weights.map(([k, w]) => <span key={k} className="chip">{k} {fmt(w, 2)}</span>)}

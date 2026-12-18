@@ -12,9 +12,18 @@
 .unc-strip-marker { stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
 .unc-strip-scale { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
 
-.unc-signals { display: flex; flex-direction: column; gap: var(--sp-3); }
-.unc-signal { display: flex; flex-direction: column; gap: 4px; }
-.unc-signal-head { display: flex; justify-content: space-between; font-size: var(--fs-xs); color: var(--text-body); }
+/* bento: one hero tile, then the raw signals as a 2-up grid of small tiles */
+.unc-hero { display: flex; flex-direction: column; gap: var(--sp-3); }
+.unc-hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--sp-3); }
+.unc-signals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); }
+.unc-signal { display: flex; flex-direction: column; gap: 4px; padding: var(--sp-3); }
+.unc-signal-val { font-size: var(--fs-lg); font-weight: 600; color: var(--text); }
+.unc-signal .label-micro { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.unc-readout { flex: 1; }
+.unc-slot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 88px; padding: var(--sp-3); border: 1.5px dashed var(--line-strong); border-radius: var(--r-lg); color: var(--text-faint); font-size: var(--fs-xs); text-align: center; }
+.unc-slot-grow { flex: 1; min-height: 120px; }
+.unc-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-3); align-items: stretch; }
+@media (max-width: 560px) { .unc-pair, .unc-signals { grid-template-columns: minmax(0, 1fr); } }
 
 .unc-round { display: flex; flex-direction: column; gap: 6px; }
 .unc-round input[type='range'] { width: 100%; accent-color: var(--ink); }
