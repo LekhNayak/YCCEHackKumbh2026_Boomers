@@ -280,3 +280,61 @@ RPE1, select on loss: PDS **0.5300** vs ridge 0.5325 — **fails**, where PDS se
    targets absent from the measured panel, where the model currently has almost nothing to
    go on.
 6. **The baseline-stats block should either be made to earn its place or dropped.**
+
+---
+
+# Phase 1.5 — corrections
+
+Full detail in `docs/PHASE_1_5_CORRECTIONS.md`. Chronology and verdicts:
+
+| # | Correction | Verdict |
+|---|---|---|
+| 1 | RPE1 Ensembl grouping | **real bug, fixed** — `"nan"` id shared by `RBM14-RBM4`, `NEDD8-MDP1`, `PRSS50` merged three perturbations into one row; 2,391 → **2,393** targets as expected. K562 unaffected (0 cases). |
+| 2 | Panel-wide PDS exclusion | **adopted; Phase 1 figures unaffected.** Measured difference vs per-row masking is ±0.0005 on both cell lines — below noise. Dropping exclusion entirely is worth +0.027, so some exclusion remains essential. |
+| 3 | `split_seed` vs `model_seed` | **done** — separated throughout. Phase 1's single `--seed` moved both at once, so its seed sweep could not attribute spread to split or initialisation. |
+| 4 | PDS/loss blend | **evaluated** — validation picks w=1.00 on both cell lines; PDS rises monotonically with the weight, so there is no interior optimum on the headline metric. |
+| 5 | Reserved `final` split | **done** — five partitions; `final` read only under `--score-final`. |
+| 6 | Identical splits/features/conventions | **done** — one feature space and one significance mask per partition, shared by every predictor. |
+
+## What the corrections cost
+
+The reserved `final` and `calib` partitions reduced K562 training from 1,439 targets to 926.
+Phase 1.5 numbers are therefore **not** directly comparable with Phase 1's:
+
+| K562 dev | Phase 1 (1,439 train) | Phase 1.5 (926 train) |
+|---|---|---|
+| gpc_pds PDS | 0.6266 | 0.6073 |
+| ridge_linear PDS | 0.5623 | 0.5636 |
+| margin over ridge | +0.064 | +0.044 |
+
+The ranking is unchanged; the absolute PDS is lower, which is the expected price of holding
+back 25% more data.
+
+## The RPE1 trade-off, stated plainly
+
+On RPE1 no configuration clears all four gates:
+
+| RPE1 dev | PDS | vs ridge 0.5258 | MAE | vs ridge 0.1613 |
+|---|---|---|---|---|
+| gpc_pds (w=1.00) | 0.5513 | **+0.026 pass** | 0.1657 | **fail** |
+| blend_0.75 | 0.5403 | +0.015 pass | 0.1616 | fail by 0.0003 |
+| blend_0.50 | 0.5290 | +0.003 pass | 0.1588 | pass |
+
+`blend_0.50` passes everything on dev but its PDS (0.5259) sits *below* ridge (0.5264) on
+**validation** — a sign flip across splits, so that margin is noise. We do not claim the
+blend fixes RPE1.
+
+---
+
+# Phase 2 — uncertainty and active learning
+
+See `docs/PHASE_2_COMPLETION_REPORT.md` for the measured results. Two findings worth
+recording here because they contradict what we predicted in Phase 1:
+
+1. **The Phase 1 prediction that diversity would be the policy to beat Random was wrong.**
+   On K562, pure diversity sampling *lost* to Random (−0.0018 ALC-AUC) while the combined
+   uncertainty-plus-redundancy policy won (+0.0083).
+2. **Ensemble disagreement is roughly an order of magnitude below the assay noise floor**
+   (K562: mean member SD 0.0128 against a control-replicate noise floor of 0.1044). That is
+   the measured reason the uncertainty-error correlation is weak, and it is why subtracting
+   the noise floor *hurts* rather than helps — it clips nearly every gene to zero.

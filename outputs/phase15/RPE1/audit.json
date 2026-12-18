@@ -1,0 +1,29 @@
+{
+  "n_obs": 2679,
+  "n_genes_raw": 8749,
+  "n_control_rows": 130,
+  "n_core_control_rows": 113,
+  "core_control_matches_name": false,
+  "nonfinite_cells": 253,
+  "duplicate_obs_names": 0,
+  "duplicate_gene_ids": 0,
+  "duplicate_gene_symbols": 1,
+  "dropped_genes": [
+    "ATF3",
+    "CCL2"
+  ],
+  "n_genes": 8747,
+  "n_perturbation_rows": 2549,
+  "n_unique_targets": 2393,
+  "n_unique_targets_by_ensembl_only": 2391,
+  "n_targets_with_missing_ensembl": 3,
+  "replicate_histogram": {
+    "1": 2258,
+    "2": 116,
+    "3": 18,
+    "5": 1
+  },
+  "n_targets_measured": 2107,
+  "self_knockdown_median": -0.6398200392723083,
+  "fingerprint": "95350546:bcc5936126bc9a9b"
+}

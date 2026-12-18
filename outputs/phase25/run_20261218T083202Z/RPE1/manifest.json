@@ -1,0 +1,54 @@
+{
+  "cell_line": "RPE1",
+  "file": "95350546:bcc5936126bc9a9b",
+  "config": {
+    "split_seed": 20261218,
+    "start_seeds": [
+      20261218,
+      9137
+    ],
+    "model_seeds": [
+      20261218,
+      7,
+      101
+    ],
+    "fold_seed": 1701,
+    "folds": 3,
+    "epochs": [
+      12,
+      32
+    ],
+    "initial": 300,
+    "rounds": 10,
+    "batch": 20,
+    "random_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "policies": [
+      "uncertainty",
+      "diversity",
+      "combined",
+      "calibrated",
+      "calibrated_combined"
+    ]
+  },
+  "panel_dropped": [
+    "ATF3",
+    "CCL2"
+  ],
+  "code_sha256": "4feee627812a2a253d552b6267ba8e7b09c9817b66a36b4aff596db1f094b91e",
+  "numpy": "2.4.6",
+  "torch": "2.7.0+cu118",
+  "training": "initial + queried train rows",
+  "evaluation": "dev",
+  "selection": "CV within initial only",
+  "auc": "normalised trapezoid on 1..N",
+  "surrogates": [
+    "des_surrogate",
+    "delta_pearson_degs"
+  ]
+}

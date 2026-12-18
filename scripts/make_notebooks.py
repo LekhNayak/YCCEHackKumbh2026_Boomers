@@ -10,7 +10,9 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 NB_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "notebooks")
 SEED = 20261218
 
@@ -876,7 +878,9 @@ def main():
         "language_info": {"name": "python", "version": "3.11"},
     }
     written = []
-    for fn, cells in build().items():
+    from notebooks_phase2 import build_phase2
+    all_nbs = {**build(), **build_phase2(md, code, header, BOOTSTRAP)}
+    for fn, cells in all_nbs.items():
         for i, c in enumerate(cells):          # nbformat 4.5 requires a per-cell id
             c["id"] = f"c{i:03d}"
         nb = {"cells": cells, "metadata": meta, "nbformat": 4, "nbformat_minor": 5}

@@ -1,0 +1,176 @@
+{
+  "random_mean": {
+    "selected_pds_auc": 0.5523352681512373,
+    "selected_mae_auc": 0.15701928039391835,
+    "ridge_pds_auc": 0.5227503635348207,
+    "ridge_mae_auc": 0.1685553913315137,
+    "mean_pds_auc": 0.5,
+    "mean_mae_auc": 0.16134782218270832,
+    "end_pds": 0.5558737025567607,
+    "end_mae": 0.15663486421108247
+  },
+  "random_sd": {
+    "selected_pds_auc": 0.0011876942716090488,
+    "selected_mae_auc": 0.00029799928780173076,
+    "ridge_pds_auc": 0.0036180438274375864,
+    "ridge_mae_auc": 0.00015767838994244318,
+    "mean_pds_auc": 0.0,
+    "mean_mae_auc": 0.00012454852711302295,
+    "end_pds": 0.0021095643720645957,
+    "end_mae": 0.00039512062357074853
+  },
+  "by_policy": {
+    "random_0": {
+      "selected_pds_auc": 0.5515730985961764,
+      "selected_mae_auc": 0.1565291608373324,
+      "ridge_pds_auc": 0.5229800691278104,
+      "ridge_mae_auc": 0.16840543266799715,
+      "mean_pds_auc": 0.5,
+      "mean_mae_auc": 0.16130930185317993,
+      "end_pds": 0.5546988064300276,
+      "end_mae": 0.15616008639335632
+    },
+    "random_1": {
+      "selected_pds_auc": 0.5514581161201974,
+      "selected_mae_auc": 0.15718819863266414,
+      "ridge_pds_auc": 0.5263867491773998,
+      "ridge_mae_auc": 0.16877032071352005,
+      "mean_pds_auc": 0.5,
+      "mean_mae_auc": 0.16155563957161373,
+      "end_pds": 0.5556324987161732,
+      "end_mae": 0.156489759683609
+    },
+    "random_2": {
+      "selected_pds_auc": 0.5541589075108627,
+      "selected_mae_auc": 0.15721816817919412,
+      "ridge_pds_auc": 0.5260910799534537,
+      "ridge_mae_auc": 0.16839647624227735,
+      "mean_pds_auc": 0.5,
+      "mean_mae_auc": 0.16134796705510882,
+      "end_pds": 0.5591649678654238,
+      "end_mae": 0.15706588327884674
+    },
+    "random_3": {
+      "selected_pds_auc": 0.5515540789384956,
+      "selected_mae_auc": 0.15722084210978615,
+      "ridge_pds_auc": 0.5181581536407948,
+      "ridge_mae_auc": 0.1686258249812656,
+      "mean_pds_auc": 0.5,
+      "mean_mae_auc": 0.1612242286403974,
+      "end_pds": 0.5563094256236286,
+      "end_mae": 0.15643399953842163
+    },
+    "random_4": {
+      "selected_pds_auc": 0.5529321395904548,
+      "selected_mae_auc": 0.15694003221061495,
+      "ridge_pds_auc": 0.5201357657746448,
+      "ridge_mae_auc": 0.16857890205250847,
+      "mean_pds_auc": 0.5,
+      "mean_mae_auc": 0.1613019737932417,
+      "end_pds": 0.5535628141485505,
+      "end_mae": 0.1570245921611786
+    },
+    "uncertainty": {
+      "selected_pds_auc": 0.5532001438577745,
+      "selected_mae_auc": 0.15748571273353365,
+      "ridge_pds_auc": 0.5244350729403872,
+      "ridge_mae_auc": 0.16789410263299942,
+      "mean_pds_auc": 0.5,
+      "mean_mae_auc": 0.16160023129648632,
+      "end_pds": 0.5561149063973483,
+      "end_mae": 0.15697409212589264
+    },
+    "diversity": {
+      "selected_pds_auc": 0.5566059593774693,
+      "selected_mae_auc": 0.15691597511370978,
+      "ridge_pds_auc": 0.5269884619840268,
+      "ridge_mae_auc": 0.16911579254600737,
+      "mean_pds_auc": 0.5,
+      "mean_mae_auc": 0.1612112811870045,
+      "end_pds": 0.5621060985667823,
+      "end_mae": 0.1565340757369995
+    },
+    "combined": {
+      "selected_pds_auc": 0.5497057140238852,
+      "selected_mae_auc": 0.15723497834470537,
+      "ridge_pds_auc": 0.5248141692991601,
+      "ridge_mae_auc": 0.16735387179586622,
+      "mean_pds_auc": 0.5,
+      "mean_mae_auc": 0.1615123583210839,
+      "end_pds": 0.5509095719020868,
+      "end_mae": 0.15669745206832886
+    },
+    "calibrated": {
+      "selected_pds_auc": 0.5505438757566797,
+      "selected_mae_auc": 0.1565294729338752,
+      "ridge_pds_auc": 0.5217269330456178,
+      "ridge_mae_auc": 0.16934853378269407,
+      "mean_pds_auc": 0.5,
+      "mean_mae_auc": 0.16340884235170153,
+      "end_pds": 0.5550722833444858,
+      "end_mae": 0.15588632225990295
+    },
+    "calibrated_combined": {
+      "selected_pds_auc": 0.5488930559229808,
+      "selected_mae_auc": 0.15667102651463616,
+      "ridge_pds_auc": 0.5208624031510386,
+      "ridge_mae_auc": 0.16966603530777824,
+      "mean_pds_auc": 0.5,
+      "mean_mae_auc": 0.1634834102458424,
+      "end_pds": 0.5576944025147446,
+      "end_mae": 0.15607723593711853
+    }
+  },
+  "vs_random": {
+    "uncertainty": {
+      "selected_pds_auc": 0.0008648757065371493,
+      "selected_mae_auc": 0.00046643233961529695,
+      "ridge_pds_auc": 0.0016847094055664202,
+      "ridge_mae_auc": -0.0006612886985142841,
+      "mean_pds_auc": 0.0,
+      "mean_mae_auc": 0.000252409113777996,
+      "end_pds": 0.00024120384058756716,
+      "end_mae": 0.00033922791481016956
+    },
+    "diversity": {
+      "selected_pds_auc": 0.004270691226231915,
+      "selected_mae_auc": -0.00010330528020857654,
+      "ridge_pds_auc": 0.004238098449206085,
+      "ridge_mae_auc": 0.000560401214493661,
+      "mean_pds_auc": 0.0,
+      "mean_mae_auc": -0.0001365409957038155,
+      "end_pds": 0.006232396010021568,
+      "end_mae": -0.00010078847408295788
+    },
+    "combined": {
+      "selected_pds_auc": -0.0026295541273521073,
+      "selected_mae_auc": 0.00021569795078701937,
+      "ridge_pds_auc": 0.0020638057643393992,
+      "ridge_mae_auc": -0.0012015195356474828,
+      "mean_pds_auc": 0.0,
+      "mean_mae_auc": 0.00016453613837558168,
+      "end_pds": -0.004964130654673937,
+      "end_mae": 6.258785724638782e-05
+    },
+    "calibrated": {
+      "selected_pds_auc": -0.0017913923945576116,
+      "selected_mae_auc": -0.0004898074600431512,
+      "ridge_pds_auc": -0.0010234304892029478,
+      "ridge_mae_auc": 0.0007931424511803675,
+      "mean_pds_auc": 0.0,
+      "mean_mae_auc": 0.002061020168993205,
+      "end_pds": -0.0008014192122749453,
+      "end_mae": -0.0007485419511795155
+    },
+    "calibrated_combined": {
+      "selected_pds_auc": -0.0034422122282565804,
+      "selected_mae_auc": -0.0003482538792821954,
+      "ridge_pds_auc": -0.001887960383782139,
+      "ridge_mae_auc": 0.001110643976264536,
+      "mean_pds_auc": 0.0,
+      "mean_mae_auc": 0.002135588063134075,
+      "end_pds": 0.00182069995798384,
+      "end_mae": -0.0005576282739639393
+    }
+  }
+}

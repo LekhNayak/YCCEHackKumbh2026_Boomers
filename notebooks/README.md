@@ -1,12 +1,8 @@
-# Notebooks — HackKumbh 2026 MED-01, Phase 1
+# HackKumbh MED-01 notebooks
 
-Five Kaggle-ready notebooks covering Stage 1: dataset audit through to a trained, evaluated
-perturbation predictor.
-
-**These notebooks have not been executed on Kaggle.** They were authored and validated
-locally: every notebook passes `nbformat.validate`, and the identical code path was run
-end-to-end on CPU via `scripts/run_phase1.py`, which is where the metrics in
-`docs/PHASE_1_COMPLETION_REPORT.md` come from. Run them on Kaggle to reproduce under GPU.
+The nine notebooks cover data inspection, prediction, uncertainty and retrospective
+replay. Notebook 08 is the entry point for the corrected model comparison.
+The notebooks were validated locally. Kaggle execution remains unverified.
 
 ## Order
 
@@ -17,6 +13,14 @@ end-to-end on CPU via `scripts/run_phase1.py`, which is where the metrics in
 | 02 | `02_preprocessing_and_baselines_v1.ipynb` | Frozen features, target-gene splits, all mandatory Stage 1 baselines | 00 |
 | 03 | `03_virtual_cell_predictor_v1.ipynb` | Quick pilot smoke test, then primary GPC-RLR v1 training | 02 |
 | 04 | `04_model_evaluation_and_diagnostics_v1.ipynb` | Stage 1 gate checks, collapse diagnostic, per-target analysis, ablations | 03 |
+| 05 | `05_uncertainty_estimation_v1.ipynb` | Three-member deep ensemble, per-target epistemic uncertainty, calibration on the `calib` partition | 00 |
+| 06 | `06_virtual_oracle_v1.ipynb` | The simulated oracle and a demonstration that its budget and no-leakage rules are enforced in code | 00 |
+| 07 | `07_active_learning_benchmark_v1.ipynb` | The 10-round loop under four policies, ALC-AUC against Uniform Random over five seeds | 00 |
+| 08 | `08_phase25_replay_v1.ipynb` | Corrected replay and model comparisons for both lines | 00 and repository folders src, scripts, configs |
+
+Notebooks 05–07 are Phase 2. They use the five-way split (`train`/`val`/`calib`/`dev`/`final`)
+and never read the reserved `final` partition. Notebook 07 is the long one — 264 model fits,
+roughly 30–60 minutes on CPU.
 
 Each notebook re-derives its own state from the seed and does **not** depend on a previous
 notebook's in-memory variables, so any one can be run on its own in a fresh session.
@@ -46,14 +50,34 @@ Both the data and the `virtualcell` package must be reachable. Every notebook's 
 locates them and raises an actionable error if it cannot. See `docs/KAGGLE_SETUP.md`
 sections 1 and 2.
 
+## Phase 2.5
+
+Notebook 08 invokes the same Python worker as the local benchmark. Attach the
+repository with src, configs and scripts under one root. Each run has its own
+output directory. For details see [the protocol](../docs/PHASE_2_5.md).
+
 ## Command-line equivalent
 
 The notebooks exist because the track requires them; the same pipeline runs headless, which
 is what the ablations and the seed sweep use:
 
 ```bash
-python tests/test_metrics.py                                   # 5 self-checks
+python tests/test_metrics.py                                   # 9 self-checks
+python tests/test_phase2.py                                    # 15 self-checks
+
+# Phase 1 (three-way split, preserved exactly as originally reported)
 python scripts/run_phase1.py --cell-line K562 --also-audit-other
-python scripts/run_phase1.py --cell-line RPE1
 python scripts/run_phase1.py --cell-line K562 --quick           # smoke test, ~30 s
+
+# Phase 1.5 corrections (five-way split with a reserved 'final' partition)
+python scripts/run_phase15.py --cell-line K562
+python scripts/run_phase15.py --cell-line RPE1
+
+# Phase 2 uncertainty and active learning
+python scripts/run_phase2.py --cell-line K562 --quick           # 3-round smoke test
+python scripts/run_phase2.py --cell-line K562
+python scripts/compare_uncertainty.py --cell-line K562
+
+# Phase 2.5 and corrected Phase 2 for both datasets
+python scripts/phase25_jobs.py start
 ```
