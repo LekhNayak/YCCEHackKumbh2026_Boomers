@@ -1,7 +1,7 @@
 # HackKumbh MED-01 notebooks
 
-The ten notebooks cover data inspection, prediction, uncertainty and retrospective
-replay. Notebook 09 runs the latest policy and fidelity comparison.
+The eleven notebooks cover data inspection, prediction, uncertainty and retrospective
+replay. Notebook 09 runs the policy comparison. Notebook 10 covers the Stage 1 ablations and DES overlap proxy.
 The notebooks were validated locally. Kaggle execution remains unverified.
 
 ## Order
@@ -18,6 +18,7 @@ The notebooks were validated locally. Kaggle execution remains unverified.
 | 07 | `07_active_learning_benchmark_v1.ipynb` | The 10-round loop under four policies, ALC-AUC against Uniform Random over five seeds | 00 |
 | 08 | `08_phase25_replay_v1.ipynb` | Corrected replay and model comparisons for both lines | 00 and repository folders src, scripts, configs |
 | 09 | `09_phase26_replay_v1.ipynb` | [Paired acquisition and fidelity benchmark](../docs/PHASE_2_6.md) | 00 and repository folders src, scripts, configs |
+| 10 | `10_stage1_heterogeneous_v1.ipynb` | [Stage 1 evaluation and ablations](../docs/STAGE1.md) | 00, repository folders, XGBoost and cell-eval2 |
 
 Notebooks 05–07 are Phase 2. They use the five-way split (`train`/`val`/`calib`/`dev`/`final`)
 and never read the reserved `final` partition. Notebook 07 is the long one — 264 model fits,

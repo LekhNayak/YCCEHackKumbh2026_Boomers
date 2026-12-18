@@ -546,4 +546,47 @@ reference on the same batches to isolate the effect of changing the predictor.""
     for method, row in report["dev"].items():
         print(method, row)"""),
     ]
+    nbs["10_stage1_heterogeneous_v1.ipynb"] = [
+        md("""# Stage 1 | Heterogeneous ensemble and ablations
+
+Attach both Replogle H5AD files and the src, scripts and configs folders of the
+repository. Use an environment containing cell-eval2 0.22.0 and XGBoost 3.0.0.
+The benchmark uses signed pseudobulk profiles. DE overlap uses locally estimated
+gene sets because these files do not provide paired cell-level Wilcoxon results.
+
+The two-line benchmark runs sequentially in the notebook to limit memory use.
+The background launcher runs both workers in parallel on the development machine."""),
+        code(bootstrap),
+        md("## 1. Find the benchmark and check the environment"),
+        code("""from pathlib import Path
+from datetime import datetime, timezone
+import importlib.metadata as metadata
+import json, subprocess
+repo = Path(_pkg).resolve().parent
+worker = repo / "scripts" / "run_phase27.py"
+data = find_data_dir(required=("K562", "RPE1"))
+base = Path(OUT_ROOT) if ON_KAGGLE else repo / "outputs"
+out = base / "phase27" / datetime.now(timezone.utc).strftime("nb_%Y%m%dT%H%M%SZ")
+assert worker.is_file() and (repo / "configs/phase27.json").is_file()
+for package in ("cell-eval2", "xgboost", "numpy", "scikit-learn", "torch"):
+    print(package, metadata.version(package))
+print(out)"""),
+        md("""## 2. Fit, freeze and evaluate
+
+Each worker uses three training folds for weights and a separate validation panel for
+the correction. Only the locked model enters the development comparison.
+The reserved final set remains unscored."""),
+        code("""for line in ("K562", "RPE1"):
+    subprocess.run([sys.executable, "-B", str(worker), "--line", line, "--data-dir", data,
+                    "--out", str(out)], check=True)
+subprocess.run([sys.executable, "-B", str(repo / "scripts/report_phase27.py"),
+                "--run", str(out)], check=True)"""),
+        md("""## 3. Inspect the ablations
+
+Compare the ensemble with each single family, each two-family variant, an equal
+mixture, Phase 2.6 and the mandatory baselines. The sign score in older reports
+is shown separately from overlap."""),
+        code("""from IPython.display import Markdown, display
+display(Markdown((out / "EVAL_REPORT.md").read_text(encoding="utf-8")))"""),
+    ]
     return nbs
