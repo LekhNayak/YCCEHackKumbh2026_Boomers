@@ -1,14 +1,14 @@
 /* Pipeline: one round as eight connected steps. Wraps to 4 + 4 below 1000px (container query). */
 .pipeline-flow { container-type: inline-size; display: flex; flex-direction: column; gap: var(--sp-3); }
 .pipeline-working { align-self: flex-start; }
-.pipeline-nodes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 20px; row-gap: 20px; }
+.pipeline-nodes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 20px; row-gap: 20px; grid-auto-rows: 112px; }
 .pipeline-item { position: relative; min-width: 0; display: flex; }
 .pipeline-link { position: absolute; left: 100%; top: 50%; margin-top: -1px; width: 20px; height: 2px; overflow: visible; }
 .pipeline-link line { stroke: var(--line-strong); stroke-width: 1; }
 /* No connector across the wrap point (4 | 5) in the 4-column layout, and none after the last step. */
 .pipeline-item:nth-child(4) .pipeline-link, .pipeline-item:nth-child(8) .pipeline-link { display: none; }
 @container (min-width: 1000px) {
-  .pipeline-nodes { grid-template-columns: repeat(8, minmax(0, 1fr)); row-gap: 0; }
+  .pipeline-nodes { grid-template-columns: repeat(8, minmax(0, 1fr)); row-gap: 0; grid-auto-rows: 132px; }
   .pipeline-item:nth-child(4) .pipeline-link { display: block; }
 }
 .pipeline-link.is-flowing line { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 4 4; animation: pipeline-dash 1.2s linear infinite; }
@@ -37,5 +37,6 @@
 .pipeline-chip { font-size: var(--fs-micro); line-height: 14px; padding: 1px 5px; border-radius: var(--r-pill); background: #fff; border: 1px solid var(--line); color: var(--text-body); white-space: nowrap; }
 .pipeline-missing { width: 100%; font-size: var(--fs-micro); line-height: 13px; color: var(--text-faint); }
 
-.pipeline-caption { font-size: var(--fs-xs); line-height: 16px; color: var(--text-muted); min-height: 16px; }
+.pipeline-card .card-head { min-height: 28px; }
+.pipeline-caption { font-size: var(--fs-xs); line-height: 16px; color: var(--text-muted); min-height: 32px; }
 .pipeline-explain { font-size: var(--fs-xs); line-height: 16px; color: var(--text-body); padding: 6px 10px; border-left: 2px solid var(--ink); background: var(--surface-field); border-radius: var(--r-md); }

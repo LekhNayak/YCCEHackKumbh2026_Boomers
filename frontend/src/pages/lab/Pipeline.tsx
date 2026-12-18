@@ -38,18 +38,15 @@ const SIGNAL: Record<string, string> = {
 const nice = (k: string) => SIGNAL[k] ?? k
 const has = (v: unknown) => v !== null && v !== undefined
 
+const Value = ({ children }: { children: ReactNode }) => <span className="pipeline-value">{children}</span>
+
 function Recorded({ batch, diag }: { batch: BatchTarget[]; diag: RoundDetail['diagnostics'] }) {
   const present: string[] = [...BATCH_KEYS.filter(k => batch.some(b => has(b[k]))), ...DIAG_KEYS.filter(k => has(diag[k]))]
   const missing = ALL_KEYS.filter(k => !present.includes(k))
-  return (
-    <span className="pipeline-chips">
-      {present.map(k => <span key={k} className="pipeline-chip">{nice(k)}</span>)}
-      {missing.length > 0 && <span className="pipeline-missing">Not recorded: {missing.map(nice).join(', ')}</span>}
-    </span>
-  )
+  // One fixed line: the full list is a tooltip, so this card never grows with the number of signals.
+  const title = `${present.map(nice).join(', ')}${missing.length ? `. Not recorded: ${missing.map(nice).join(', ')}` : ''}`
+  return <Value><span title={title}>{present.length} signals scored</span></Value>
 }
-
-const Value = ({ children }: { children: ReactNode }) => <span className="pipeline-value">{children}</span>
 
 export function Pipeline() {
   const { state, shown, mode, stage, traceRound, details, loadDetail } = useSim()
@@ -89,23 +86,21 @@ export function Pipeline() {
     }
   }
 
-  const caption = idle ? 'Initialize a run to watch it'
+  const baseCaption = idle ? 'Initialize a run to watch it'
     : inFlight ? (stage === 'select' ? (detail ? `The policy picks ${batch.length} targets` : 'The policy picks its targets') : (CAPTION[stage] ?? ''))
     : fixed && shown >= fixed.rounds ? 'All rounds are complete'
     : shown > 0 ? 'Press play or next to watch the next round'
     : 'Press play or next to watch round 1'
 
-  const aside = stage === 'computing' ? <span className="chip dark">Live computation</span>
+  // A clicked step explains itself in the caption line, so nothing is inserted below the grid.
+  const caption = open !== null ? `${STEPS[open].title}: ${STEPS[open].why}` : baseCaption
+
+  const aside = stage === 'computing' ? <span className="chip dark"><Loader2 size={12} className="spin" aria-hidden="true" /> Live computation · round {n}</span>
     : inFlight ? <span className="chip outline">Playback of the recorded round</span> : undefined
 
   return (
-    <Card tour="pipeline" title="One round, step by step" aside={aside}>
+    <Card tour="pipeline" title="One round, step by step" aside={aside} className="pipeline-card">
       <div className="pipeline-flow">
-        {stage === 'computing' && (
-          <span className="chip pipeline-working" role="status">
-            <Loader2 size={12} className="spin" aria-hidden="true" />Backend working on round {n}
-          </span>
-        )}
         <ol className="pipeline-nodes">
           {STEPS.map((s, i) => {
             const Icon = s.icon
@@ -147,7 +142,6 @@ export function Pipeline() {
           {caption}
         </motion.p>
       </AnimatePresence>
-      {open !== null && <p className="pipeline-explain">{STEPS[open].title}: {STEPS[open].why}</p>}
     </Card>
   )
 }
