@@ -1,0 +1,50 @@
+
+################################################################################
+### K562
+################################################################################
+  Perturbation-Mean dev: pds_l1 0.50000 mae 0.11260 dir 0.76034
+  truth dispersion 3.691  calls 541
+  SHIPPED kernel @gain 1.4: pds_l1 0.69781 cos 0.79535 mae 0.10863 disp 2.368 calls 217
+  own    K=16  (eff 16  ) dev pds_l1 0.51618 cos 0.53334 mae 0.11091 dir 0.78089 disp 0.362 calls 5 ovlp 0.08361 [3 gates] errcorr 0.882
+  own    K=32  (eff 32  ) dev pds_l1 0.52104 cos 0.53874 mae 0.11092 dir 0.77973 disp 0.432 calls 8 ovlp 0.08565 [3 gates] errcorr 0.889
+  own    K=64  (eff 64  ) dev pds_l1 0.52271 cos 0.54220 mae 0.11134 dir 0.77976 disp 0.509 calls 9 ovlp 0.08624 [3 gates] errcorr 0.890
+  own    K=128 (eff 128 ) dev pds_l1 0.52342 cos 0.54644 mae 0.11221 dir 0.76451 disp 0.634 calls 11 ovlp 0.08486 [3 gates] errcorr 0.890
+  donor  K=16  (eff 16  ) dev pds_l1 0.50480 cos 0.51260 mae 0.11192 dir 0.77389 disp 0.258 calls 3 ovlp 0.08189 [3 gates] errcorr 0.864
+  donor  K=32  (eff 32  ) dev pds_l1 0.50776 cos 0.51844 mae 0.11166 dir 0.77707 disp 0.296 calls 3 ovlp 0.08256 [3 gates] errcorr 0.871
+  donor  K=64  (eff 64  ) dev pds_l1 0.50872 cos 0.52090 mae 0.11182 dir 0.77456 disp 0.341 calls 3 ovlp 0.08213 [3 gates] errcorr 0.872
+  donor  K=128 (eff 128 ) dev pds_l1 0.51169 cos 0.52425 mae 0.11201 dir 0.77682 disp 0.421 calls 5 ovlp 0.08280 [3 gates] errcorr 0.875
+  both   K=16  (eff 32  ) dev pds_l1 0.52307 cos 0.53528 mae 0.11073 dir 0.78417 disp 0.388 calls 10 ovlp 0.08275 [3 gates] errcorr 0.892
+  both   K=32  (eff 64  ) dev pds_l1 0.52617 cos 0.54154 mae 0.11087 dir 0.78279 disp 0.473 calls 11 ovlp 0.08411 [3 gates] errcorr 0.894
+  both   K=64  (eff 128 ) dev pds_l1 0.52688 cos 0.54258 mae 0.11190 dir 0.77395 disp 0.592 calls 13 ovlp 0.08489 [3 gates] errcorr 0.890
+  both   K=128 (eff 256 ) dev pds_l1 0.52689 cos 0.54986 mae 0.11370 dir 0.75201 disp 0.778 calls 16 ovlp 0.07239 [fails gate] errcorr 0.890
+
+  >> best bilinear: both K=128 dev pds_l1 0.52689 (kernel 0.69781)
+  >> dispersion: best bilinear 0.778 vs kernel 2.368 vs truth 3.691
+  >> calls: best bilinear 16 vs kernel 217 vs truth 541
+  >> error correlation with the kernel model: 0.890
+
+################################################################################
+### RPE1
+################################################################################
+  Perturbation-Mean dev: pds_l1 0.50000 mae 0.16123 dir 0.79571
+  truth dispersion 1.837  calls 1241
+  SHIPPED kernel @gain 1.3: pds_l1 0.67822 cos 0.68939 mae 0.15297 disp 1.180 calls 488
+  own    K=16  (eff 16  ) dev pds_l1 0.51880 cos 0.51021 mae 0.15920 dir 0.79748 disp 0.172 calls 36 ovlp 0.02563 [3 gates] errcorr 0.894
+  own    K=32  (eff 32  ) dev pds_l1 0.52055 cos 0.51251 mae 0.15915 dir 0.79844 disp 0.202 calls 39 ovlp 0.02843 [3 gates] errcorr 0.895
+  own    K=64  (eff 64  ) dev pds_l1 0.52391 cos 0.51511 mae 0.15949 dir 0.79699 disp 0.248 calls 50 ovlp 0.03193 [3 gates] errcorr 0.897
+  own    K=128 (eff 128 ) dev pds_l1 0.52558 cos 0.51734 mae 0.16027 dir 0.79138 disp 0.326 calls 62 ovlp 0.04393 [fails gate] errcorr 0.899
+  donor  K=16  (eff 16  ) dev pds_l1 0.50278 cos 0.50349 mae 0.16075 dir 0.79518 disp 0.121 calls 7 ovlp 0.02305 [fails gate] errcorr 0.886
+  donor  K=32  (eff 32  ) dev pds_l1 0.50418 cos 0.50678 mae 0.16070 dir 0.79577 disp 0.153 calls 11 ovlp 0.02377 [3 gates] errcorr 0.887
+  donor  K=64  (eff 64  ) dev pds_l1 0.50713 cos 0.50780 mae 0.16066 dir 0.79478 disp 0.189 calls 19 ovlp 0.02672 [fails gate] errcorr 0.890
+  donor  K=128 (eff 128 ) dev pds_l1 0.50788 cos 0.51001 mae 0.16124 dir 0.79227 disp 0.240 calls 28 ovlp 0.02731 [fails gate] errcorr 0.894
+  both   K=16  (eff 32  ) dev pds_l1 0.51851 cos 0.51433 mae 0.15901 dir 0.79724 disp 0.224 calls 42 ovlp 0.03078 [3 gates] errcorr 0.898
+  both   K=32  (eff 64  ) dev pds_l1 0.52077 cos 0.51681 mae 0.15931 dir 0.79553 disp 0.279 calls 51 ovlp 0.03919 [fails gate] errcorr 0.898
+  both   K=64  (eff 128 ) dev pds_l1 0.52688 cos 0.51720 mae 0.15995 dir 0.79427 disp 0.339 calls 66 ovlp 0.04029 [fails gate] errcorr 0.900
+  both   K=128 (eff 256 ) dev pds_l1 0.52971 cos 0.51664 mae 0.16244 dir 0.78301 disp 0.446 calls 93 ovlp 0.04536 [fails gate] errcorr 0.901
+
+  >> best bilinear: both K=128 dev pds_l1 0.52971 (kernel 0.67822)
+  >> dispersion: best bilinear 0.446 vs kernel 1.180 vs truth 1.837
+  >> calls: best bilinear 93 vs kernel 488 vs truth 1241
+  >> error correlation with the kernel model: 0.901
+
+wrote outputs/bilinear.json

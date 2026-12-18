@@ -62,20 +62,71 @@ dev panels. K562 `g = 1.55` scored higher on PDS and was **rejected** — its MA
 crosses the baseline on seed 777, which is a mandatory gate. `gain=1.0` recovers the
 raw model exactly.
 
+### Per-gene is safe, per-target is not
+
+The gain above is one number per line. Two obvious refinements exist and only one of them
+works, for a reason worth stating because it generalises.
+
+**Per readout gene — shipped.** The per-gene sd ratio against truth has a median of 2.60
+(K562) / 2.45 (RPE1) with a wide spread, so one constant is the wrong shape. The shipped
+model scales each readout gene by its own matched ratio, shrunk back toward the constant by
+`lam` (`gene_var`, lam 10 / 30; `lam -> inf` is exactly the constant). Worth **+0.0071 /
++0.0022 PDS-L1 and +23 / +16 DEG calls**, clearing all three gates on 5/5 split seeds and
+beating the constant on *both* PDS variants on 5/5.
+
+**Per target — measured, and rejected.** Making the gain depend on the target is very
+tempting: 53.5% of K562 knockdowns move the transcriptome less than the control floor, and
+donor strength predicts which ones at AUC 0.826, before any query. Amplifying only the
+responders does exactly what you would hope on two of the three things the metric pays for:
+
+| K562, `donor` arm | ΔPDS-L1 | Δcalls | ΔDES overlap | **ΔPDS-cosine** |
+|---|---|---|---|---|
+| spread 0.4 | +0.0112 | +88.9 | +0.0137 | **−0.0439** |
+| spread 0.8 | +0.0199 | +187.0 | +0.0255 | **−0.0813** |
+
+| RPE1, `donor` arm | ΔPDS-L1 | Δcalls | ΔDES overlap | **ΔPDS-cosine** |
+|---|---|---|---|---|
+| spread 0.4 | +0.0135 | +115.7 | +0.0162 | **−0.0193** |
+| spread 0.8 | +0.0224 | +231.6 | +0.0267 | **−0.0274** |
+
+RPE1 spread 0.8 clears all three mandatory gates on 5/5 seeds. It is still rejected, because
+`cell_eval2`'s `vcc2026` profile scores **`pds_cosine`**, not `pds_l1`, and cosine falls on
+5 seeds out of 5 for every arm and every spread.
+
+We checked whether that loss was an artefact of writing the on-target dip *after* scaling.
+It is not: `scripts/24_dip_scaling.py` scores three dip treatments — unscaled dip, scaled
+dip, no dip write — and all three return `pds_cosine` identical to five decimals. The
+control settles it. `scale_full`, which multiplies the whole row instead of the deviation
+from the mean, is a genuine per-row rescale, so its cosine is **exactly invariant** —
+measured drift 0.000000 across every spread on both lines — but it pays the same cost up
+front by not re-centring (K562 0.717 vs 0.795 at spread 0).
+
+The principle, which is what to take away:
+
+> A rank metric tolerates an amplitude change applied **identically to every row**, because
+> every competitor moves together. It does not tolerate an amplitude change applied **per
+> row**, because that moves rows relative to one another. Per-gene scaling is the first kind.
+> Per-target scaling is the second.
+
+That is why the cosine clause is in the eligibility rule at all, and it is doing real work:
+it is the only gate that rejects the per-target gain.
+
 ## 4. Measured, through *your* evaluator
 
 `POST /api/prediction/evaluate`, development partition, this checkout:
 
 | | K562 (n=309) | RPE1 (n=359) |
 |---|---|---|
-| PDS (cosine) | **0.7953** | **0.6894** |
-| PDS (L1) | **0.6978** | **0.6782** |
-| MAE | **0.1086** | **0.1530** |
-| DES overlap (proxy) | 0.2030 | 0.1793 |
-| Direction at DE (proxy) | 0.8185 | 0.7997 |
-| Δ Pearson on DEGs (proxy) | 0.6207 | 0.6399 |
-| Dispersion ratio | 2.368 | 1.180 |
-| Mean predicted calls | 216.6 | 488.4 |
+| PDS (cosine) | **0.8021** | **0.6923** |
+| PDS (L1) | **0.7049** | **0.6804** |
+| MAE | **0.1099** | **0.1536** |
+| DES overlap (proxy) | 0.2057 | 0.1809 |
+| Direction at DE (proxy) | 0.8152 | 0.7980 |
+| Dispersion ratio | 2.466 (truth 3.691) | 1.196 (truth 1.837) |
+| Mean predicted calls | 239.9 (truth 541) | 504.4 (truth 1241) |
+
+Before the per-gene reallocation those read 0.7953 / 0.6978 / 0.1086 / 216.6 calls and
+0.6894 / 0.6782 / 0.1530 / 488.4.
 
 Both mandatory gates clear on both lines: PDS strictly above Perturbation-Mean
 (0.500), MAE below both Perturbation-Mean and Ridge-Linear.

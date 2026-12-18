@@ -44,6 +44,48 @@ DONOR_OF = {"K562": "RPE1", "RPE1": "K562"}
 #: on ALL FIVE split seeds' dev panels.
 GAIN = {"K562": 1.4, "RPE1": 1.3}
 
+#: Per-readout-gene dispersion reallocation layered on the constant gain. The constant moves
+#: every gene by the same factor, but the per-gene sd ratio against truth has a median of
+#: 2.60 (K562) / 2.45 (RPE1) with a wide spread, so one number is the wrong shape. `lam`
+#: shrinks each gene's matched ratio back toward the constant; `lam -> inf` IS the constant,
+#: which is why the constant is exactly recoverable. Chosen under the same rule as the gain
+#: and then tightened: clear all three mandatory gates on 5/5 dev panels AND beat the
+#: constant on BOTH PDS variants on 5/5. Worth +0.00662 / +0.00230 PDS-L1 and +27.6 / +16.1
+#: DEG calls over the constant.
+REALLOC = {"K562": {"arm": "gene_var", "lam": 10.0},
+           "RPE1": {"arm": "gene_var", "lam": 30.0}}
+REALLOC_CLIP = (0.1, 8.0)
+
+
+def gene_gain(geo, data, calib_idx, g0, lam, clip=REALLOC_CLIP):
+    """Per-gene amplitude: each readout gene's own dispersion ratio, shrunk toward `g0`.
+
+    Variance matching, not least squares. Regression would pick the MSE-optimal amplitude,
+    which Cauchy-Schwarz puts at or below the norm-matching value -- measured, and it loses
+    PDS, calls and overlap on both lines (`outputs/magnitude_head.json`). Matching the second
+    moment is the point: the model is under-dispersed and the metric rewards dispersion.
+
+    Each target's OWN transcript is masked out of both moments, because the on-target dip is
+    written separately and would otherwise dominate its column.
+
+    Fitted on `calib`, the partition reserved for post-hoc calibration. Note that the
+    uncertainty head is also fitted there, on predictions that already carry this vector, so
+    sigma inherits a little in-sample optimism from it; both are post-hoc uses of the same
+    reserved rows and neither touches `dev` or `final`.
+    """
+    q = np.asarray(calib_idx, dtype=np.int64)
+    v = (geo.predict(q, WEIGHTS) - geo.mean).astype(np.float64)
+    y = (data.delta[q] - geo.mean).astype(np.float64)
+    m = np.ones_like(v)
+    ok = data.target_col[q] >= 0
+    m[np.flatnonzero(ok), data.target_col[q][ok]] = 0.0
+    n = np.maximum(m.sum(0), 1.0)
+    vv = (m * v * v).sum(0) / n
+    yy = (m * y * y).sum(0) / n
+    ratio = np.where(vv > 1e-12, np.sqrt(yy / np.maximum(vv, 1e-12)), g0)
+    a = (np.clip(ratio, *clip) + lam * g0) / (1.0 + lam)
+    return np.clip(a, *clip).astype(np.float32)
+
 
 def _load_donor(line: str, root):
     """Load the OTHER screen through the shared catalog, so the panel is built identically."""
@@ -69,10 +111,12 @@ def donor_prior_for(data, root, rank: int = 64):
 def apply_gain(pred, q, mean, cols, dip, g):
     """Scale the deviation from `mean` by `g`, then restore the on-target dip.
 
+    `g` is a scalar (the constant gain) or one value per readout gene (the reallocation).
     Shared by the Stage 1 adapter and the Stage 2 live fit so the two cannot drift apart.
-    At g == 1.0 this is the identity apart from the float32 cast.
+    At a scalar g == 1.0 this is the identity apart from the float32 cast.
     """
-    if g == 1.0:
+    g = np.asarray(g, dtype=np.float32)
+    if g.ndim == 0 and float(g) == 1.0:
         return pred.astype(np.float32)
     x = mean + (pred - mean) * g
     ok = cols[q] >= 0
@@ -81,13 +125,19 @@ def apply_gain(pred, q, mean, cols, dip, g):
 
 
 def build_vcnext_model(data, root, *, splits, meta=None, rank: int = 32,
-                       gain: float | None = None, fit_uncertainty: bool = True):
+                       gain: float | None = None, reallocate: bool | None = None,
+                       fit_uncertainty: bool = True):
     """Return a fitted `PredictorAdapter` for `data` (already loaded by the caller).
 
-    `data`   the recipient line, as the registry loaded it
-    `root`   repository root, used only to find the donor archive
-    `splits` the registry's own `make_target_splits` result -- not recomputed here, so the
-             model is fitted on exactly the partition every other registered model uses
+    `data`        the recipient line, as the registry loaded it
+    `root`        repository root, used only to find the donor archive
+    `splits`      the registry's own `make_target_splits` result -- not recomputed here, so
+                  the model is fitted on exactly the partition every other registered model
+                  uses
+    `gain`        override the per-line constant gain; `1.0` recovers the raw model
+    `reallocate`  apply the per-gene reallocation. Defaults to "only on the shipped path",
+                  i.e. when `gain` is not overridden -- so a caller sweeping the gain from
+                  raw gets exactly the amplitude it asked for and nothing layered on top.
     """
     line = data.cell_line
     if line not in DONOR_OF:
@@ -100,9 +150,17 @@ def build_vcnext_model(data, root, *, splits, meta=None, rank: int = 32,
     g = float(GAIN[line] if gain is None else gain)
     floor_gene = data.control_delta.std(axis=0, ddof=1)
 
+    # The reallocation vector is shrunk toward `g` and REPLACES it; it is not multiplied in.
+    cal = np.asarray(splits.get("calib_idx", ()), dtype=np.int64)
+    spec = REALLOC.get(line)
+    use_realloc = (gain is None) if reallocate is None else bool(reallocate)
+    amplitude = g
+    if use_realloc and spec is not None and len(cal):
+        amplitude = gene_gain(geo, data, cal, g, spec["lam"])
+
     def gained(pred, q):
         """`geo.predict` already writes the dip and scaling would drag it toward the mean."""
-        return apply_gain(pred, q, geo.mean, data.target_col, geo.dip, g)
+        return apply_gain(pred, q, geo.mean, data.target_col, geo.dip, amplitude)
 
     def signals(q, pred):
         dist = 1.0 - (geo.response_profile[q] @ geo.response_profile[geo.obs].T).max(1)
@@ -124,7 +182,6 @@ def build_vcnext_model(data, root, *, splits, meta=None, rank: int = 32,
         # actually SERVED, gain included: a sigma calibrated on the ungained error would
         # under-state the error of a model whose deviations are 1.3-1.4x larger.
         from sklearn.ensemble import GradientBoostingRegressor
-        cal = np.asarray(splits["calib_idx"], dtype=np.int64)
         pc = gained(geo.predict(cal, WEIGHTS), cal)
         Xc, _ = signals(cal, pc)
         head = GradientBoostingRegressor(n_estimators=200, max_depth=2, learning_rate=0.05,
@@ -141,6 +198,14 @@ def build_vcnext_model(data, root, *, splits, meta=None, rank: int = 32,
                 shared_panel_genes=int(prior.audit["shared_panel_genes"]),
                 weights=dict(WEIGHTS.__dict__), split_seed=int(splits["split_seed"]),
                 deviation_gain=g, deviation_gain_is_default=bool(gain is None),
+                gene_reallocation=(None if not isinstance(amplitude, np.ndarray) else {
+                    "arm": spec["arm"], "lam": spec["lam"],
+                    "fitted_on": "calib",
+                    "gene_gain_median": round(float(np.median(amplitude)), 4),
+                    "gene_gain_range": [round(float(amplitude.min()), 4),
+                                        round(float(amplitude.max()), 4)],
+                    "selected_by": "5/5 dev panels on all three mandatory gates and on both "
+                                   "PDS variants against the constant gain"}),
                 deviation_gain_validated_on="5/5 split seeds, dev panel, all three "
                                             "mandatory-baseline gates",
                 members_are="additive decomposition, not a mixture")
