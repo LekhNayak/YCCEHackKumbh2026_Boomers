@@ -1,0 +1,14 @@
+  random                 AUC 0.65686  random 0.65965 (sd 0.00680)  gain -0.00279  final 0.66161 vs 0.66334  MAE-AUC 0.15421 vs 0.15369  290s
+  uncertainty            AUC 0.65737  random 0.65965 (sd 0.00680)  gain -0.00228  final 0.66368 vs 0.66334  MAE-AUC 0.15356 vs 0.15369  329s
+  diversity              AUC 0.66479  random 0.65965 (sd 0.00680)  gain +0.00514  final 0.67026 vs 0.66334  MAE-AUC 0.15404 vs 0.15369  330s
+  combined               AUC 0.65711  random 0.65965 (sd 0.00680)  gain -0.00255  final 0.66607 vs 0.66334  MAE-AUC 0.15374 vs 0.15369  354s
+  coverage               AUC 0.65831  random 0.65965 (sd 0.00680)  gain -0.00135  final 0.65823 vs 0.66334  MAE-AUC 0.15430 vs 0.15369  338s
+  variance_reduction     AUC 0.66200  random 0.65965 (sd 0.00680)  gain +0.00235  final 0.67269 vs 0.66334  MAE-AUC 0.15457 vs 0.15369  335s
+  hybrid                 AUC 0.65850  random 0.65965 (sd 0.00680)  gain -0.00115  final 0.66718 vs 0.66334  MAE-AUC 0.15443 vs 0.15369  312s
+  calibrated_combined    AUC 0.66086  random 0.65965 (sd 0.00680)  gain +0.00121  final 0.66615 vs 0.66334  MAE-AUC 0.15474 vs 0.15369  280s
+  calibrated_hybrid      AUC 0.65766  random 0.65965 (sd 0.00680)  gain -0.00200  final 0.66593 vs 0.66334  MAE-AUC 0.15462 vs 0.15369  42s
+
+RPE1/vcnext: 3/9 policies beat Uniform Random on PDS ALC-AUC
+   diversity              +0.00514
+   variance_reduction     +0.00235
+   calibrated_combined    +0.00121

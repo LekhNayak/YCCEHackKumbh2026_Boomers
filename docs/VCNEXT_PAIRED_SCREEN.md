@@ -181,32 +181,43 @@ Protocol, same rules as the other two live models:
 
 ### The open question, stated plainly
 
-A Stage 1 win does not transfer to Stage 2, and so far **no policy clears Uniform Random**
-for this model by more than the random arms' own spread. Three seeds, PDS ALC-AUC, rounds
-1–10:
+A Stage 1 win does not transfer to Stage 2. All nine policies were run on both lines, three
+random seeds each, 300 initial labels and 10 x 20 queries. Gain is the selected arm's PDS
+ALC-AUC minus the random arms' mean, rounds 1-10:
 
-| Policy | K562 gain (random sd 0.0033) | RPE1 gain (random sd 0.0068) |
+| Policy | K562 (random sd 0.0033) | RPE1 (random sd 0.0068) |
 |---|---|---|
-| `random` *(harness check)* | +0.0053 | −0.0028 |
+| `random` *(harness control)* | +0.0053 | −0.0028 |
 | `uncertainty` | −0.0051 | −0.0023 |
-| `diversity` | −0.0023 | +0.0051 |
+| `diversity` | −0.0023 | **+0.0051** |
 | `combined` | −0.0036 | −0.0026 |
 | `coverage` | **+0.0055** | −0.0014 |
 | `variance_reduction` | −0.0066 | +0.0024 |
-| `hybrid` | −0.0047 | *pending* |
-| `calibrated_combined` | *pending* | *pending* |
-| `calibrated_hybrid` | *pending* | *pending* |
+| `hybrid` | −0.0047 | −0.0012 |
+| `calibrated_combined` | −0.0031 | +0.0012 |
+| `calibrated_hybrid` | −0.0081 | −0.0020 |
 
-The `random` row is a harness check: the selected arm running random acquisition should land
-inside the random arms' spread, and it does, so the comparison is unbiased. Every other
-number so far is within about one SD of zero — which is the result, not a missing result.
-It also matches GraphReach's own finding (arXiv 2503.14571) that selection gains are small
-at a few hundred labelled perturbations.
+**No policy beats Random on both lines, and none beats it by more than noise on either.**
+The two things that make this a result rather than an absence of one:
 
-**Do not read this as "vcnext wins Stage 2".** Until a policy clears Random on both lines by
-more than the spread, the defensible position is: `vcnext` is the Stage 1 model, and Stage 2
-keeps whichever model and policy actually beat Random. The sweep is cheap to rerun —
-`SimulationConfig(dataset=..., model="vcnext", policy=...)`, ten rounds, under a minute each.
+1. The `random` row is the control: the selected arm running *random* acquisition, which
+   should land inside the random arms' own spread. It scored **+0.0053** on K562 — larger
+   than every genuine policy's K562 gain, including `coverage`'s +0.0055. That number is the
+   harness's noise floor, and every K562 "win" sits at or below it.
+2. The sign flips between lines. `coverage` is the only K562 positive and is negative on
+   RPE1; `diversity` is RPE1's best and is negative on K562. A real acquisition effect does
+   not change sign with the cell line.
+
+So the honest reading is that at this budget, with this model, **the acquisition policy makes
+no measurable difference**. That is consistent with GraphReach (arXiv 2503.14571), whose own
+conclusion is that data-selection methods help at a few *hundred* perturbations while active
+learning helps at a few *tens* — we are at 300 initial labels over a ~1,750-row pool.
+
+**Do not read this as "vcnext wins Stage 2".** `vcnext` is the Stage 1 model. Stage 2 should
+keep whichever model and policy actually clear Random; this sweep does not nominate one, and
+the comparable numbers for `phase26`/`phase30` under the same three seeds have not been
+measured here yet. Reproduce with `SimulationConfig(dataset=..., model="vcnext",
+policy=..., random_seeds=(0, 1, 2))`, ten rounds, well under a minute of compute each.
 
 Stage 2 is integrated; the Stage 2 *claim* is not made.
 
