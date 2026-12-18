@@ -1,0 +1,72 @@
+{
+ "profiles": {
+  "vcc2026": [
+   "pds_cosine",
+   "expr_mse_unbiased",
+   "expr_mse_unbiased_capped",
+   "expr_distance_unbiased",
+   "expr_real_mass_ratio",
+   "expr_mse_unbiased_capped_norm",
+   "de_wilcoxon_lfc_nmae",
+   "de_wilcoxon_direction_fidelity_yield_raw",
+   "de_wilcoxon_direction_reach_raw",
+   "de_wilcoxon_sig_jaccard"
+  ],
+  "pds": [
+   "pds_l1"
+  ],
+  "vcc": [
+   "expr_mae",
+   "pds_l1",
+   "de_wilcoxon_overlap"
+  ]
+ },
+ "lines": {
+  "K562": {
+   "z_scale": 1.3615,
+   "scores": {
+    "vcnext": {
+     "de_sig_jaccard": 0.16423881889072248,
+     "de_lfc_nmae": 0.6845754003098699,
+     "de_direction_match": 0.8197794607954282,
+     "de_overlap": 0.25319602662079543
+    },
+    "mean": {
+     "de_sig_jaccard": 0.09061488673139159,
+     "de_lfc_nmae": 0.9130461697389901,
+     "de_direction_match": 0.73734125327028,
+     "de_overlap": 0.0
+    },
+    "ridge": {
+     "de_sig_jaccard": 0.06896056494079485,
+     "de_lfc_nmae": 0.8655976908996922,
+     "de_direction_match": 0.713687538316738,
+     "de_overlap": 0.020555383556043024
+    }
+   }
+  },
+  "RPE1": {
+   "z_scale": 1.4586,
+   "scores": {
+    "vcnext": {
+     "de_sig_jaccard": 0.1415340440515502,
+     "de_lfc_nmae": 0.6937743276088066,
+     "de_direction_match": 0.7909960858303445,
+     "de_overlap": 0.2366832454333965
+    },
+    "mean": {
+     "de_sig_jaccard": 0.0029151513588381466,
+     "de_lfc_nmae": 0.7966861968861121,
+     "de_direction_match": 0.7547683695293456,
+     "de_overlap": 0.002613081168426912
+    },
+    "ridge": {
+     "de_sig_jaccard": 0.05993723083469328,
+     "de_lfc_nmae": 0.7715985000429484,
+     "de_direction_match": 0.7434921568337701,
+     "de_overlap": 0.03728203830268299
+    }
+   }
+  }
+ }
+}

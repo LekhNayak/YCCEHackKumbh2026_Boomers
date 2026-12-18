@@ -1,0 +1,28 @@
+
+##############################################################################
+### K562
+##############################################################################
+de_lfc_nmae: omitted 28 perturbation(s) for an empty gate (e.g. ENSG00000037241). The gate is real-side only, so this set is the same for every submission.
+de_lfc_nmae: omitted 66 perturbation(s) for fewer than 10 gated genes (e.g. ENSG00000186395). The gate is real-side only, so this set is the same for every submission.
+  vcnext   de_sig_jaccard=0.16424  de_lfc_nmae=0.68458  de_direction_match=0.81978  de_overlap=0.25320
+de_lfc_nmae: omitted 28 perturbation(s) for an empty gate (e.g. ENSG00000037241). The gate is real-side only, so this set is the same for every submission.
+de_lfc_nmae: omitted 66 perturbation(s) for fewer than 10 gated genes (e.g. ENSG00000090989). The gate is real-side only, so this set is the same for every submission.
+  mean     de_sig_jaccard=0.09061  de_lfc_nmae=0.91305  de_direction_match=0.73734  de_overlap=0.00000
+de_lfc_nmae: omitted 28 perturbation(s) for an empty gate (e.g. ENSG00000037241). The gate is real-side only, so this set is the same for every submission.
+de_lfc_nmae: omitted 66 perturbation(s) for fewer than 10 gated genes (e.g. ENSG00000168653). The gate is real-side only, so this set is the same for every submission.
+  ridge    de_sig_jaccard=0.06896  de_lfc_nmae=0.86560  de_direction_match=0.71369  de_overlap=0.02056
+
+##############################################################################
+### RPE1
+##############################################################################
+de_lfc_nmae: omitted 20 perturbation(s) for an empty gate (e.g. ENSG00000067225). The gate is real-side only, so this set is the same for every submission.
+de_lfc_nmae: omitted 51 perturbation(s) for fewer than 10 gated genes (e.g. ENSG00000174886). The gate is real-side only, so this set is the same for every submission.
+  vcnext   de_sig_jaccard=0.14153  de_lfc_nmae=0.69377  de_direction_match=0.79100  de_overlap=0.23668
+de_lfc_nmae: omitted 20 perturbation(s) for an empty gate (e.g. ENSG00000067225). The gate is real-side only, so this set is the same for every submission.
+de_lfc_nmae: omitted 51 perturbation(s) for fewer than 10 gated genes (e.g. ENSG00000100150). The gate is real-side only, so this set is the same for every submission.
+  mean     de_sig_jaccard=0.00292  de_lfc_nmae=0.79669  de_direction_match=0.75477  de_overlap=0.00261
+de_lfc_nmae: omitted 20 perturbation(s) for an empty gate (e.g. ENSG00000067225). The gate is real-side only, so this set is the same for every submission.
+de_lfc_nmae: omitted 51 perturbation(s) for fewer than 10 gated genes (e.g. ENSG00000189366). The gate is real-side only, so this set is the same for every submission.
+  ridge    de_sig_jaccard=0.05994  de_lfc_nmae=0.77160  de_direction_match=0.74349  de_overlap=0.03728
+
+wrote outputs/native_cell_eval2_de.json

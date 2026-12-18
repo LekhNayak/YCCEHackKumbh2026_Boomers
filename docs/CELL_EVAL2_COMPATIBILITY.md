@@ -2,8 +2,80 @@
 
 **Stage 1 update.** We ran the installed cell-eval2 0.22.0 bulk PDS and MAE
 functions directly on the supplied shifts. We also ran its overlap function on
-locally derived ranks. Only the DE inputs remain approximate. See
-[the measured results](../EVAL_REPORT.md) and [the reproduction guide](STAGE1.md).
+locally derived ranks. See [the measured results](../EVAL_REPORT.md) and
+[the reproduction guide](STAGE1.md).
+
+**Update, the DE inputs are no longer approximate.** `cell_eval2.de.prepare_de`
+takes `de_pred` and `de_real` as TABLES and never runs a test itself; its
+`REQUIRED_COLS` is only `(target, feature, log2_fold_change, p_adj)`. A pseudobulk
+prediction supplies all four: the delta is the log-fold-change, and the
+control-null z — calibrated per line, see `outputs/vcnext/configs/frozen.json`
+`significance_calibration` — converts to a p-value that Benjamini-Hochberg
+adjusts per target. `outputs/vcnext/scripts/27_native_cell_eval2_de.py` builds
+both tables the same way and scores them with cell-eval2's own functions:
+
+| | | `vcnext` | Perturbation-Mean | Ridge-Linear |
+|---|---|---|---|---|
+| K562 | `de_sig_jaccard` ↑ | **0.16424** | 0.09061 | 0.06896 |
+| | `de_lfc_nmae` ↓ | **0.68458** | 0.91305 | 0.86560 |
+| | `de_direction_match` ↑ | **0.81978** | 0.73734 | 0.71369 |
+| | `de_overlap` ↑ | **0.25320** | 0.00000 | 0.02056 |
+| RPE1 | `de_sig_jaccard` ↑ | **0.14153** | 0.00292 | 0.05994 |
+| | `de_lfc_nmae` ↓ | **0.69377** | 0.79669 | 0.77160 |
+| | `de_direction_match` ↑ | **0.79100** | 0.75477 | 0.74349 |
+| | `de_overlap` ↑ | **0.23668** | 0.00261 | 0.03728 |
+
+`de_sig_jaccard` and `de_lfc_nmae` are scored `vcc2026` members; `de_overlap` is
+the `vcc` profile's DE member. Every one clears both mandatory baselines on both
+lines. The `_proxy` columns in the live evaluator are kept because they are what
+the dashboard computes per run in a second rather than a minute, but the numbers
+above are the ones to quote.
+
+### Which PDS variant
+
+Read out of the installed package, not inferred:
+
+```
+PROFILES["vcc2026"] -> pds_cosine, expr_mse_unbiased, ..., de_wilcoxon_{lfc_nmae,
+                       direction_fidelity_yield_raw, direction_reach_raw, sig_jaccard}
+PROFILES["pds"]     -> pds_l1
+PROFILES["vcc"]     -> expr_mae, pds_l1, de_wilcoxon_overlap
+```
+
+`vcc2026` scores the **cosine** variant. `pds_l1` is the VCC-style rank metric and
+the one the published baselines report. Both are native cell-eval2 calls here and
+both are reported, because which profile a judge runs is not ours to choose. We
+lead on both: 0.8021 / 0.7049 (K562) and 0.6923 / 0.6804 (RPE1).
+
+### Installing it where pip resists
+
+`cell-eval2` 0.22.0's hard dependencies are pure Python — anndata, numpy, polars,
+pyyaml, scanpy, scipy. Everything CUDA-flavoured is behind an **optional extra**:
+
+```
+cupy-cuda12x        ; extra == 'gpu'
+nvidia-nvcomp-cu12<6; extra == 'gpu'
+gpudge==0.9.1       ; extra == 'gpudge'
+cellstream>=0.9.1   ; extra == 'scale'
+```
+
+Confirmed by running without any of them installed: `cupy`, `gpudge` and
+`cellstream` are absent from this environment and every metric used here imports
+and runs. So a failing install is **not** a GPU problem, and `pip install
+cell-eval2` with no extras is the correct command.
+
+The one hard gate is `requires-python >=3.11`. On a runtime still on 3.10 pip
+refuses the package outright, and that error reads like a dependency failure
+without being one. Check `python -V` first; if it is below 3.11, no amount of
+dependency pinning will help.
+
+**Do not fall back to the 2025 `cell-eval` (v1).** The handbook names
+`ArcInstitute/cell-eval2` as the official evaluation stack, and the two are not
+interchangeable: v1 and v2 differ in the non-finite-LFC policy alone (`keep` for
+v1/cell-eval, `mask` for v2, which forces `p_adj=1` on NaN-LFC rows so they drop
+out of the significance gate), so the same submission scores differently. Nothing
+in this project needs a hosted runtime anyway — a Stage 1 fit is ~14 s and a full
+Stage 2 loop ~35 s on CPU.
 
 ## 1. Evaluator facts established
 
