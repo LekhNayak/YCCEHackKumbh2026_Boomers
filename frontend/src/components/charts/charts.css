@@ -1,0 +1,52 @@
+/* Shared chart styles. Every class is prefixed chart-; colours come from theme tokens only. */
+.chart { display: flex; flex-direction: column; width: 100%; min-width: 0; }
+.chart-box { position: relative; width: 100%; min-width: 0; }
+.chart-svg { display: block; overflow: visible; outline: none; }
+.chart-svg text { font-size: var(--fs-label); fill: var(--text-faint); font-family: var(--font-sans); }
+.chart-grid { stroke: var(--line-faint); stroke-width: 1; }
+.chart-axis { stroke: var(--line); stroke-width: 1; }
+.chart-hairline { stroke: var(--line-focus); stroke-width: 1; }
+.chart-marker { stroke: var(--text-faint); stroke-width: 1; }
+
+.chart-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 8px; font-size: var(--fs-xs); line-height: 16px; color: var(--text-subtle); }
+.chart-legend__item { display: inline-flex; align-items: center; gap: 6px; }
+.chart-legend__swatch, .chart-tip__swatch { display: inline-block; width: 8px; height: 8px; border-radius: 2px; flex: none; }
+
+.chart-tip { position: absolute; z-index: 2; pointer-events: none; min-width: 140px; max-width: 280px; padding: 8px 12px;
+  background: var(--surface-page); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-md);
+  font-size: var(--fs-xs); line-height: 16px; color: var(--text-body); white-space: nowrap; }
+.chart-tip__title { font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.chart-tip__row { display: flex; align-items: center; gap: 6px; }
+.chart-tip__value { margin-left: auto; padding-left: 12px; color: var(--text); font-variant-numeric: tabular-nums; }
+.chart-tip__foot { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--line-faint); color: var(--text-subtle); }
+
+.chart-fade { animation: chart-fade-in 600ms var(--ease-out) both; }
+.chart-grow-y { animation: chart-grow-y 1000ms var(--ease-out) both; transform-box: fill-box; transform-origin: 50% 100%; }
+.chart-grow-x { animation: chart-grow-x 900ms var(--ease-out) both; }
+
+/* Ranked bars */
+.chart-rank { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.chart-rank__empty { font-size: var(--fs-xs); color: var(--text-faint); padding: 8px 12px; }
+.chart-rank__row { display: grid; grid-template-columns: minmax(120px, 200px) minmax(0, 1fr); align-items: center; gap: 12px;
+  width: 100%; padding: 8px 12px; border: 1px solid transparent; border-radius: var(--r-lg); background: transparent; text-align: left; color: var(--text); }
+.chart-rank__row:hover { background: var(--surface-field); }
+.chart-rank__row.is-selected { background: var(--surface-page); border-color: var(--line-strong); box-shadow: var(--shadow-sm); }
+.chart-rank__name { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; min-width: 0; }
+.chart-rank__label { font-size: 13px; font-weight: 600; color: var(--text); }
+.chart-rank__sub { font-size: var(--fs-label); color: var(--text-faint); }
+.chart-rank__track { position: relative; height: 20px; margin: 0 64px; }
+.chart-rank__zero { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--line-strong); }
+.chart-rank__bar { position: absolute; top: 4px; height: 12px; border-radius: 2px; }
+.chart-rank__bar.is-pos { background: var(--c-pos); transform-origin: left center; }
+.chart-rank__bar.is-neg { background: var(--c-neg); transform-origin: right center; }
+.chart-rank__value { position: absolute; top: 50%; transform: translateY(-50%); font-size: var(--fs-xs); line-height: 16px; color: var(--text-body); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.chart-rank__value.is-pos { margin-left: 6px; }
+.chart-rank__value.is-neg { margin-right: 6px; }
+
+@keyframes chart-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes chart-grow-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes chart-grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .chart-fade, .chart-grow-y, .chart-grow-x { animation: none !important; }
+}
