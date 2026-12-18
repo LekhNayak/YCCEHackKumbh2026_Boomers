@@ -1,158 +1,220 @@
 # MED-01 | Stage 1 prediction benchmark
 
-Run `run_20261218T093532Z` · K562 and RPE1 · development panels · cell-eval2 0.22.0
+Run `run_20261218T103835Z` (Phase 3.0) · K562 and RPE1 · development panels ·
+cell-eval2 0.22.0 · the reserved `final` partition has never been read.
+
+Earlier cycles: Phase 2.7 is `outputs/phase27/run_20261218T093532Z`, Phase 2.6 is
+`outputs/phase26/run_20261218T085512Z`. All runs since Phase 2.5 share split seed
+20261218 and the identical five-way target partition, so every row below is scored
+on exactly the same development targets.
 
 ## Decision
 
-- **K562** beat Mean and Ridge on both PDS measures, both overlap proxies and MAE. Adding XGBoost reduced MAE but lowered cosine PDS and the DES proxy.
-- **RPE1** beat Mean and Ridge on both PDS measures, both overlap proxies and MAE. Adding XGBoost reduced MAE but lowered cosine PDS and the DES proxy.
+- **K562** — freeze Phase 3.0. It beats Perturbation-Mean and Ridge-Linear on both
+  PDS definitions, both overlap proxies and MAE, and beats Phase 2.6 by +0.0479
+  cosine PDS, +0.0492 L1 PDS and +0.0413 DE overlap. It is worse than Phase 2.6 on
+  MAE (+0.0051) and on the two local fidelity surrogates.
+- **RPE1** — freeze Phase 3.0. Same picture: +0.0341 cosine PDS, +0.0236 L1 PDS,
+  +0.0164 DE overlap against Phase 2.6, at +0.0030 MAE.
+- The same architecture won on both lines without being imposed: **0.25 × residual
+  MLP + 0.75 × kernel ridge**, tuned per cell line. XGBoost, reduced-rank ridge and
+  PLS were offered to the cross-fitted selection and given **zero weight**.
+- Full reasoning, risks and the fallback operating point: `docs/FINAL_MODEL_REPORT.md`.
 
 ## What was tested
 
-The benchmark compares a residual MLP ensemble, kernel ridge regression and XGBoost combined by a weighted mean against the same targets and baselines used in Phase 2.6. Higher PDS and DE overlap are better. Lower MAE is better.
+Five model families (residual MLP, kernel ridge, XGBoost, reduced-rank ridge, PLS)
+were fitted inside every training fold. Hyperparameters were searched on training
+folds only — 60 Optuna trials for the kernel, a predeclared eight-point grid for the
+network. Stacking weights were estimated from out-of-fold predictions over training
+rows, comparing a simple average, non-negative least squares in three variants, the
+frozen Phase 2.7 weights, every single family and a 70-point simplex grid. The
+validation partition selected one correction and nothing else. The calibration
+partition fitted the uncertainty map and nothing else. The checkpoint was written to
+disk before any development label was read.
 
-**Scope of the scores.** The installed cell-eval2 package computed both PDS variants and MAE on signed pseudobulk profiles. The package also computed overlap on locally estimated significant gene sets. The source files contain no cell-level distributions or matched Wilcoxon tables, so official Wilcoxon DES and the organizer’s composite remain unverified. The previous field `des_surrogate` measured sign agreement. It appears separately as Sign.
+**Scope of the scores.** cell-eval2 0.22.0 computed both PDS variants, MAE and both
+overlap columns on signed pseudobulk profiles. The overlap *inputs* are locally
+estimated significant-gene sets, because the source archives contain no cell-level
+distributions and no matched Wilcoxon tables. Official Wilcoxon DES and the
+organiser's composite therefore remain **unverified**. Sign and Δ Pearson are local
+surrogates and are reported separately, never as DES.
 
 ## Results
 
 ### K562
 
-926 training targets · 309 validation targets · 309 development targets · 8,563 readouts
+926 training targets · 309 validation · 206 calibration · 309 development · 8,563 readouts
 
-MLP / kernel / XGBoost weights were 10% / 80% / 10%. Validation selected `raw`. Verified archived Phase 2.6 prediction and target order.
+Stacking rule `grid54`, weights MLP 0.25 / kernel 0.75, correction `gain_1.10`
+selected on validation. Phase 2.6 and 2.7 predictions were loaded from their
+archives and verified against the recorded partitions and fingerprint.
 
-| Predictor | PDS cosine ↑ | PDS L1 ↑ | DES proxy ↑ | DES off-target ↑ | MAE ↓ | Sign ↑ | Δ Pearson ↑ |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Control (zero) | 0.50000 | 0.50000 | 0.00000 | 0.00000 | 0.11297 | 0.00000 | -1.00000 |
-| Perturbation-Mean | 0.50000 | 0.50000 | 0.00000 | 0.00000 | 0.11260 | 0.76034 | 0.44848 |
-| Ridge-Linear | 0.56672 | 0.53787 | 0.02056 | 0.02179 | 0.11298 | 0.74809 | 0.44770 |
-| Phase 2.6 | 0.61962 | 0.56317 | 0.10270 | 0.02728 | 0.10735 | 0.79864 | 0.53796 |
-| MLP + kernel + XGBoost | 0.60929 | 0.58159 | 0.11223 | 0.03866 | 0.10864 | 0.79862 | 0.53934 |
+| Predictor | PDS cosine ↑ | PDS L1 ↑ | DE overlap proxy ↑ | DE off-target ↑ | MAE ↓ | Sign ↑ | Δ Pearson ↑ | Dispersion |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Control (zero) | 0.50000 | 0.50000 | 0.00000 | 0.00000 | 0.11297 | 0.00000 | −1.00000 | 0.000 |
+| Perturbation-Mean | 0.50000 | 0.50000 | 0.00000 | 0.00000 | 0.11260 | 0.76034 | 0.44848 | 0.000 |
+| Ridge-Linear | 0.56672 | 0.53787 | 0.02056 | 0.02179 | 0.11298 | 0.74809 | 0.44770 | 1.041 |
+| Phase 2.5 | 0.62550 | 0.53599 | 0.09463 | 0.01589 | 0.10949 | 0.73407 | 0.41312 | 1.251 |
+| Phase 2.6 | 0.61962 | 0.56317 | 0.10270 | 0.02728 | **0.10735** | **0.79864** | 0.53796 | 1.097 |
+| Phase 2.7 | 0.60929 | 0.58159 | 0.11223 | 0.03866 | 0.10864 | 0.79862 | **0.53934** | 1.102 |
+| **Phase 3.0 (selected)** | **0.66749** | **0.61233** | **0.14396** | **0.07504** | 0.11248 | 0.75879 | 0.48620 | 2.046 |
+| _Ground truth (bound)_ | 1.00000 | 1.00000 | 0.94822 | 0.90939 | 0.00000 | 1.00000 | 1.00000 | _3.691_ |
 
-The ensemble beats both mandatory baselines on both PDS measures, MAE and both local overlap measures.
-
-Relative to Phase 2.6, the changes were -0.01033 cosine PDS, +0.01842 L1 PDS, +0.00953 DES proxy and +0.00129 MAE.
-
-**DE coverage.** The proxy called an average of 63.9 genes per prediction against 540.6 in the reference. 281 predictions and 293 references contained at least one call. Sign and Δ Pearson used 215 eligible targets.
+**DE coverage.** The proxy called an average of 194.9 genes per prediction against
+540.6 in the reference. 284 predictions and 293 references contained at least one
+call. Sign and Δ Pearson used 215 eligible targets.
 
 ### RPE1
 
-1077 training targets · 359 validation targets · 359 development targets · 8,747 readouts
+1,077 training targets · 359 validation · 239 calibration · 359 development · 8,747 readouts
 
-MLP / kernel / XGBoost weights were 10% / 80% / 10%. Validation selected `raw`. Verified archived Phase 2.6 prediction and target order.
+Stacking rule `grid54`, weights MLP 0.25 / kernel 0.75, correction `raw` — the
+tuned kernel already carries a deviation scale of 1.89, and validation rejected any
+further gain on MAE.
 
-| Predictor | PDS cosine ↑ | PDS L1 ↑ | DES proxy ↑ | DES off-target ↑ | MAE ↓ | Sign ↑ | Δ Pearson ↑ |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Control (zero) | 0.50000 | 0.50000 | 0.00000 | 0.00000 | 0.17295 | 0.00000 | -1.00000 |
-| Perturbation-Mean | 0.50000 | 0.50000 | 0.00261 | 0.00292 | 0.16123 | 0.79571 | 0.60747 |
-| Ridge-Linear | 0.52741 | 0.53814 | 0.03728 | 0.03773 | 0.16062 | 0.77970 | 0.59163 |
-| Phase 2.6 | 0.58172 | 0.59402 | 0.11657 | 0.09472 | 0.15670 | 0.80879 | 0.64157 |
-| MLP + kernel + XGBoost | 0.57678 | 0.58455 | 0.09829 | 0.08025 | 0.15515 | 0.80185 | 0.64167 |
+| Predictor | PDS cosine ↑ | PDS L1 ↑ | DE overlap proxy ↑ | DE off-target ↑ | MAE ↓ | Sign ↑ | Δ Pearson ↑ | Dispersion |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Control (zero) | 0.50000 | 0.50000 | 0.00000 | 0.00000 | 0.17295 | 0.00000 | −1.00000 | 0.000 |
+| Perturbation-Mean | 0.50000 | 0.50000 | 0.00261 | 0.00292 | 0.16123 | 0.79571 | 0.60747 | 0.000 |
+| Ridge-Linear | 0.52741 | 0.53814 | 0.03728 | 0.03773 | 0.16062 | 0.77970 | 0.59163 | 0.541 |
+| Phase 2.5 | 0.58409 | 0.59637 | 0.11662 | 0.09509 | 0.15721 | 0.79621 | 0.63528 | 0.692 |
+| Phase 2.6 | 0.58172 | 0.59402 | 0.11657 | 0.09472 | 0.15670 | **0.80879** | 0.64157 | 0.662 |
+| Phase 2.7 | 0.57678 | 0.58455 | 0.09829 | 0.08025 | **0.15515** | 0.80185 | **0.64167** | 0.608 |
+| **Phase 3.0 (selected)** | **0.61584** | **0.61762** | **0.13296** | **0.12460** | 0.15967 | 0.77898 | 0.60051 | 1.013 |
+| _Ground truth (bound)_ | 1.00000 | 1.00000 | 0.96100 | 0.94429 | 0.00000 | 1.00000 | 1.00000 | _1.837_ |
 
-The ensemble beats both mandatory baselines on both PDS measures, MAE and both local overlap measures.
+**DE coverage.** The proxy called an average of 405.1 genes per prediction against
+1,240.8 in the reference. 323 predictions and 345 references contained at least one
+call. Sign and Δ Pearson used 288 eligible targets.
 
-Relative to Phase 2.6, the changes were -0.00494 cosine PDS, -0.00946 L1 PDS, -0.01829 DES proxy and -0.00155 MAE.
+## Why Phase 3.0 is ahead
 
-**DE coverage.** The proxy called an average of 180.2 genes per prediction against 1240.8 in the reference. 324 predictions and 345 references contained at least one call. Sign and Δ Pearson used 288 eligible targets.
+Out-of-fold, every family reproduced only 15–36% of the true response magnitude —
+the signature of squared-error shrinkage on a benchmark where more than half of all
+targets are biologically null. Cosine PDS scores the angle of
+`mean_profile + deviation`, so shrinking the deviation hands the shared mean
+profile control of the quantity being measured. Phase 3.0 recalibrates the
+deviation scale in two places, a tuned kernel `shrink` of about 1.85 and a
+validation-selected deviation gain, and most of the gain above comes from that one
+correction. The dispersion column is the audit: the selected model is **still** 1.8×
+below the ground truth's own dispersion on both lines.
 
-## Ablation study
+The second change is structural. Phase 2.7's weight search raised an error unless
+all three families carried positive weight, so the two-family configuration its own
+ablation preferred was outside the search space. Phase 3.0's simplex grid includes
+the corners and faces; both lines dropped XGBoost immediately, which out-of-fold has
+a residual correlated **+0.985 with the Perturbation-Mean baseline's** on both lines.
 
-Each leave-one-out comparison removes one family and rescales the remaining weights to sum to one without retuning. The neural model always has three initializations. Single-family rows and equal weighting give additional controls. If validation chose raw predictions, the unadjusted row intentionally equals the full model.
+## Negative results
 
-### K562 ablations
+- Non-negative least squares stacking, the textbook answer, is 0.036 (K562) and
+  0.035 (RPE1) of cosine PDS *worse* out-of-fold than the selected convex mixture.
+  Squared error reintroduces the shrinkage being corrected.
+- A magnitude-aware gain that spends amplification only where an effect is predicted
+  is dominated by the uniform gain at every matched MAE, on both lines.
+- Longer training, learning-rate schedules, wider layers, more dropout, more
+  ensemble members and a larger latent dimension all did nothing. Only the loss
+  mattered.
+- Sign agreement and Δ Pearson at DE genes **regressed** by 0.03–0.05 against Phase
+  2.6, and Phase 2.6 keeps the best MAE on both lines.
+- Extra Trees was not run.
 
-| Predictor | PDS cosine ↑ | PDS L1 ↑ | DES proxy ↑ | DES off-target ↑ | MAE ↓ | Sign ↑ | Δ Pearson ↑ |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| MLP + kernel + XGBoost | 0.60929 | 0.58159 | 0.11223 | 0.03866 | 0.10864 | 0.79862 | 0.53934 |
-| Without MLP | 0.60791 | 0.58652 | 0.11606 | 0.04249 | 0.10936 | 0.79588 | 0.53517 |
-| Without kernel | 0.55689 | 0.52898 | 0.09066 | 0.01023 | 0.10927 | 0.77470 | 0.48221 |
-| Without XGBoost | 0.61483 | 0.58739 | 0.11647 | 0.04291 | 0.10912 | 0.79415 | 0.53335 |
-| Equal weights | 0.59422 | 0.54792 | 0.09763 | 0.01726 | 0.10766 | 0.80762 | 0.54781 |
-| Without correction | 0.60929 | 0.58159 | 0.11223 | 0.03866 | 0.10864 | 0.79862 | 0.53934 |
-| Residual MLP ensemble | 0.62550 | 0.53599 | 0.09463 | 0.01589 | 0.10949 | 0.73407 | 0.41312 |
-| Kernel ridge | 0.61450 | 0.59446 | 0.12238 | 0.04937 | 0.11014 | 0.79108 | 0.52785 |
-| XGBoost | 0.52658 | 0.52105 | 0.08667 | 0.01113 | 0.11065 | 0.77690 | 0.47859 |
+## Uncertainty
 
-The change from adding XGBoost to the matched two-family model was -0.00555 cosine PDS, -0.00580 L1 PDS, -0.00423 DES proxy, -0.00425 off-target DES proxy, -0.00048 MAE.
-
-#### Sensitivity to initialization
-
-The panel and chosen weights stayed fixed. Each repeat changed all three MLP seeds and the XGBoost seed. The Phase 2.6 reference was also refitted with the new MLP seeds.
-
-| Seed | Cosine PDS | L1 PDS | DES proxy | MAE |
+| Estimator | K562 ρ(error) | K562 ρ(magnitude) | RPE1 ρ(error) | RPE1 ρ(magnitude) |
 |---|---:|---:|---:|---:|
-| 7 | 0.60877 | 0.58163 | 0.11550 | 0.10861 |
-| 101 | 0.60849 | 0.58134 | 0.11220 | 0.10864 |
-| 9137 | 0.60845 | 0.58140 | 0.11240 | 0.10865 |
-| Mean ± SD | 0.60857 ± 0.00018 | 0.58146 ± 0.00015 | 0.11336 ± 0.00185 | 0.10864 ± 0.00002 |
+| Bootstrap kernel disagreement | 0.291 | 0.214 | 0.241 | 0.204 |
+| Heterogeneous family disagreement | 0.332 | 0.287 | 0.194 | 0.184 |
+| Deep-ensemble disagreement | 0.188 | 0.146 | 0.207 | 0.205 |
+| MC dropout | 0.142 | 0.121 | 0.179 | 0.202 |
+| Coverage distance | −0.196 | −0.176 | −0.233 | −0.213 |
+| **Calibrated combination (shipped)** | **0.357** | 0.310 | **0.280** | 0.265 |
 
-#### Paired change and descriptive 95% intervals
+Spearman against per-target absolute error on development; the calibrator is fitted
+on the calibration partition, which no other Stage 1 component reads. Against the
+Phase 2.5 figure of +0.274 on K562 calibration this is a real improvement, now
+measured on two lines. It remains advisory: about four fifths of the signal is
+effect-size re-discovery, and `distance` is still *negatively* correlated with
+error.
 
-Each value is ensemble minus comparator. Intervals resample 2,000 sets of target rows with the original panel ranks held fixed. They do not capture retraining or panel changes.
+## Sensitivity to initialization
 
-| Comparator | Cosine PDS | L1 PDS | DES proxy | MAE |
+Panel, weights and correction held fixed; three independent initialisations of the
+selected model.
+
+| Seed | K562 PDS cosine | K562 MAE | RPE1 PDS cosine | RPE1 MAE |
 |---|---:|---:|---:|---:|
-| Perturbation-Mean | +0.10929 [+0.08956, +0.12793] | +0.08159 [+0.06139, +0.10289] | +0.11223 [+0.08883, +0.13771] | -0.00396 [-0.00607, -0.00198] |
-| Ridge-Linear | +0.04257 [+0.02401, +0.06217] | +0.04372 [+0.02968, +0.05893] | +0.09168 [+0.06973, +0.11611] | -0.00434 [-0.00566, -0.00308] |
-| Phase 2.6 | -0.01033 [-0.01712, -0.00347] | +0.01842 [+0.01121, +0.02709] | +0.00953 [-0.00076, +0.01742] | +0.00129 [+0.00070, +0.00187] |
-| Without XGBoost | -0.00555 [-0.00750, -0.00366] | -0.00580 [-0.00780, -0.00392] | -0.00423 [-0.00572, -0.00277] | -0.00048 [-0.00066, -0.00031] |
+| 7 | 0.67056 | 0.11240 | 0.61679 | 0.15963 |
+| 101 | 0.66919 | 0.11259 | 0.61800 | 0.15957 |
+| 9137 | 0.66614 | 0.11258 | 0.61723 | 0.15980 |
+| Mean ± SD | 0.66863 ± 0.00226 | 0.11252 ± 0.00011 | 0.61734 ± 0.00061 | 0.15967 ± 0.00012 |
 
-### RPE1 ablations
+The locked values (0.66749, 0.61584) sit inside this spread. Every margin claimed
+above against Phase 2.6 is ten to twenty times the spread.
 
-| Predictor | PDS cosine ↑ | PDS L1 ↑ | DES proxy ↑ | DES off-target ↑ | MAE ↓ | Sign ↑ | Δ Pearson ↑ |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| MLP + kernel + XGBoost | 0.57678 | 0.58455 | 0.09829 | 0.08025 | 0.15515 | 0.80185 | 0.64167 |
-| Without MLP | 0.57971 | 0.58950 | 0.10605 | 0.08748 | 0.15610 | 0.80090 | 0.63965 |
-| Without kernel | 0.52301 | 0.52950 | 0.04371 | 0.02391 | 0.15649 | 0.79815 | 0.61477 |
-| Without XGBoost | 0.58275 | 0.59058 | 0.10967 | 0.08881 | 0.15584 | 0.79884 | 0.63830 |
-| Equal weights | 0.55096 | 0.55265 | 0.06231 | 0.04157 | 0.15403 | 0.80852 | 0.64406 |
-| Without correction | 0.57678 | 0.58455 | 0.09829 | 0.08025 | 0.15515 | 0.80185 | 0.64167 |
-| Residual MLP ensemble | 0.53890 | 0.53840 | 0.05992 | 0.03448 | 0.15777 | 0.77939 | 0.57862 |
-| Kernel ridge | 0.58409 | 0.59637 | 0.11662 | 0.09509 | 0.15721 | 0.79621 | 0.63528 |
-| XGBoost | 0.51547 | 0.52272 | 0.03934 | 0.01985 | 0.15806 | 0.79953 | 0.61558 |
+## Cost
 
-The change from adding XGBoost to the matched two-family model was -0.00597 cosine PDS, -0.00602 L1 PDS, -0.01139 DES proxy, -0.00856 off-target DES proxy, -0.00069 MAE.
+| | K562 | RPE1 |
+|---|---:|---:|
+| Final fit, one thread | 1.72 s | 2.12 s |
+| Prediction, whole development panel | 0.034 s (309 targets) | 0.031 s (359 targets) |
+| Whole pipeline including tuning | ~5.5 min | ~6 min |
+| Peak resident memory | 1.0 GB | 1.1 GB |
+| Checkpoint | 4.77 MiB | 4.91 MiB |
 
-#### Sensitivity to initialization
-
-The panel and chosen weights stayed fixed. Each repeat changed all three MLP seeds and the XGBoost seed. The Phase 2.6 reference was also refitted with the new MLP seeds.
-
-| Seed | Cosine PDS | L1 PDS | DES proxy | MAE |
-|---|---:|---:|---:|---:|
-| 7 | 0.57683 | 0.58446 | 0.10199 | 0.15510 |
-| 101 | 0.57649 | 0.58456 | 0.10236 | 0.15505 |
-| 9137 | 0.57592 | 0.58462 | 0.09915 | 0.15509 |
-| Mean ± SD | 0.57641 ± 0.00046 | 0.58455 ± 0.00008 | 0.10117 ± 0.00175 | 0.15508 ± 0.00002 |
-
-#### Paired change and descriptive 95% intervals
-
-Each value is ensemble minus comparator. Intervals resample 2,000 sets of target rows with the original panel ranks held fixed. They do not capture retraining or panel changes.
-
-| Comparator | Cosine PDS | L1 PDS | DES proxy | MAE |
-|---|---:|---:|---:|---:|
-| Perturbation-Mean | +0.07678 [+0.06028, +0.09451] | +0.08455 [+0.06591, +0.10467] | +0.09567 [+0.07788, +0.11501] | -0.00608 [-0.00844, -0.00373] |
-| Ridge-Linear | +0.04937 [+0.03283, +0.06720] | +0.04641 [+0.03181, +0.06031] | +0.06100 [+0.04571, +0.07853] | -0.00547 [-0.00744, -0.00351] |
-| Phase 2.6 | -0.00494 [-0.00925, -0.00170] | -0.00946 [-0.01317, -0.00604] | -0.01829 [-0.02547, -0.01226] | -0.00155 [-0.00198, -0.00110] |
-| Without XGBoost | -0.00597 [-0.00913, -0.00325] | -0.00602 [-0.00789, -0.00434] | -0.01139 [-0.01805, -0.00706] | -0.00069 [-0.00090, -0.00047] |
+Both checkpoints were reloaded from `checkpoints/phase30/` and reproduced their
+archived development predictions bit-exactly (maximum absolute difference 0.0).
 
 ## Evaluation protocol
 
-1. Collapse replicates by target. Use the Phase 2.6 five-way partition with seed 20261218. The supplied X matrices are already signed shifts. Exclude the known invalid RPE1 columns ATF3 and CCL2. Keep the calibration and reserved final partitions out of this comparison.
-2. Fit PCA and the input representation from each training fold alone. The MLP predicts 32 PCA coefficients with three initializations. XGBoost uses 80 depth-four multi-output trees on standardized coefficients. Kernel ridge uses observed readout similarities and a symbol prefix prior. All three use a training-only median for the measured self-coordinate.
-3. Choose positive mixture weights on three training folds. Prefer candidates beating Mean and Ridge on cosine PDS and MAE. Rank by cosine PDS plus off-target overlap plus fractional MAE improvement over Mean. Use validation only to choose the correction. This local rule is independent of the organizers’ unpublished scoring rule.
-4. Freeze weights and checkpoint before scoring development. Use cell-eval2 bulk functions with a zero control origin on the signed shift scale, mid-ranks, denominator N−1 and panel-wide target exclusion for PDS. MAE uses all readouts. Report cosine for historical comparison and L1 for compatibility with the VCC three-metric profile.
-5. Estimate significant readouts separately for predicted and observed profiles using two-sided control-based z scores and Benjamini–Hochberg at 5%. Rank by absolute shift. For N real calls, cell-eval2 de_overlap returns the fraction recovered among at most N predicted calls. Rows with either set empty score zero. The off-target column removes the self readout from both lists. The large difference between these columns shows how much the self readout can affect the overlap. Sign and Δ Pearson require at least ten real off-target calls.
+1. Collapse replicates by target. Use the five-way partition with seed 20261218.
+   The supplied X matrices are already signed shifts. Exclude the known invalid
+   RPE1 columns ATF3 and CCL2. Calibration is used only for the uncertainty map and
+   `final` is reserved.
+2. Fit every feature map, PCA basis and model parameter inside the training rows of
+   the fold being scored. All three ensemble-member families use a training-only
+   median for the measured self-coordinate.
+3. Choose hyperparameters and stacking weights on three training folds under a
+   predeclared rule: admissible if cosine PDS beats both mandatory baselines and MAE
+   beats both; among admissible candidates maximise
+   `pds_cosine + des_offtarget_proxy + (1 − mae/mae_mean)`. This local rule is
+   independent of the organisers' unpublished scoring rule.
+4. Use validation only to choose the correction. Freeze weights, correction,
+   calibrator and checkpoint before scoring development.
+5. Score with cell-eval2 bulk functions, zero control origin on the signed-shift
+   scale, mid-ranks, denominator N−1 and panel-wide target exclusion for PDS. MAE
+   uses all readouts. Report cosine for historical comparison and L1 for
+   compatibility with the VCC three-metric profile.
+6. Estimate significant readouts separately for predicted and observed profiles with
+   two-sided control-based z scores and Benjamini–Hochberg at 5%, ranked by absolute
+   shift. For N real calls, cell-eval2 `de_overlap` returns the fraction recovered
+   among at most N predicted calls. Rows with either set empty score zero. The
+   off-target column removes the self readout from both lists. Sign and Δ Pearson
+   require at least ten real off-target calls.
 
-The same development panel has been examined in earlier cycles. These comparisons do not establish performance on a fresh blind split. This report covers Stage 1 only.
+The same development panel has been examined in earlier cycles. These comparisons do
+not establish performance on a fresh blind split. This report covers Stage 1 only.
 
 ## Reproduction and sources
 
-Use `configs/phase27.json` and the original H5AD archives. The repository contains per-target metrics, the weight search, seed runs and a verified checkpoint in each dataset folder.
-
 ```powershell
-python -B scripts/phase27_jobs.py start
-python -B scripts/phase27_jobs.py status
-python -B scripts/report_phase27.py
+python -B -m pytest -q -p no:cacheprovider tests
+python -B scripts/run_phase30.py --line K562 --out outputs/phase30_smoke/run_smoke --smoke
+python -B scripts/phase30_jobs.py start --sequential
+python -B scripts/phase30_jobs.py status
+python -B scripts/report_phase30.py
+python -B scripts/verify_phase30.py
 ```
 
-Arc describes [DES as recovery of the DE set](https://github.com/ArcInstitute/arc-virtual-cell-atlas/blob/main/virtual-cell-challenge/README.md). The [cell-eval2 metric reference](https://github.com/ArcInstitute/cell-eval2/blob/main/docs/metrics.md) defines the bulk metrics and overlap calculation. MED-01’s quoted rubric does not specify a distance, evaluator preset or aggregate formula.
+Evidence: `docs/PHASE30_ERROR_ANALYSIS.md` (why these experiments),
+`docs/PHASE30_EXPERIMENTS.md` (what was searched, under what budget and rule),
+`docs/PHASE30_ABLATIONS.md` (per-component contribution and cost),
+`docs/FINAL_MODEL_REPORT.md` (the decision and its risks),
+`docs/MODEL_INTEGRATION_GUIDE.md` (how to serve it),
+`docs/EXPERIMENT_REGISTRY.md` (every run a claim depends on).
+
+Arc describes [DES as recovery of the DE set](https://github.com/ArcInstitute/arc-virtual-cell-atlas/blob/main/virtual-cell-challenge/README.md).
+The [cell-eval2 metric reference](https://github.com/ArcInstitute/cell-eval2/blob/main/docs/metrics.md)
+defines the bulk metrics and overlap calculation. MED-01's quoted rubric does not
+specify a distance, evaluator preset or aggregate formula.

@@ -1,0 +1,86 @@
+[
+  {
+    "seed": 7,
+    "phase30": {
+      "mae": 0.11239819121508998,
+      "pds_cosine": 0.6705648720211826,
+      "pds_l1": 0.612165342747867,
+      "des_overlap_proxy": 0.14753242626188054,
+      "des_offtarget_proxy": 0.08032602802783209,
+      "direction_at_de_proxy": 0.7603939996664636,
+      "delta_pearson_degs_proxy": 0.49037902676973766,
+      "n_targets": 309,
+      "n_real_nonempty": 293,
+      "n_pred_nonempty": 284,
+      "n_for_direction": 215,
+      "mean_pred_calls": 192.83818770226537,
+      "mean_real_calls": 540.6051779935275,
+      "dispersion_ratio": 2.0732977390289307
+    },
+    "difference_vs_locked": {
+      "pds_cosine": 0.0030786365737821564,
+      "pds_l1": -0.00016811667297100819,
+      "mae": -8.27694395614531e-05,
+      "des_overlap_proxy": 0.0035758157538819946,
+      "des_offtarget_proxy": 0.005288296780450966,
+      "direction_at_de_proxy": 0.0015997376700869204,
+      "delta_pearson_degs_proxy": 0.004175534530417635
+    }
+  },
+  {
+    "seed": 101,
+    "phase30": {
+      "mae": 0.11258502207396479,
+      "pds_cosine": 0.6691884167612323,
+      "pds_l1": 0.6117765729416215,
+      "des_overlap_proxy": 0.14711417816154046,
+      "des_offtarget_proxy": 0.07991516875393007,
+      "direction_at_de_proxy": 0.7607500274947983,
+      "delta_pearson_degs_proxy": 0.4900575197325383,
+      "n_targets": 309,
+      "n_real_nonempty": 293,
+      "n_pred_nonempty": 284,
+      "n_for_direction": 215,
+      "mean_pred_calls": 195.05825242718447,
+      "mean_real_calls": 540.6051779935275,
+      "dispersion_ratio": 2.056899070739746
+    },
+    "difference_vs_locked": {
+      "pds_cosine": 0.0017021813138318187,
+      "pds_l1": -0.0005568864792165895,
+      "mae": 0.00010406141931335045,
+      "des_overlap_proxy": 0.003157567653541915,
+      "des_offtarget_proxy": 0.00487743750654894,
+      "direction_at_de_proxy": 0.00195576549842158,
+      "delta_pearson_degs_proxy": 0.0038540274932182816
+    }
+  },
+  {
+    "seed": 9137,
+    "phase30": {
+      "mae": 0.11258487974636423,
+      "pds_cosine": 0.6661413020636321,
+      "pds_l1": 0.6122283865002313,
+      "des_overlap_proxy": 0.14733101297529444,
+      "des_offtarget_proxy": 0.0801881544667229,
+      "direction_at_de_proxy": 0.7618045695682014,
+      "delta_pearson_degs_proxy": 0.4924123393876154,
+      "n_targets": 309,
+      "n_real_nonempty": 293,
+      "n_pred_nonempty": 284,
+      "n_for_direction": 215,
+      "mean_pred_calls": 196.47249190938513,
+      "mean_real_calls": 540.6051779935275,
+      "dispersion_ratio": 2.032738208770752
+    },
+    "difference_vs_locked": {
+      "pds_cosine": -0.0013449333837683985,
+      "pds_l1": -0.00010507292060679685,
+      "mae": 0.000103919091712798,
+      "des_overlap_proxy": 0.003374402467295895,
+      "des_offtarget_proxy": 0.005150423219341768,
+      "direction_at_de_proxy": 0.003010307571824744,
+      "delta_pearson_degs_proxy": 0.006208847148295393
+    }
+  }
+]

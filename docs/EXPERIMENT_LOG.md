@@ -338,3 +338,42 @@ recording here because they contradict what we predicted in Phase 1:
    (K562: mean member SD 0.0128 against a control-replicate noise floor of 0.1044). That is
    the measured reason the uncertainty-error correlation is weak, and it is why subtracting
    the noise floor *hurts* rather than helps — it clips nearly every gene to zero.
+
+---
+
+# Phase 3.0 — cross-fitted stacking and dispersion calibration
+
+Run `outputs/phase30/run_20261218T103835Z`. Full write-up in
+`docs/FINAL_MODEL_REPORT.md`; the diagnosis that produced it in
+`docs/PHASE30_ERROR_ANALYSIS.md`. Four findings belong here because they overturn
+or sharpen something an earlier phase recorded.
+
+1. **The models were not mainly wrong, they were mainly too small.** Out-of-fold,
+   every family reproduced 15–36% of the true response magnitude. Phase 2.5 §5.2
+   warned that the mean is a collapse trap; what it did not say is that *every
+   fitted model is already most of the way into it*. Correcting the deviation scale
+   alone is worth +0.048 and +0.034 cosine PDS over Phase 2.6.
+2. **Phase 2.7's weight search could not reach its own best configuration.**
+   `fit_mixture` raised `ValueError` unless all three families had positive weight,
+   and its grid contained no corner. Its ablation table already showed that dropping
+   XGBoost improved four of five metrics. Once the corners were in the search space,
+   both cell lines dropped XGBoost unprompted. Recorded as a process failure, not a
+   modelling one: the evidence was on the page in the previous cycle.
+3. **Non-negative least-squares stacking is worse than a hand-shaped convex
+   mixture here, and predictably so.** It is 0.036 and 0.035 of cosine PDS behind
+   out-of-fold, because squared error is the objective that caused the shrinkage in
+   finding 1. The textbook answer was implemented, measured and rejected.
+4. **The Phase 2.5 verdict on uncertainty is partly overturned.** Deep-ensemble
+   disagreement is still weak (ρ 0.19 / 0.21), and `distance` is still *negatively*
+   correlated with error on both lines. But refitting the kernel on row subsamples
+   gives a genuinely new signal (ρ 0.29 / 0.24), and a non-negative calibrated
+   combination reaches ρ 0.357 and 0.280 on development against the +0.274 Phase 2.5
+   recorded on K562 calibration. It remains advisory and still roughly four fifths
+   effect-size re-discovery.
+
+Negative results kept on the record: the magnitude-aware gain is dominated by the
+uniform gain at every matched MAE; longer training, schedules, wider layers, extra
+dropout, more members and a larger latent dimension all did nothing; reduced-rank
+ridge and PLS generalise but add no diversity (residual correlation 0.994 with each
+other); sign agreement and Δ Pearson at DE genes regressed by 0.03–0.05 against
+Phase 2.6, which keeps the best MAE on both lines. Extra Trees was never run.

@@ -1,0 +1,143 @@
+{
+  "dataset": "95350546:bcc5936126bc9a9b",
+  "line": "RPE1",
+  "config": {
+    "split_seed": 20261218,
+    "model_seed": 20261218,
+    "fold_seed": 1701,
+    "folds": 3,
+    "rank": 128,
+    "families": [
+      "mlp",
+      "kernel",
+      "xgboost",
+      "rrr",
+      "pls"
+    ],
+    "params": {
+      "xgboost": {
+        "n_estimators": 80,
+        "max_depth": 4,
+        "learning_rate": 0.06,
+        "min_child_weight": 6,
+        "subsample": 0.85,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 5,
+        "max_bin": 64
+      },
+      "rrr": {
+        "alpha": 10.0,
+        "rank_out": 32
+      },
+      "pls": {
+        "n_components": 12,
+        "rank_out": 32
+      }
+    },
+    "kernel_feature_groups": true,
+    "kernel_trials": 60,
+    "kernel_space": {
+      "alpha": [
+        0.05,
+        5.0
+      ],
+      "resp": [
+        0.0,
+        1.6
+      ],
+      "power": [
+        1.0,
+        3.0
+      ],
+      "lin": [
+        0.0,
+        1.0
+      ],
+      "name_scale": [
+        0.0,
+        2.0
+      ],
+      "shrink": [
+        0.8,
+        2.0
+      ]
+    },
+    "mlp_grid": [
+      {},
+      {
+        "epochs": 30,
+        "schedule": "cosine"
+      },
+      {
+        "cosine": 0.4
+      },
+      {
+        "loss": "mae"
+      },
+      {
+        "magnitude": 0.1
+      },
+      {
+        "width": 256,
+        "dropout": 0.3,
+        "epochs": 24,
+        "schedule": "cosine"
+      },
+      {
+        "rank_out": 64
+      },
+      {
+        "n_members": 5,
+        "epochs": 24,
+        "schedule": "cosine"
+      }
+    ],
+    "stack_ridge": 0.1,
+    "grid_step": 4,
+    "calibrations": [
+      "raw",
+      "consensus",
+      "light_tail"
+    ],
+    "robustness_seeds": [
+      7,
+      101,
+      9137
+    ],
+    "phase26_run": "run_20261218T085512Z",
+    "phase27_run": "run_20261218T093532Z",
+    "gains": [
+      0.7,
+      0.8,
+      0.9,
+      1.0,
+      1.1,
+      1.25,
+      1.4,
+      1.55,
+      1.7,
+      1.85,
+      2.0,
+      2.2
+    ]
+  },
+  "smoke": false,
+  "cell_eval2": "0.22.0",
+  "xgboost": "3.0.0",
+  "torch": "2.7.0+cu118",
+  "numpy": "2.4.6",
+  "sklearn": "1.9.1",
+  "optuna": "4.8.0",
+  "code_sha256": "a091b57a12469f207874d7e7f5d779fd6de9021256a807f8c5540a87a927a5e6",
+  "access": {
+    "train": "families, hyperparameters, stacking weights",
+    "val": "correction only",
+    "calib": "uncertainty calibrator only",
+    "dev": "scored once after freezing",
+    "final": "never read"
+  },
+  "panel": "dev",
+  "final_scored": false,
+  "de_source": "control z, BH 5%, abs shift",
+  "official_wilcoxon_des": null
+}

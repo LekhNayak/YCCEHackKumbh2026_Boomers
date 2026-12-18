@@ -1,0 +1,471 @@
+{
+  "kernel": {
+    "best": {
+      "params": {
+        "alpha": 3.068632112954131,
+        "resp": 1.4971209189527637,
+        "power": 1.0926846066448297,
+        "lin": 0.9447252928337968,
+        "name_scale": 1.5931165458713312,
+        "name_weights": [
+          0.3,
+          0.25,
+          0.45
+        ],
+        "shrink": 1.8927100818012241
+      },
+      "scores": {
+        "pds_cosine": 0.6082304975023732,
+        "mae": 0.16598208248615265,
+        "des_offtarget_proxy": 0.11279665620001766
+      },
+      "utility": 0.7029985715519684,
+      "admissible": false
+    },
+    "n_trials": 60,
+    "baseline": {
+      "params": {
+        "alpha": 0.5,
+        "resp": 0.8,
+        "power": 2.0,
+        "lin": 0.6,
+        "name_scale": 1.0,
+        "name_weights": [
+          0.3,
+          0.25,
+          0.45
+        ],
+        "shrink": 1.0
+      },
+      "scores": {
+        "pds_cosine": 0.5828288801398464,
+        "mae": 0.15963352223237356,
+        "des_offtarget_proxy": 0.07368985639512442
+      },
+      "utility": 0.6774281873158462,
+      "admissible": true
+    },
+    "trials": [
+      {
+        "params": {
+          "alpha": 3.068632112954131,
+          "resp": 1.4971209189527637,
+          "power": 1.0926846066448297,
+          "lin": 0.9447252928337968,
+          "name_scale": 1.5931165458713312,
+          "name_weights": [
+            0.3,
+            0.25,
+            0.45
+          ],
+          "shrink": 1.8927100818012241
+        },
+        "scores": {
+          "pds_cosine": 0.6082304975023732,
+          "mae": 0.16598208248615265,
+          "des_offtarget_proxy": 0.11279665620001766
+        },
+        "utility": 0.7029985715519684,
+        "admissible": false
+      },
+      {
+        "params": {
+          "alpha": 3.034426995088332,
+          "resp": 1.5011548989160493,
+          "power": 1.063405020313546,
+          "lin": 0.9528396237821459,
+          "name_scale": 1.634274845045476,
+          "name_weights": [
+            0.3,
+            0.25,
+            0.45
+          ],
+          "shrink": 1.7956475019073246
+        },
+        "scores": {
+          "pds_cosine": 0.605364580901843,
+          "mae": 0.16483893493811289,
+          "des_offtarget_proxy": 0.10858639696123813
+        },
+        "utility": 0.7029337360940323,
+        "admissible": false
+      },
+      {
+        "params": {
+          "alpha": 2.513088387029549,
+          "resp": 1.5188535034912432,
+          "power": 1.130907698455493,
+          "lin": 0.9738334283644032,
+          "name_scale": 1.5202813538137119,
+          "name_weights": [
+            0.3,
+            0.25,
+            0.45
+          ],
+          "shrink": 1.658740770008638
+        },
+        "scores": {
+          "pds_cosine": 0.6013289553539471,
+          "mae": 0.16353378196557364,
+          "des_offtarget_proxy": 0.10357293232149527
+        },
+        "utility": 0.7018896245777172,
+        "admissible": false
+      },
+      {
+        "params": {
+          "alpha": 2.7580377136596796,
+          "resp": 1.5309313812540253,
+          "power": 1.1225142162839763,
+          "lin": 0.9870886070541944,
+          "name_scale": 1.4884710594425192,
+          "name_weights": [
+            0.3,
+            0.25,
+            0.45
+          ],
+          "shrink": 1.8036588502918258
+        },
+        "scores": {
+          "pds_cosine": 0.6049340450143426,
+          "mae": 0.16486245890458426,
+          "des_offtarget_proxy": 0.10806558917749565
+        },
+        "utility": 0.7018381113662157,
+        "admissible": false
+      },
+      {
+        "params": {
+          "alpha": 2.5731771432810295,
+          "resp": 1.5846292512221778,
+          "power": 1.418975660273612,
+          "lin": 0.8919341466545985,
+          "name_scale": 1.5184746963907663,
+          "name_weights": [
+            0.3,
+            0.25,
+            0.45
+          ],
+          "shrink": 1.8021127574857456
+        },
+        "scores": {
+          "pds_cosine": 0.6043634552839202,
+          "mae": 0.16478930910428366,
+          "des_offtarget_proxy": 0.10750325778920389
+        },
+        "utility": 0.701153844622535,
+        "admissible": false
+      },
+      {
+        "params": {
+          "alpha": 2.609732486277568,
+          "resp": 1.3331098847022695,
+          "power": 1.4278898081867515,
+          "lin": 0.752179864443326,
+          "name_scale": 1.2339570511323017,
+          "name_weights": [
+            0.3,
+            0.25,
+            0.45
+          ],
+          "shrink": 1.9048907404879984
+        },
+        "scores": {
+          "pds_cosine": 0.6046720924562851,
+          "mae": 0.1650011936823527,
+          "des_offtarget_proxy": 0.10796893543242841
+        },
+        "utility": 0.7006285941274581,
+        "admissible": false
+      },
+      {
+        "params": {
+          "alpha": 4.861290177203414,
+          "resp": 1.598176013556309,
+          "power": 1.2293992247387535,
+          "lin": 0.8130251351553339,
+          "name_scale": 1.860150490321071,
+          "name_weights": [
+            0.3,
+            0.25,
+            0.45
+          ],
+          "shrink": 1.7784934032186064
+        },
+        "scores": {
+          "pds_cosine": 0.5938983209100388,
+          "mae": 0.1617112656434377,
+          "des_offtarget_proxy": 0.09774423967909
+        },
+        "utility": 0.6998084540705922,
+        "admissible": true
+      },
+      {
+        "params": {
+          "alpha": 2.957461688630685,
+          "resp": 1.5226802685888547,
+          "power": 1.1289377245299514,
+          "lin": 0.995219329080733,
+          "name_scale": 1.5996930638881353,
+          "name_weights": [
+            0.3,
+            0.25,
+            0.45
+          ],
+          "shrink": 1.6421074191767275
+        },
+        "scores": {
+          "pds_cosine": 0.5965437823874511,
+          "mae": 0.1624800811211268,
+          "des_offtarget_proxy": 0.09939647355886098
+        },
+        "utility": 0.6993907240097795,
+        "admissible": true
+      },
+      {
+        "params": {
+          "alpha": 2.7494968129197956,
+          "resp": 1.3753056232744227,
+          "power": 1.1468000960570537,
+          "lin": 0.7024978332921746,
+          "name_scale": 1.119164234111364,
+          "name_weights": [
+            0.3,
+            0.25,
+            0.45
+          ],
+          "shrink": 1.9241896285132696
+        },
+        "scores": {
+          "pds_cosine": 0.6070970988105797,
+          "mae": 0.166124294201533,
+          "des_offtarget_proxy": 0.11017080872491518
+        },
+        "utility": 0.6983670891243547,
+        "admissible": false
+      },
+      {
+        "params": {
+          "alpha": 2.5224650318936876,
+          "resp": 1.5264336347841627,
+          "power": 1.1160266565354906,
+          "lin": 0.9920445117171227,
+          "name_scale": 1.5343456358773522,
+          "name_weights": [
+            0.3,
+            0.25,
+            0.45
+          ],
+          "shrink": 1.5481764329127623
+        },
+        "scores": {
+          "pds_cosine": 0.5952093804951682,
+          "mae": 0.16208847860495249,
+          "des_offtarget_proxy": 0.09709808169076274
+        },
+        "utility": 0.6981597711489469,
+        "admissible": true
+      },
+      {
+        "params": {
+          "alpha": 4.085799435424707,
+          "resp": 1.1015875401208899,
+          "power": 1.5084744751849823,
+          "lin": 0.9601492308624308,
+          "name_scale": 1.422631508104721,
+          "name_weights": [
+            0.3,
+            0.25,
+            0.45
+          ],
+          "shrink": 1.7175206304564306
+        },
+        "scores": {
+          "pds_cosine": 0.5904566273997188,
+          "mae": 0.15996449192365012,
+          "des_offtarget_proxy": 0.08858111308416011
+        },
+        "utility": 0.6979172335699344,
+        "admissible": true
+      },
+      {
+        "params": {
+          "alpha": 2.6611520333894556,
+          "resp": 1.421667294437348,
+          "power": 2.833679188334124,
+          "lin": 0.4761467861309966,
+          "name_scale": 1.470059088366341,
+          "name_weights": [
+            0.3,
+            0.25,
+            0.45
+          ],
+          "shrink": 1.8438634956273872
+        },
+        "scores": {
+          "pds_cosine": 0.5976330900546211,
+          "mae": 0.16353273888429007,
+          "des_offtarget_proxy": 0.10280456803436026
+        },
+        "utility": 0.6974317925887814,
+        "admissible": false
+      }
+    ],
+    "space": {
+      "alpha": [
+        0.05,
+        5.0
+      ],
+      "resp": [
+        0.0,
+        1.6
+      ],
+      "power": [
+        1.0,
+        3.0
+      ],
+      "lin": [
+        0.0,
+        1.0
+      ],
+      "name_scale": [
+        0.0,
+        2.0
+      ],
+      "shrink": [
+        0.8,
+        2.0
+      ]
+    }
+  },
+  "mlp": {
+    "best": {
+      "point": 4,
+      "params": {
+        "magnitude": 0.1
+      },
+      "scores": {
+        "pds_cosine": 0.5828885327025723,
+        "mae": 0.16651433209578195,
+        "des_offtarget_proxy": 0.05792157159156406
+      },
+      "utility": 0.6195170413797361,
+      "admissible": false
+    },
+    "grid": [
+      {
+        "point": 0,
+        "params": {},
+        "scores": {
+          "pds_cosine": 0.5352935684163023,
+          "mae": 0.15996791422367096,
+          "des_offtarget_proxy": 0.028909038992982247
+        },
+        "utility": 0.5830611102825065,
+        "admissible": true
+      },
+      {
+        "point": 1,
+        "params": {
+          "epochs": 30,
+          "schedule": "cosine"
+        },
+        "scores": {
+          "pds_cosine": 0.5372465414481568,
+          "mae": 0.16036745409170786,
+          "des_offtarget_proxy": 0.031353728494734986
+        },
+        "utility": 0.5850082492458717,
+        "admissible": true
+      },
+      {
+        "point": 2,
+        "params": {
+          "cosine": 0.4
+        },
+        "scores": {
+          "pds_cosine": 0.553814392347873,
+          "mae": 0.16086826721827188,
+          "des_offtarget_proxy": 0.02685124618704331
+        },
+        "utility": 0.5940019484774349,
+        "admissible": true
+      },
+      {
+        "point": 3,
+        "params": {
+          "loss": "mae"
+        },
+        "scores": {
+          "pds_cosine": 0.5312631300477738,
+          "mae": 0.1597300867239634,
+          "des_offtarget_proxy": 0.027206307276672077
+        },
+        "utility": 0.5787866228982169,
+        "admissible": true
+      },
+      {
+        "point": 4,
+        "params": {
+          "magnitude": 0.1
+        },
+        "scores": {
+          "pds_cosine": 0.5828885327025723,
+          "mae": 0.16651433209578195,
+          "des_offtarget_proxy": 0.05792157159156406
+        },
+        "utility": 0.6195170413797361,
+        "admissible": false
+      },
+      {
+        "point": 5,
+        "params": {
+          "width": 256,
+          "dropout": 0.3,
+          "epochs": 24,
+          "schedule": "cosine"
+        },
+        "scores": {
+          "pds_cosine": 0.5404392503488379,
+          "mae": 0.16078507403532663,
+          "des_offtarget_proxy": 0.03228450056877178
+        },
+        "utility": 0.5865703149599067,
+        "admissible": true
+      },
+      {
+        "point": 6,
+        "params": {
+          "rank_out": 64
+        },
+        "scores": {
+          "pds_cosine": 0.5400333535633329,
+          "mae": 0.16018996139367422,
+          "des_offtarget_proxy": 0.022477414143996736
+        },
+        "utility": 0.5800073743911375,
+        "admissible": true
+      },
+      {
+        "point": 7,
+        "params": {
+          "n_members": 5,
+          "epochs": 24,
+          "schedule": "cosine"
+        },
+        "scores": {
+          "pds_cosine": 0.5334080287162251,
+          "mae": 0.15974473456541696,
+          "des_offtarget_proxy": 0.027650917103538408
+        },
+        "utility": 0.5812862908454274,
+        "admissible": true
+      }
+    ]
+  },
+  "budget": {
+    "kernel_trials": 60,
+    "mlp_points": 8,
+    "folds": 3
+  }
+}

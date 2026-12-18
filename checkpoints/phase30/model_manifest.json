@@ -1,0 +1,239 @@
+{
+  "phase": "3.0",
+  "run": "run_20261218T103835Z",
+  "generated_from": "outputs/phase30/run_20261218T103835Z",
+  "interface": [
+    "fit",
+    "predict",
+    "predict_members",
+    "predict_with_uncertainty",
+    "save",
+    "load"
+  ],
+  "loader": "virtualcell.phase30.model.Phase30Model.load(path, data)",
+  "requires": "matching H5AD archive, loaded with fixed_panel=True",
+  "metric_provenance": {
+    "native_cell_eval2": [
+      "pds_cosine",
+      "pds_l1",
+      "mae",
+      "des_overlap_proxy",
+      "des_offtarget_proxy"
+    ],
+    "local_surrogate": [
+      "direction_at_de_proxy",
+      "delta_pearson_degs_proxy"
+    ],
+    "official_wilcoxon_des": null
+  },
+  "models": {
+    "K562": {
+      "cell_line": "K562",
+      "checkpoint": "checkpoints/phase30/K562/model.pt",
+      "source_checkpoint": "outputs/phase30/run_20261218T103835Z/K562/model.pt",
+      "dataset_fingerprint": "79766954:620e1b0352f02d0f",
+      "architecture": {
+        "families": [
+          "mlp",
+          "kernel"
+        ],
+        "weights": {
+          "mlp": 0.25,
+          "kernel": 0.75
+        },
+        "stack_rule": "grid54",
+        "correction": "gain_1.10",
+        "rank": 128,
+        "params": {
+          "xgboost": {
+            "n_estimators": 80,
+            "max_depth": 4,
+            "learning_rate": 0.06,
+            "min_child_weight": 6,
+            "subsample": 0.85,
+            "colsample_bytree": 0.8,
+            "reg_lambda": 5,
+            "max_bin": 64
+          },
+          "rrr": {
+            "alpha": 10.0,
+            "rank_out": 32
+          },
+          "pls": {
+            "n_components": 12,
+            "rank_out": 32
+          },
+          "kernel": {
+            "alpha": 1.0397448998708025,
+            "resp": 0.5256110590787756,
+            "power": 1.819010287889999,
+            "lin": 0.5133650078842023,
+            "name_scale": 0.5392816404728716,
+            "name_weights": [
+              0.3,
+              0.25,
+              0.45
+            ],
+            "shrink": 1.8513318501871443
+          },
+          "mlp": {
+            "width": 128,
+            "dropout": 0.2,
+            "lr": 0.002,
+            "weight_decay": 0.01,
+            "epochs": 12,
+            "batch": 64,
+            "beta": 0.5,
+            "loss": "huber",
+            "cosine": 0.15,
+            "magnitude": 0.1,
+            "rank_out": 32,
+            "n_members": 3,
+            "clip": 1.0
+          }
+        }
+      },
+      "preprocessing": {
+        "panel": "fixed_panel=True",
+        "features": "fold-local PCA of measured readout columns plus four column statistics, clipped z scores",
+        "feature_order": "stored in the checkpoint"
+      },
+      "split_seed": 20261218,
+      "seeds": {
+        "model": 20261218,
+        "robustness": [
+          7,
+          101,
+          9137
+        ]
+      },
+      "rows": {
+        "n_train": 926,
+        "n_val": 309,
+        "n_calib": 206,
+        "n_dev": 309
+      },
+      "metrics_dev": {
+        "pds_cosine": 0.6674862354474005,
+        "pds_l1": 0.612333459420838,
+        "mae": 0.11248096065465144,
+        "des_overlap_proxy": 0.14395661050799854,
+        "des_offtarget_proxy": 0.07503773124738113,
+        "direction_at_de_proxy": 0.7587942619963767,
+        "delta_pearson_degs_proxy": 0.48620349223932,
+        "dispersion_ratio": 2.0456182956695557
+      },
+      "cost": {
+        "fit_seconds": 1.72,
+        "predict_dev_seconds": 0.034,
+        "resident_mb": 646,
+        "checkpoint_bytes": 5006770
+      },
+      "final_partition_scored": false
+    },
+    "RPE1": {
+      "cell_line": "RPE1",
+      "checkpoint": "checkpoints/phase30/RPE1/model.pt",
+      "source_checkpoint": "outputs/phase30/run_20261218T103835Z/RPE1/model.pt",
+      "dataset_fingerprint": "95350546:bcc5936126bc9a9b",
+      "architecture": {
+        "families": [
+          "mlp",
+          "kernel"
+        ],
+        "weights": {
+          "mlp": 0.25,
+          "kernel": 0.75
+        },
+        "stack_rule": "grid54",
+        "correction": "raw",
+        "rank": 128,
+        "params": {
+          "xgboost": {
+            "n_estimators": 80,
+            "max_depth": 4,
+            "learning_rate": 0.06,
+            "min_child_weight": 6,
+            "subsample": 0.85,
+            "colsample_bytree": 0.8,
+            "reg_lambda": 5,
+            "max_bin": 64
+          },
+          "rrr": {
+            "alpha": 10.0,
+            "rank_out": 32
+          },
+          "pls": {
+            "n_components": 12,
+            "rank_out": 32
+          },
+          "kernel": {
+            "alpha": 3.068632112954131,
+            "resp": 1.4971209189527637,
+            "power": 1.0926846066448297,
+            "lin": 0.9447252928337968,
+            "name_scale": 1.5931165458713312,
+            "name_weights": [
+              0.3,
+              0.25,
+              0.45
+            ],
+            "shrink": 1.8927100818012241
+          },
+          "mlp": {
+            "width": 128,
+            "dropout": 0.2,
+            "lr": 0.002,
+            "weight_decay": 0.01,
+            "epochs": 12,
+            "batch": 64,
+            "beta": 0.5,
+            "loss": "huber",
+            "cosine": 0.15,
+            "magnitude": 0.1,
+            "rank_out": 32,
+            "n_members": 3,
+            "clip": 1.0
+          }
+        }
+      },
+      "preprocessing": {
+        "panel": "fixed_panel=True",
+        "features": "fold-local PCA of measured readout columns plus four column statistics, clipped z scores",
+        "feature_order": "stored in the checkpoint"
+      },
+      "split_seed": 20261218,
+      "seeds": {
+        "model": 20261218,
+        "robustness": [
+          7,
+          101,
+          9137
+        ]
+      },
+      "rows": {
+        "n_train": 1077,
+        "n_val": 359,
+        "n_calib": 239,
+        "n_dev": 359
+      },
+      "metrics_dev": {
+        "pds_cosine": 0.6158400896344595,
+        "pds_l1": 0.6176218857471872,
+        "mae": 0.1596747669152428,
+        "des_overlap_proxy": 0.13296491700264385,
+        "des_offtarget_proxy": 0.12460375069886266,
+        "direction_at_de_proxy": 0.7789777083400975,
+        "delta_pearson_degs_proxy": 0.600511490568966,
+        "dispersion_ratio": 1.0128200054168701
+      },
+      "cost": {
+        "fit_seconds": 2.12,
+        "predict_dev_seconds": 0.031,
+        "resident_mb": 643,
+        "checkpoint_bytes": 5149746
+      },
+      "final_partition_scored": false
+    }
+  }
+}

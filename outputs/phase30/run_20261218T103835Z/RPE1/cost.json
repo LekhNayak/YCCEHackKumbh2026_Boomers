@@ -1,0 +1,15 @@
+{
+  "seconds": {
+    "oof_baseline": 14.63,
+    "fold_cache": 1.87,
+    "tune_kernel": 55.19,
+    "tune_mlp": 47.25,
+    "oof_tuned": 12.22,
+    "fit": 2.12,
+    "predict_dev": 0.031
+  },
+  "rss_mb": 643,
+  "checkpoint_bytes": 5149746,
+  "n_dev": 359,
+  "threads": 1
+}
