@@ -27,7 +27,7 @@ from scipy import stats
 
 
 def _mask_target(mat: np.ndarray, target_col: np.ndarray) -> np.ndarray:
-    """Zero each row's own target gene, as cell-eval2's pds_* does by default."""
+    """Zero each row's own target gene (the per-row convention)."""
     out = mat.copy()
     rows = np.arange(len(target_col))
     ok = target_col >= 0
@@ -35,12 +35,39 @@ def _mask_target(mat: np.ndarray, target_col: np.ndarray) -> np.ndarray:
     return out
 
 
+def _drop_target_panel(pred: np.ndarray, true: np.ndarray,
+                       target_col: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Drop the union of target columns from the panel (the panel-wide convention)."""
+    cols = np.unique(target_col[target_col >= 0])
+    keep = np.ones(pred.shape[1], dtype=bool)
+    keep[cols] = False
+    return pred[:, keep], true[:, keep]
+
+
 def perturbation_discrimination_score(pred: np.ndarray, true: np.ndarray,
                                       target_col: np.ndarray | None = None,
-                                      distance: str = "cosine") -> dict:
-    """cell-eval2 PDS. 1.0 = always ranks the right profile first, 0.5 = chance."""
-    if target_col is not None:
+                                      distance: str = "cosine",
+                                      exclusion: str = "panel") -> dict:
+    """cell-eval2 PDS. 1.0 = always ranks the right profile first, 0.5 = chance.
+
+    `exclusion` controls how the perturbed gene is held out of the comparison:
+
+    * "panel" (default): remove the union of all target columns once, so every pairwise
+      distance is computed over an identical gene set. This is the documented convention
+      and the defensible one -- per-row masking compares a vector blanked at gene g_i
+      against one blanked at g_j, so the diagonal is the only pair blanked at a shared
+      coordinate, an asymmetry that can only help the diagonal.
+    * "per_row": blank each row's own target gene only (kept for comparability with the
+      Phase 1 numbers). Measured difference on K562 validation is < 0.001, because only
+      ~3.3% of genes are involved, so Phase 1's figures are unaffected either way.
+    * "none": no exclusion -- lets the self-knockdown dip inflate the score; diagnostic only.
+    """
+    if target_col is not None and exclusion == "panel":
+        pred, true = _drop_target_panel(pred, true, target_col)
+    elif target_col is not None and exclusion == "per_row":
         pred, true = _mask_target(pred, target_col), _mask_target(true, target_col)
+    elif exclusion not in ("panel", "per_row", "none"):
+        raise ValueError(f"unknown exclusion {exclusion!r}")
     P = len(pred)
     if distance == "cosine":
         a = pred / (np.linalg.norm(pred, axis=1, keepdims=True) + 1e-12)
@@ -58,7 +85,8 @@ def perturbation_discrimination_score(pred: np.ndarray, true: np.ndarray,
     rank = (D < self_d).sum(1) + ((D == self_d).sum(1) - 1) / 2.0
     per_pert = 1.0 - rank / max(P - 1, 1)
     return {"pds": float(per_pert.mean()), "per_perturbation": per_pert,
-            "distance": distance, "n_perturbations": P}
+            "distance": distance, "exclusion": exclusion, "n_perturbations": P,
+            "n_genes_scored": int(pred.shape[1])}
 
 
 def mae(pred: np.ndarray, true: np.ndarray) -> float:

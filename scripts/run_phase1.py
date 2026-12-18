@@ -21,7 +21,8 @@ from virtualcell import baselines as B                      # noqa: E402
 from virtualcell import features as F                       # noqa: E402
 from virtualcell import metrics as M                        # noqa: E402
 from virtualcell.data import gene_overlap, load_perturbation_data  # noqa: E402
-from virtualcell.splits import check_no_leakage, make_target_splits, save_splits  # noqa: E402
+from virtualcell.splits import (PHASE1_FRACTIONS, check_no_leakage,  # noqa: E402
+                                make_target_splits, save_splits)
 from virtualcell.train import (TrainConfig, append_registry, calibrate_dispersion,  # noqa: E402
                                detect_device, save_json, train_model)
 
@@ -92,7 +93,9 @@ def main() -> int:
                       {"other": other, **ov, "other_audit": od.audit})
 
     # ---------------------------------------------------------------- splits
-    splits = make_target_splits(d.target_ensg, seed=args.seed)
+    # Pinned to the Phase 1 three-way layout so Phase 1 results reproduce exactly.
+    splits = make_target_splits(d.target_key, split_seed=args.seed,
+                                fractions=PHASE1_FRACTIONS)
     check_no_leakage(splits)
     save_splits(splits, os.path.join(out_dir, "splits_v1.json"))
     tr, va, te = splits["train_idx"], splits["val_idx"], splits["test_idx"]

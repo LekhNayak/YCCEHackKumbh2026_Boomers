@@ -29,3 +29,12 @@ __pycache__/
 venv/
 .env
 .DS_Store
+
+# Disposable software checks and transient worker state. Keep benchmark metrics.
+outputs/phase25_smoke/
+outputs/phase25/latest.json
+outputs/phase25/*/job.json
+outputs/phase25/*/*.log
+outputs/phase25/*/*/status.json
+outputs/phase25/**/*.part
+outputs/phase25/**/*.tmp

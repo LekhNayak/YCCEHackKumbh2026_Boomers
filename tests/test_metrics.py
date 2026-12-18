@@ -66,12 +66,92 @@ def test_delta_pearson_gating():
 
 
 def test_split_hygiene():
+    from virtualcell.splits import PHASE1_FRACTIONS
     genes = np.array([f"ENSG{i:05d}" for i in range(500)])
-    s = make_target_splits(genes, seed=7)
+    s = make_target_splits(genes, seed=7, fractions=PHASE1_FRACTIONS)
     check_no_leakage(s)
     assert len(s["train_genes"]) + len(s["val_genes"]) + len(s["test_genes"]) == 500
-    assert make_target_splits(genes, seed=7)["val_genes"] == s["val_genes"], "not reproducible"
-    assert make_target_splits(genes, seed=8)["val_genes"] != s["val_genes"], "seed ignored"
+    again = make_target_splits(genes, seed=7, fractions=PHASE1_FRACTIONS)
+    other = make_target_splits(genes, seed=8, fractions=PHASE1_FRACTIONS)
+    assert again["val_genes"] == s["val_genes"], "not reproducible"
+    assert other["val_genes"] != s["val_genes"], "split_seed ignored"
+
+
+# ---------------------------------------------------------------- Phase 1.5 regressions
+
+def test_pds_exclusion_conventions():
+    """Panel-wide exclusion must score every pair over an identical gene set."""
+    true = rng.normal(size=(50, 300)) * 0.1
+    tcol = rng.choice(300, size=50, replace=False)
+    true[np.arange(50), tcol] = -3.0
+    pred = true + rng.normal(size=true.shape) * 0.05
+
+    panel = M.perturbation_discrimination_score(pred, true, tcol, exclusion="panel")
+    per_row = M.perturbation_discrimination_score(pred, true, tcol, exclusion="per_row")
+    none = M.perturbation_discrimination_score(pred, true, tcol, exclusion="none")
+
+    assert panel["n_genes_scored"] == 300 - 50, "panel-wide must physically drop the columns"
+    assert per_row["n_genes_scored"] == 300, "per-row keeps the columns, blanking in place"
+    assert none["n_genes_scored"] == 300
+    assert panel["exclusion"] == "panel"
+    for r in (panel, per_row, none):
+        assert 0.0 <= r["pds"] <= 1.0
+
+    try:
+        M.perturbation_discrimination_score(pred, true, tcol, exclusion="bogus")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("an unknown exclusion mode must raise")
+
+
+def test_panel_exclusion_blocks_the_own_gene_trick():
+    """A predictor that only knows the own-gene dip must sit at chance under panel-wide."""
+    true = rng.normal(size=(40, 200)) * 0.1
+    tcol = rng.choice(200, size=40, replace=False)
+    true[np.arange(40), tcol] = -3.0
+    pred = np.zeros_like(true)
+    pred[np.arange(40), tcol] = -3.0
+
+    assert M.perturbation_discrimination_score(
+        pred, true, tcol, exclusion="none")["pds"] > 0.9, "without exclusion it should win"
+    assert M.perturbation_discrimination_score(
+        pred, true, tcol, exclusion="panel")["pds"] < 0.75, "panel-wide must neutralise it"
+
+
+def test_split_seed_and_partitions():
+    genes = np.array([f"G{i:05d}" for i in range(1000)])
+    s = make_target_splits(genes, split_seed=11)
+    check_no_leakage(s)
+    assert set(s["partitions"]) == {"train", "val", "calib", "dev", "final"}
+    assert sum(len(s[f"{p}_genes"]) for p in s["partitions"]) == 1000
+
+    # split_seed alone controls membership; it must be reproducible and seed-sensitive
+    assert make_target_splits(genes, split_seed=11)["final_genes"] == s["final_genes"]
+    assert make_target_splits(genes, split_seed=12)["final_genes"] != s["final_genes"]
+
+    # duplicate keys are rejected -- this is what the 'nan' Ensembl bug produced
+    dupes = np.array(["nan", "nan"] + [f"G{i}" for i in range(98)])
+    try:
+        make_target_splits(dupes)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("duplicate target keys must raise")
+
+
+def test_active_learning_split_is_disjoint():
+    from virtualcell.splits import make_active_learning_split
+    genes = np.array([f"G{i:05d}" for i in range(1200)])
+    s = make_target_splits(genes, split_seed=5)
+    al = make_active_learning_split(s, n_initial=100, split_seed=5)
+
+    init, cand, ev = (set(al[k].tolist()) for k in ("initial_idx", "candidate_idx", "eval_idx"))
+    assert not (init & cand), "the initial labelled seed must leave the candidate pool"
+    assert not ((init | cand) & ev), "evaluation set must be disjoint from the pool"
+    assert len(cand) >= 200, "pool must support 10 rounds of 20 acquisitions"
+    final = set(s["final_idx"].tolist())
+    assert not ((init | cand | ev) & final), "the reserved final split must never be used"
 
 
 if __name__ == "__main__":
