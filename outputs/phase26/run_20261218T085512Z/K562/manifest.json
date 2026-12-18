@@ -1,0 +1,54 @@
+{
+  "dataset": "79766954:620e1b0352f02d0f",
+  "line": "K562",
+  "config": {
+    "split_seed": 20261218,
+    "start_seeds": [
+      20261218,
+      9137,
+      27183,
+      41237
+    ],
+    "model_seeds": [
+      20261218,
+      7,
+      101
+    ],
+    "fold_seed": 1701,
+    "folds": 3,
+    "epochs": [
+      12,
+      32
+    ],
+    "initial": 300,
+    "rounds": 10,
+    "batch": 20,
+    "random_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "policies": [
+      "variance_reduction",
+      "hybrid",
+      "coverage",
+      "uncertainty",
+      "diversity"
+    ],
+    "primary": "variance_reduction",
+    "acquisition_seed": 8305,
+    "noise": 0.5,
+    "exploration_fraction": 0.2,
+    "max_pds_drop": 0.005,
+    "max_relative_mae_increase": 0.005
+  },
+  "code": "d81a693ca55413beda457685daf73645bd9d9da6db0f1d0d611435367d6942da",
+  "torch": "2.7.0+cu118",
+  "numpy": "2.4.6",
+  "acquisition": "train only, fixed dev, rounds 1 through N",
+  "selection": "initial CV for replay, separate val for supervised comparison",
+  "fidelity": "local DES and delta Pearson surrogates, prior mask and denominator",
+  "final_scored": false
+}

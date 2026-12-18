@@ -53,7 +53,7 @@ def memory_available_mb():
         return 0
 
 
-def supervise(folder, sequential=False):
+def supervise(folder, sequential=False, worker="run_phase25.py"):
     path = folder / "job.json"
     previous = read(path)
     if previous.get("state") == "running" and age(previous) < 60:
@@ -63,7 +63,7 @@ def supervise(folder, sequential=False):
     codes = {}
     log = {"state": "running", "started": now().isoformat(), "pid": os.getpid(),
            "run": folder.name, "exit_codes": codes, "parallel_used": False}
-    write(BASE / "latest.json", {"run": folder.name})
+    write(folder.parent / "latest.json", {"run": folder.name})
     last_spawn = 0.
     while pending or active:
         for line in list(active):
@@ -76,7 +76,7 @@ def supervise(folder, sequential=False):
         if pending and (not active or (not sequential and available >= 900
                                       and time.monotonic() - last_spawn > 22)):
             line = pending.pop(0)
-            cmd = [sys.executable, "-B", "-u", str(ROOT / "scripts/run_phase25.py"),
+            cmd = [sys.executable, "-B", "-u", str(ROOT / "scripts" / worker),
                    "--line", line, "--out", str(folder)]
             with (folder / (line + ".log")).open("ab") as fp:
                 active[line] = subprocess.Popen(cmd, cwd=ROOT, stdin=subprocess.DEVNULL,
@@ -94,7 +94,8 @@ def supervise(folder, sequential=False):
     return 1 if any(codes.values()) else 0
 
 
-if __name__ == "__main__":
+def main(phase="phase25"):
+    base = ROOT / "outputs" / phase
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["start", "resume", "status"])
     parser.add_argument("--run")
@@ -103,10 +104,10 @@ if __name__ == "__main__":
     name = args.run
     if not name:
         name = (now().strftime("run_%Y%m%dT%H%M%SZ") if args.action == "start"
-                else read(BASE / "latest.json").get("run"))
+                else read(base / "latest.json").get("run"))
     if not name or not re.fullmatch(r"[a-zA-Z0-9_-]+", name):
         raise SystemExit("Specify an existing run ID or start a new run.")
-    folder = BASE / name
+    folder = base / name
     if args.action == "status":
         status(folder)
     else:
@@ -115,5 +116,9 @@ if __name__ == "__main__":
         elif not (folder / "job.json").exists():
             raise SystemExit("Missing run to resume.")
         print(f"Run directory {folder}", flush=True)
-        sys.exit(supervise(folder, args.sequential))
+        sys.exit(supervise(folder, args.sequential, worker=f"run_{phase}.py"))
+
+
+if __name__ == "__main__":
+    main()
 

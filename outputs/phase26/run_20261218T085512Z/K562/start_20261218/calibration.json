@@ -1,0 +1,8 @@
+{
+  "n": 206,
+  "reference_uncertainty_vs_selected_mae": {
+    "raw_rho": 0.1090942258080209,
+    "estimated_error_rho": 0.2634619542223475,
+    "model_gap_rho": 0.07472262024286469
+  }
+}

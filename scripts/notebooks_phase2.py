@@ -1,4 +1,4 @@
-"""Phase 2 notebook definitions (05-08), imported by make_notebooks.py.
+"""Phase 2 notebook definitions (05-09), imported by make_notebooks.py.
 
 Kept in its own module so the Phase 1 generator stays untouched and so these cell bodies
 can use triple-quoted source without nesting inside another triple-quoted string.
@@ -27,7 +27,7 @@ tcol = d.target_col
 device, env = detect_device()
 
 print("partitions:", {k: len(splits[f"{k}_idx"]) for k in splits["partitions"]})
-print("'final' is RESERVED -- it is not read in notebooks 05-08")
+print("'final' is RESERVED -- it is not read in notebooks 05-09")
 print("device:", device)
 out_dir = os.path.join(OUT_ROOT, "phase2_corrected", CELL_LINE)
 os.makedirs(out_dir, exist_ok=True)
@@ -328,7 +328,7 @@ plt.savefig(os.path.join(fd, f"learning_curve_{CELL_LINE}_v1.png"), dpi=120); pl
 
 
 def build_phase2(md, code, header, bootstrap):
-    """Return {filename: [cells]} for notebooks 05-08."""
+    """Return {filename: [cells]} for notebooks 05-09."""
     nbs = {}
 
     nbs["05_uncertainty_estimation_v1.ipynb"] = [
@@ -508,5 +508,42 @@ local surrogates. The final partition stays reserved."""),
     fitted = json.loads((out / line / "supervised.json").read_text())
     for key in ("selected", "ridge", "mean"):
         print(key, fitted["dev"][key])"""),
+    ]
+    setup = "".join(nbs["08_phase25_replay_v1.ipynb"][3]["source"])
+    runner = "".join(nbs["08_phase25_replay_v1.ipynb"][5]["source"])
+    nbs["09_phase26_replay_v1.ipynb"] = [
+        md("""# Phase 2.6 | Active learning and fidelity
+
+Use both existing pseudobulk files and the repository folders src, scripts and configs.
+The CPU worker chooses a predictor using only the starting labels. Every simulated
+policy uses the same development panel, model settings and 200-label budget.
+
+The notebook runs one line at a time. The local launcher can run both in parallel."""),
+        code(bootstrap),
+        md("## 1. Set LINES and SMOKE before running the benchmark"),
+        code(setup.replace("phase25", "phase26")),
+        md("""## 2. Run the comparisons
+
+Rerun this cell to resume from the latest saved round. Each line has a separate log.
+A full run compares four starting subsets, with five uniform random runs per subset."""),
+        code(runner),
+        md("""## 3. Check the preselected policy and paired comparisons
+
+Positive PDS, DES and Pearson differences are favorable. Lower MAE is better.
+DES and delta Pearson are local surrogates. Each policy is compared with the mean of
+the random runs for the same starting subset. Compare the selected model with the
+reference on the same batches to isolate the effect of changing the predictor."""),
+        code("""for line in LINES:
+    summary = json.loads((out / line / "summary.json").read_text())
+    primary = summary["primary_policy"]
+    print(line, "primary policy", primary, "starts", len(summary["start_seeds"]))
+    for method, table in summary["methods"].items():
+        print(method, "random AUCs", table["random_mean"])
+        for policy, row in table["policies"].items():
+            print(policy, "PDS wins", row["pds_wins"], "mean differences", row["mean_delta"])
+    report = json.loads((out / line / "supervised.json").read_text())
+    print("Supervised variant", report["variant"])
+    for method, row in report["dev"].items():
+        print(method, row)"""),
     ]
     return nbs

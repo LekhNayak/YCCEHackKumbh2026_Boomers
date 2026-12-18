@@ -38,3 +38,13 @@ outputs/phase25/*/*.log
 outputs/phase25/*/*/status.json
 outputs/phase25/**/*.part
 outputs/phase25/**/*.tmp
+
+# Phase 2.6 transient state and smoke runs
+outputs/phase26_smoke/
+outputs/phase26/latest.json
+outputs/phase26/*/job.json
+outputs/phase26/*/*.log
+outputs/phase26/*/*/status.json
+outputs/phase26/**/*.part
+outputs/phase26/**/*.tmp
+outputs/phase26/**/*.writing

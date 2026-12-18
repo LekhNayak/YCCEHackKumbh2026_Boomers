@@ -1,0 +1,62 @@
+{
+  "variant": "blend",
+  "reference_recipe": "deep",
+  "epochs": 12,
+  "training_rows": 926,
+  "dev": {
+    "reference": {
+      "pds": 0.6254885890808222,
+      "mae": 0.10949045419692993,
+      "n_scored": 215,
+      "des_surrogate": 0.7340675825842907,
+      "delta_pearson_degs": 0.4131211102936682
+    },
+    "mean": {
+      "pds": 0.4999999999999999,
+      "mae": 0.112599678337574,
+      "n_scored": 215,
+      "des_surrogate": 0.76034128246537,
+      "delta_pearson_degs": 0.44848241026550983
+    },
+    "ridge": {
+      "pds": 0.5667213045853823,
+      "mae": 0.1129763126373291,
+      "n_scored": 215,
+      "des_surrogate": 0.7480932676980228,
+      "delta_pearson_degs": 0.44770231988658227
+    },
+    "selected": {
+      "pds": 0.6196150128188962,
+      "mae": 0.10734853893518448,
+      "n_scored": 215,
+      "des_surrogate": 0.7986359077670452,
+      "delta_pearson_degs": 0.5379642010028076
+    }
+  },
+  "changes": {
+    "mean": {
+      "pds": 0.1196150128188963,
+      "mae": -0.005251139402389526,
+      "des_surrogate": 0.038294625301675156,
+      "delta_pearson_degs": 0.08948179073729778
+    },
+    "ridge": {
+      "pds": 0.052893708233513914,
+      "mae": -0.005627773702144623,
+      "des_surrogate": 0.050542640069022426,
+      "delta_pearson_degs": 0.09026188111622535
+    },
+    "reference": {
+      "pds": -0.005873576261925972,
+      "mae": -0.002141915261745453,
+      "des_surrogate": 0.06456832518275446,
+      "delta_pearson_degs": 0.1248430907091394
+    }
+  },
+  "dispersion": {
+    "mean_distance_from_centroid": 3.6681628227233887,
+    "centroid_norm": 3.343256711959839,
+    "dispersion_ratio": 1.0971825122833252,
+    "mean_pairwise_cosine": 0.5267345905303955
+  }
+}

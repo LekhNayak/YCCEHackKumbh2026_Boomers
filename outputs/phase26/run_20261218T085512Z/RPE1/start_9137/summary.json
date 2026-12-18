@@ -1,0 +1,498 @@
+{
+  "methods": {
+    "selected": {
+      "random_mean": {
+        "pds": 0.5523352681512373,
+        "mae": 0.15701928039391835,
+        "des_surrogate": 0.7936459109395798,
+        "delta_pearson_degs": 0.6236237482218984
+      },
+      "random_sd": {
+        "pds": 0.001187694271609049,
+        "mae": 0.00029799928780173076,
+        "des_surrogate": 0.0013891123689985228,
+        "delta_pearson_degs": 0.0032931509150976026
+      },
+      "area": {
+        "random_0": {
+          "pds": 0.5515730985961764,
+          "mae": 0.1565291608373324,
+          "des_surrogate": 0.7922425937872267,
+          "delta_pearson_degs": 0.6198761380827542
+        },
+        "variance_reduction": {
+          "pds": 0.5595920456333459,
+          "mae": 0.15729438761870065,
+          "des_surrogate": 0.7964099591200315,
+          "delta_pearson_degs": 0.6284348478679637
+        },
+        "hybrid": {
+          "pds": 0.5595959360178715,
+          "mae": 0.1568723503086302,
+          "des_surrogate": 0.7960094336760142,
+          "delta_pearson_degs": 0.6268486441320612
+        },
+        "coverage": {
+          "pds": 0.5577544873424178,
+          "mae": 0.1572894189092848,
+          "des_surrogate": 0.7968882397082213,
+          "delta_pearson_degs": 0.6317875176738494
+        },
+        "uncertainty": {
+          "pds": 0.5532001438577745,
+          "mae": 0.15748571273353365,
+          "des_surrogate": 0.7947917608291571,
+          "delta_pearson_degs": 0.6296200201637435
+        },
+        "diversity": {
+          "pds": 0.5566059593774693,
+          "mae": 0.15691597511370978,
+          "des_surrogate": 0.7953473716408744,
+          "delta_pearson_degs": 0.6284367047122345
+        },
+        "random_1": {
+          "pds": 0.5514581161201974,
+          "mae": 0.15718819863266414,
+          "des_surrogate": 0.7936211284337386,
+          "delta_pearson_degs": 0.6223365774144578
+        },
+        "random_2": {
+          "pds": 0.5541589075108627,
+          "mae": 0.15721816817919412,
+          "des_surrogate": 0.7946511680461614,
+          "delta_pearson_degs": 0.6288246757253672
+        },
+        "random_3": {
+          "pds": 0.5515540789384956,
+          "mae": 0.15722084210978615,
+          "des_surrogate": 0.7923327536293379,
+          "delta_pearson_degs": 0.6229863590946981
+        },
+        "random_4": {
+          "pds": 0.5529321395904548,
+          "mae": 0.15694003221061495,
+          "des_surrogate": 0.7953819108014346,
+          "delta_pearson_degs": 0.6240949907922146
+        }
+      },
+      "vs_random": {
+        "variance_reduction": {
+          "pds": 0.007256777482108512,
+          "mae": 0.00027510722478230054,
+          "des_surrogate": 0.002764048180451728,
+          "delta_pearson_degs": 0.004811099646065298
+        },
+        "hybrid": {
+          "pds": 0.007260667866634152,
+          "mae": -0.000146930085288155,
+          "des_surrogate": 0.0023635227364343647,
+          "delta_pearson_degs": 0.0032248959101628394
+        },
+        "coverage": {
+          "pds": 0.005419219191180491,
+          "mae": 0.00027013851536644706,
+          "des_surrogate": 0.0032423287686415003,
+          "delta_pearson_degs": 0.008163769451951075
+        },
+        "uncertainty": {
+          "pds": 0.0008648757065371493,
+          "mae": 0.00046643233961529695,
+          "des_surrogate": 0.0011458498895773328,
+          "delta_pearson_degs": 0.005996271941845155
+        },
+        "diversity": {
+          "pds": 0.004270691226231915,
+          "mae": -0.00010330528020857654,
+          "des_surrogate": 0.0017014607012946215,
+          "delta_pearson_degs": 0.004812956490336084
+        }
+      }
+    },
+    "reference": {
+      "random_mean": {
+        "pds": 0.5523352681512373,
+        "mae": 0.15701928039391835,
+        "des_surrogate": 0.7936459109395798,
+        "delta_pearson_degs": 0.6236237482218984
+      },
+      "random_sd": {
+        "pds": 0.001187694271609049,
+        "mae": 0.00029799928780173076,
+        "des_surrogate": 0.0013891123689985228,
+        "delta_pearson_degs": 0.0032931509150976026
+      },
+      "area": {
+        "random_0": {
+          "pds": 0.5515730985961764,
+          "mae": 0.1565291608373324,
+          "des_surrogate": 0.7922425937872267,
+          "delta_pearson_degs": 0.6198761380827542
+        },
+        "variance_reduction": {
+          "pds": 0.5595920456333459,
+          "mae": 0.15729438761870065,
+          "des_surrogate": 0.7964099591200315,
+          "delta_pearson_degs": 0.6284348478679637
+        },
+        "hybrid": {
+          "pds": 0.5595959360178715,
+          "mae": 0.1568723503086302,
+          "des_surrogate": 0.7960094336760142,
+          "delta_pearson_degs": 0.6268486441320612
+        },
+        "coverage": {
+          "pds": 0.5577544873424178,
+          "mae": 0.1572894189092848,
+          "des_surrogate": 0.7968882397082213,
+          "delta_pearson_degs": 0.6317875176738494
+        },
+        "uncertainty": {
+          "pds": 0.5532001438577745,
+          "mae": 0.15748571273353365,
+          "des_surrogate": 0.7947917608291571,
+          "delta_pearson_degs": 0.6296200201637435
+        },
+        "diversity": {
+          "pds": 0.5566059593774693,
+          "mae": 0.15691597511370978,
+          "des_surrogate": 0.7953473716408744,
+          "delta_pearson_degs": 0.6284367047122345
+        },
+        "random_1": {
+          "pds": 0.5514581161201974,
+          "mae": 0.15718819863266414,
+          "des_surrogate": 0.7936211284337386,
+          "delta_pearson_degs": 0.6223365774144578
+        },
+        "random_2": {
+          "pds": 0.5541589075108627,
+          "mae": 0.15721816817919412,
+          "des_surrogate": 0.7946511680461614,
+          "delta_pearson_degs": 0.6288246757253672
+        },
+        "random_3": {
+          "pds": 0.5515540789384956,
+          "mae": 0.15722084210978615,
+          "des_surrogate": 0.7923327536293379,
+          "delta_pearson_degs": 0.6229863590946981
+        },
+        "random_4": {
+          "pds": 0.5529321395904548,
+          "mae": 0.15694003221061495,
+          "des_surrogate": 0.7953819108014346,
+          "delta_pearson_degs": 0.6240949907922146
+        }
+      },
+      "vs_random": {
+        "variance_reduction": {
+          "pds": 0.007256777482108512,
+          "mae": 0.00027510722478230054,
+          "des_surrogate": 0.002764048180451728,
+          "delta_pearson_degs": 0.004811099646065298
+        },
+        "hybrid": {
+          "pds": 0.007260667866634152,
+          "mae": -0.000146930085288155,
+          "des_surrogate": 0.0023635227364343647,
+          "delta_pearson_degs": 0.0032248959101628394
+        },
+        "coverage": {
+          "pds": 0.005419219191180491,
+          "mae": 0.00027013851536644706,
+          "des_surrogate": 0.0032423287686415003,
+          "delta_pearson_degs": 0.008163769451951075
+        },
+        "uncertainty": {
+          "pds": 0.0008648757065371493,
+          "mae": 0.00046643233961529695,
+          "des_surrogate": 0.0011458498895773328,
+          "delta_pearson_degs": 0.005996271941845155
+        },
+        "diversity": {
+          "pds": 0.004270691226231915,
+          "mae": -0.00010330528020857654,
+          "des_surrogate": 0.0017014607012946215,
+          "delta_pearson_degs": 0.004812956490336084
+        }
+      }
+    },
+    "mean": {
+      "random_mean": {
+        "pds": 0.5,
+        "mae": 0.16134782218270832,
+        "des_surrogate": 0.7935548604887711,
+        "delta_pearson_degs": 0.6051635756730869
+      },
+      "random_sd": {
+        "pds": 0.0,
+        "mae": 0.00012454852711302295,
+        "des_surrogate": 0.0005545159920644417,
+        "delta_pearson_degs": 0.0016519445723372748
+      },
+      "area": {
+        "random_0": {
+          "pds": 0.5,
+          "mae": 0.16130930185317993,
+          "des_surrogate": 0.7942680245045628,
+          "delta_pearson_degs": 0.6042809125047224
+        },
+        "variance_reduction": {
+          "pds": 0.5,
+          "mae": 0.16220573087533316,
+          "des_surrogate": 0.7939860475314764,
+          "delta_pearson_degs": 0.6062369255025069
+        },
+        "hybrid": {
+          "pds": 0.5,
+          "mae": 0.16213651332590315,
+          "des_surrogate": 0.7945089900904481,
+          "delta_pearson_degs": 0.6064282726690412
+        },
+        "coverage": {
+          "pds": 0.5,
+          "mae": 0.16194339096546173,
+          "des_surrogate": 0.7946231807083808,
+          "delta_pearson_degs": 0.6065345965098847
+        },
+        "uncertainty": {
+          "pds": 0.5,
+          "mae": 0.16160023129648632,
+          "des_surrogate": 0.7947039387824417,
+          "delta_pearson_degs": 0.6118697586463099
+        },
+        "diversity": {
+          "pds": 0.5,
+          "mae": 0.1612112811870045,
+          "des_surrogate": 0.794956486702731,
+          "delta_pearson_degs": 0.610216114664303
+        },
+        "random_1": {
+          "pds": 0.5,
+          "mae": 0.16155563957161373,
+          "des_surrogate": 0.7929688539638549,
+          "delta_pearson_degs": 0.6032973071151331
+        },
+        "random_2": {
+          "pds": 0.5,
+          "mae": 0.16134796705510882,
+          "des_surrogate": 0.7939443113912213,
+          "delta_pearson_degs": 0.6077031154391457
+        },
+        "random_3": {
+          "pds": 0.5,
+          "mae": 0.1612242286403974,
+          "des_surrogate": 0.7930811134229878,
+          "delta_pearson_degs": 0.6049662400644719
+        },
+        "random_4": {
+          "pds": 0.5,
+          "mae": 0.1613019737932417,
+          "des_surrogate": 0.7935119991612285,
+          "delta_pearson_degs": 0.6055703032419615
+        }
+      },
+      "vs_random": {
+        "variance_reduction": {
+          "pds": 0.0,
+          "mae": 0.0008579086926248369,
+          "des_surrogate": 0.0004311870427052833,
+          "delta_pearson_degs": 0.0010733498294199784
+        },
+        "hybrid": {
+          "pds": 0.0,
+          "mae": 0.0007886911431948251,
+          "des_surrogate": 0.0009541296016769563,
+          "delta_pearson_degs": 0.0012646969959543286
+        },
+        "coverage": {
+          "pds": 0.0,
+          "mae": 0.0005955687827534084,
+          "des_surrogate": 0.0010683202196096753,
+          "delta_pearson_degs": 0.0013710208367978538
+        },
+        "uncertainty": {
+          "pds": 0.0,
+          "mae": 0.000252409113777996,
+          "des_surrogate": 0.0011490782936706134,
+          "delta_pearson_degs": 0.006706182973223007
+        },
+        "diversity": {
+          "pds": 0.0,
+          "mae": -0.0001365409957038155,
+          "des_surrogate": 0.0014016262139598945,
+          "delta_pearson_degs": 0.00505253899121616
+        }
+      }
+    },
+    "ridge": {
+      "random_mean": {
+        "pds": 0.5227503635348207,
+        "mae": 0.16855539133151373,
+        "des_surrogate": 0.7507985431998019,
+        "delta_pearson_degs": 0.5455437907454678
+      },
+      "random_sd": {
+        "pds": 0.0036180438274375864,
+        "mae": 0.00015767838994244318,
+        "des_surrogate": 0.0011374240611862448,
+        "delta_pearson_degs": 0.004838985280793537
+      },
+      "area": {
+        "random_0": {
+          "pds": 0.5229800691278104,
+          "mae": 0.16840543266799715,
+          "des_surrogate": 0.7496545261591341,
+          "delta_pearson_degs": 0.5430368937082556
+        },
+        "variance_reduction": {
+          "pds": 0.5206756646938094,
+          "mae": 0.16925988677475187,
+          "des_surrogate": 0.7541965186491547,
+          "delta_pearson_degs": 0.5501106856095741
+        },
+        "hybrid": {
+          "pds": 0.5175655183980608,
+          "mae": 0.16899405171473822,
+          "des_surrogate": 0.7539535570468904,
+          "delta_pearson_degs": 0.552329901860181
+        },
+        "coverage": {
+          "pds": 0.5257314355173087,
+          "mae": 0.16936701618962818,
+          "des_surrogate": 0.7546234417047288,
+          "delta_pearson_degs": 0.5523717232179436
+        },
+        "uncertainty": {
+          "pds": 0.5244350729403872,
+          "mae": 0.16789410263299942,
+          "des_surrogate": 0.7566002859371044,
+          "delta_pearson_degs": 0.5520964065675212
+        },
+        "diversity": {
+          "pds": 0.5269884619840268,
+          "mae": 0.16911579254600737,
+          "des_surrogate": 0.7523165539099866,
+          "delta_pearson_degs": 0.5496842433985147
+        },
+        "random_1": {
+          "pds": 0.5263867491773998,
+          "mae": 0.16877032071352005,
+          "des_surrogate": 0.7511350182919415,
+          "delta_pearson_degs": 0.5475430447098879
+        },
+        "random_2": {
+          "pds": 0.5260910799534537,
+          "mae": 0.16839647624227735,
+          "des_surrogate": 0.7520370326353569,
+          "delta_pearson_degs": 0.5494542508579586
+        },
+        "random_3": {
+          "pds": 0.5181581536407948,
+          "mae": 0.1686258249812656,
+          "des_surrogate": 0.7516141440298826,
+          "delta_pearson_degs": 0.5494236134888477
+        },
+        "random_4": {
+          "pds": 0.5201357657746448,
+          "mae": 0.16857890205250847,
+          "des_surrogate": 0.7495519948826945,
+          "delta_pearson_degs": 0.5382611509623889
+        }
+      },
+      "vs_random": {
+        "variance_reduction": {
+          "pds": -0.002074698841011302,
+          "mae": 0.0007044954432381401,
+          "des_surrogate": 0.0033979754493528302,
+          "delta_pearson_degs": 0.00456689486410633
+        },
+        "hybrid": {
+          "pds": -0.005184845136759986,
+          "mae": 0.0004386603832244873,
+          "des_surrogate": 0.0031550138470884947,
+          "delta_pearson_degs": 0.006786111114713278
+        },
+        "coverage": {
+          "pds": 0.0029810719824879817,
+          "mae": 0.0008116248581144514,
+          "des_surrogate": 0.0038248985049269546,
+          "delta_pearson_degs": 0.006827932472475817
+        },
+        "uncertainty": {
+          "pds": 0.0016847094055664202,
+          "mae": -0.0006612886985143118,
+          "des_surrogate": 0.0058017427373024955,
+          "delta_pearson_degs": 0.006552615822053465
+        },
+        "diversity": {
+          "pds": 0.004238098449206085,
+          "mae": 0.0005604012144936332,
+          "des_surrogate": 0.0015180107101847584,
+          "delta_pearson_degs": 0.0041404526530469665
+        }
+      }
+    }
+  },
+  "predictor_change_on_same_batches": {
+    "random_0": {
+      "pds": 0.0,
+      "mae": 0.0,
+      "des_surrogate": 0.0,
+      "delta_pearson_degs": 0.0
+    },
+    "variance_reduction": {
+      "pds": 0.0,
+      "mae": 0.0,
+      "des_surrogate": 0.0,
+      "delta_pearson_degs": 0.0
+    },
+    "hybrid": {
+      "pds": 0.0,
+      "mae": 0.0,
+      "des_surrogate": 0.0,
+      "delta_pearson_degs": 0.0
+    },
+    "coverage": {
+      "pds": 0.0,
+      "mae": 0.0,
+      "des_surrogate": 0.0,
+      "delta_pearson_degs": 0.0
+    },
+    "uncertainty": {
+      "pds": 0.0,
+      "mae": 0.0,
+      "des_surrogate": 0.0,
+      "delta_pearson_degs": 0.0
+    },
+    "diversity": {
+      "pds": 0.0,
+      "mae": 0.0,
+      "des_surrogate": 0.0,
+      "delta_pearson_degs": 0.0
+    },
+    "random_1": {
+      "pds": 0.0,
+      "mae": 0.0,
+      "des_surrogate": 0.0,
+      "delta_pearson_degs": 0.0
+    },
+    "random_2": {
+      "pds": 0.0,
+      "mae": 0.0,
+      "des_surrogate": 0.0,
+      "delta_pearson_degs": 0.0
+    },
+    "random_3": {
+      "pds": 0.0,
+      "mae": 0.0,
+      "des_surrogate": 0.0,
+      "delta_pearson_degs": 0.0
+    },
+    "random_4": {
+      "pds": 0.0,
+      "mae": 0.0,
+      "des_surrogate": 0.0,
+      "delta_pearson_degs": 0.0
+    }
+  }
+}

@@ -1,7 +1,7 @@
 # HackKumbh MED-01 notebooks
 
-The nine notebooks cover data inspection, prediction, uncertainty and retrospective
-replay. Notebook 08 is the entry point for the corrected model comparison.
+The ten notebooks cover data inspection, prediction, uncertainty and retrospective
+replay. Notebook 09 runs the latest policy and fidelity comparison.
 The notebooks were validated locally. Kaggle execution remains unverified.
 
 ## Order
@@ -17,6 +17,7 @@ The notebooks were validated locally. Kaggle execution remains unverified.
 | 06 | `06_virtual_oracle_v1.ipynb` | The simulated oracle and a demonstration that its budget and no-leakage rules are enforced in code | 00 |
 | 07 | `07_active_learning_benchmark_v1.ipynb` | The 10-round loop under four policies, ALC-AUC against Uniform Random over five seeds | 00 |
 | 08 | `08_phase25_replay_v1.ipynb` | Corrected replay and model comparisons for both lines | 00 and repository folders src, scripts, configs |
+| 09 | `09_phase26_replay_v1.ipynb` | [Paired acquisition and fidelity benchmark](../docs/PHASE_2_6.md) | 00 and repository folders src, scripts, configs |
 
 Notebooks 05–07 are Phase 2. They use the five-way split (`train`/`val`/`calib`/`dev`/`final`)
 and never read the reserved `final` partition. Notebook 07 is the long one — 264 model fits,
@@ -80,4 +81,7 @@ python scripts/compare_uncertainty.py --cell-line K562
 
 # Phase 2.5 and corrected Phase 2 for both datasets
 python scripts/phase25_jobs.py start
+
+# Phase 2.6 paired comparison
+python scripts/phase26_jobs.py start
 ```
