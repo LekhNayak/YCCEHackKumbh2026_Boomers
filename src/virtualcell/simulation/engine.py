@@ -35,7 +35,8 @@ class Engine:
         self.failed = False
         self.fingerprint = data.fingerprint
         cfg = json.loads((root/"configs/phase26.json").read_text(encoding="utf-8-sig"))
-        cfg.update(initial=config.initial, rounds=config.rounds, batch=config.batch)
+        cfg.update(initial=config.initial, rounds=config.rounds, batch=config.batch,
+                   dataset=config.dataset, ensemble=config.ensemble)
         split = partitions(data.target_key, config, data.target_symbol)
         ids, pool = split["initial_idx"], split["candidate_idx"]
         self.initial, self.pool = ids, pool

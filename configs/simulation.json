@@ -1,6 +1,7 @@
 {
   "dataset": "K562",
   "model": "phase30",
+  "ensemble": "dynamic",
   "policy": "calibrated_hybrid",
   "split_mode": "random",
   "split_seed": 20261218,

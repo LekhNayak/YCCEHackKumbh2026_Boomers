@@ -1,6 +1,8 @@
 """Live fits consume compact visible rows. This module never receives the archive."""
 from __future__ import annotations
 
+from copy import copy
+
 import numpy as np
 from sklearn.model_selection import KFold
 
@@ -10,6 +12,7 @@ from ..challengers import Geometry, Prediction, Predictor
 from ..phase26.fidelity import select_initial, variants
 from ..phase26.policies import propose
 from ..validation25 import fit_plan, score
+from .protocol import mlp_grid
 
 
 class LivePredictor:
@@ -35,7 +38,6 @@ class LivePredictor:
     def _fit_stack(self, ids, y):
         # The production stack's weights, tuning and calibration saw more than
         # the 300 seed labels. Only its family code is reused in this arm.
-        from ..phase30.stack import fit_calibrator
         cv = KFold(self.cfg["folds"], shuffle=True, random_state=self.cfg["fold_seed"])
         parts, signals = [], []
         for tr, held in cv.split(ids):
@@ -43,17 +45,35 @@ class LivePredictor:
             neural, kernel, risk = fit.components(ids[held])
             parts.append((held, neural, kernel))
             signals.append(risk)
-        grid = []
-        for weight in (0., .25, .5, .75, 1.):
+        self._grid = {}
+        self.dataset = self.cfg["dataset"]
+        choices = self.cfg.get("compare_ensembles", [self.cfg["ensemble"]])
+        weights = dict.fromkeys(w for item in choices for w in mlp_grid(item, self.dataset))
+        for weight in weights:
             pred = np.empty_like(y)
             for h, a, b in parts:
                 pred[h] = weight*a + (1.-weight)*b
             result = score(pred, y, self.cols[ids])
-            grid.append((result["pds"], -result["mae"], weight, np.abs(pred-y).mean(1)))
-        _, _, self.recipe, errors = max(grid, key=lambda item: item[:2])
-        order = np.concatenate([h for h, _, _ in parts])
-        self.calibrator = fit_calibrator(self.features(np.vstack(signals)), errors[order])
-        self.metadata = {"weights": {"mlp": self.recipe, "kernel": 1.-self.recipe},
+            self._grid[weight] = (result["pds"], -result["mae"], np.abs(pred-y).mean(1))
+        self._order = np.concatenate([h for h, _, _ in parts])
+        self._features = self.features(np.vstack(signals))
+        self._configure(self.cfg["ensemble"])
+
+    def with_ensemble(self, ensemble):
+        """Use only cached initial out-of-fold statistics, never evaluation outcomes."""
+        predictor = copy(self)
+        predictor._configure(ensemble)
+        return predictor
+
+    def _configure(self, ensemble):
+        from ..phase30.stack import fit_calibrator
+        allowed = mlp_grid(ensemble, self.dataset)
+        if not set(allowed).issubset(self._grid):
+            raise ValueError("This run did not cross-fit the requested ensemble")
+        self.recipe = max(allowed, key=lambda w: self._grid[w][:2])
+        errors = self._grid[self.recipe][2]
+        self.calibrator = fit_calibrator(self._features, errors[self._order])
+        self.metadata = {"ensemble": ensemble, "weights": {"mlp": self.recipe, "kernel": 1.-self.recipe},
                          "correction": "raw", "calibration_target": "initial OOF stack MAE",
                          "model_seed": self.cfg["model_seeds"][0], "mlp_magnitude": .1,
                          "kernel": "family defaults", "epochs": self.cfg["epochs"][0]}

@@ -13,6 +13,21 @@ CANONICAL = 20261218
 POLICIES = ("random", "uncertainty", "diversity", "combined", "coverage",
             "variance_reduction", "hybrid", "calibrated_combined", "calibrated_hybrid")
 MODELS = ("phase26", "phase30")
+ENSEMBLES = ("dynamic", "stage1_ratio", "dataset_average", "conservative", "capped", "kernel_only")
+
+
+def mlp_grid(ensemble, dataset):
+    """Candidate weights in tie-break order. Kernel weight is the complement."""
+    if dataset not in list_datasets() or ensemble not in ENSEMBLES:
+        raise ValueError("Unknown dataset or ensemble")
+    return {
+        "dynamic": (0., .25, .5, .75, 1.),
+        "stage1_ratio": (.25,),
+        "dataset_average": (.45,) if dataset == "K562" else (0.,),
+        "conservative": (.25,) if dataset == "K562" else (.10,),
+        "capped": (0., .25, .5),
+        "kernel_only": (0.,),
+    }[ensemble]
 
 
 @dataclass(frozen=True)
@@ -27,12 +42,15 @@ class SimulationConfig:
     batch: int = 20
     rounds: int = 10
     split_mode: str = "random"
+    ensemble: str = "dynamic"
 
     def __post_init__(self):
         if self.split_mode not in ("random", "grouped"):
             raise ValueError("split_mode must be random or grouped")
         if self.dataset not in list_datasets() or self.model not in MODELS:
             raise ValueError("Unknown dataset or live model")
+        if self.ensemble not in ENSEMBLES or (self.model != "phase30" and self.ensemble != "dynamic"):
+            raise ValueError("Choose a supported Phase 3.0 ensemble or use the Phase 2.6 default")
         if self.policy not in POLICIES:
             raise ValueError(f"Expected a policy in {POLICIES}")
         if not isinstance(self.random_seeds, (tuple, list)) or not self.random_seeds:

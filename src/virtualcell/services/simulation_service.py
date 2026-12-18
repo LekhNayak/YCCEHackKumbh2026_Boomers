@@ -16,7 +16,7 @@ from threadpoolctl import threadpool_limits
 
 from .datasets import ROOT, load_dataset, list_datasets
 from ..simulation.engine import Engine
-from ..simulation.protocol import MODELS, POLICIES, SimulationConfig, partitions
+from ..simulation.protocol import ENSEMBLES, MODELS, POLICIES, SimulationConfig, partitions
 from ..simulation.evaluation import summarize
 
 
@@ -128,6 +128,10 @@ class SimulationService:
     @staticmethod
     def list_models():
         return list(MODELS)
+
+    @staticmethod
+    def list_ensembles():
+        return list(ENSEMBLES)
 
     @_locked
     def reset_simulation(self):
