@@ -101,6 +101,7 @@ class ChatReq(BaseModel):
 class SpeakReq(BaseModel):
     text: str = Field(min_length=1, max_length=4000)
     language: str = "en-IN"
+    part: int = Field(0, ge=0, le=20)
 
 
 class ReplayReq(BaseModel):
@@ -290,5 +291,5 @@ async def chat_stt(file: UploadFile = File(...), language: str = "en-IN", x_sess
 
 @app.post("/api/chat/tts")
 async def chat_tts(body: SpeakReq, x_session: str | None = Header(None)):
-    audio, mime = await V.synthesize(session(x_session), body.text, body.language)
-    return Response(audio, media_type=mime)
+    audio, mime = await V.synthesize(session(x_session), body.text, body.language, body.part)
+    return Response(audio, media_type=mime, headers={"X-Parts": str(len(V.split_parts(body.text)))})

@@ -2,6 +2,9 @@
 
 Gnani allows one active request per key, so calls are serialised. Read-aloud is limited to text the assistant
 itself produced in this session, so the endpoint cannot be used as a general speech service.
+
+Latency: one keep-alive connection is reused, calls are spaced from request start (not end), synthesized audio
+is cached, and a long reply is read in sentence batches so playback starts after only the first short one.
 """
 from __future__ import annotations
 
@@ -9,6 +12,7 @@ import asyncio
 import hashlib
 import re
 import time
+from collections import OrderedDict
 
 import httpx
 
@@ -20,12 +24,25 @@ TTS_URL = f"{BASE}/api/v1/tts/inference"
 LANGS = {"en-IN", "hi-IN"}
 MAX_AUDIO_BYTES = 2 * 1024 * 1024        # 30 s of 16 kHz mono WAV is about 1 MB
 MAX_TTS_CHARS = 1800                     # the API allows 2048
-MIN_GAP_S = 1.1                          # one request per second per key
+MIN_GAP_S = 1.1                          # one request per second per key, counted from request start
+FIRST_CHARS = 140                        # the first batch is short so audio starts quickly
+NEXT_CHARS = 450                         # later batches are larger: fewer calls, played while they load
+CACHE_MAX = 64
 KEYTERMS = "K562,RPE1,CRISPRi,Perturb-seq,ALC-AUC,Spearman"
 
 _gate = asyncio.Lock()
 _last = 0.0
 _transport: httpx.AsyncBaseTransport | None = None   # tests inject a mock here
+_client_for: tuple | None = None                     # (loop, transport, client): reused so each call skips the TLS handshake
+_cache: OrderedDict[tuple, bytes] = OrderedDict()    # synthesized audio by (model, voice, language, text)
+
+
+def _client() -> httpx.AsyncClient:
+    global _client_for
+    loop = asyncio.get_running_loop()
+    if _client_for is None or _client_for[0] is not loop or _client_for[1] is not _transport:
+        _client_for = (loop, _transport, httpx.AsyncClient(timeout=40, transport=_transport))
+    return _client_for[2]
 
 
 def credentials() -> tuple[str, dict]:
@@ -52,19 +69,18 @@ async def _post(url: str, key: str, **kwargs) -> httpx.Response:
     """One call at a time, at least MIN_GAP_S apart, with a single retry on a rate limit."""
     global _last
     async with _gate:
-        async with httpx.AsyncClient(timeout=40, transport=_transport) as client:
-            for attempt in range(2):
-                wait = MIN_GAP_S - (time.monotonic() - _last)
-                if wait > 0:
-                    await asyncio.sleep(wait)
-                try:
-                    r = await client.post(url, headers={"X-API-Key-ID": key}, **kwargs)
-                except httpx.HTTPError as err:
-                    _last = time.monotonic()
-                    raise C.ChatError(503, "unavailable", f"Voice is temporarily unavailable ({type(err).__name__}).") from err
-                _last = time.monotonic()
-                if r.status_code != 429 or attempt:
-                    break
+        client = _client()
+        for attempt in range(2):
+            wait = MIN_GAP_S - (time.monotonic() - _last)
+            if wait > 0:
+                await asyncio.sleep(wait)
+            _last = time.monotonic()
+            try:
+                r = await client.post(url, headers={"X-API-Key-ID": key}, **kwargs)
+            except httpx.HTTPError as err:
+                raise C.ChatError(503, "unavailable", f"Voice is temporarily unavailable ({type(err).__name__}).") from err
+            if r.status_code != 429 or attempt:
+                break
     if r.status_code == 200:
         return r
     if r.status_code == 400:
@@ -104,7 +120,24 @@ def speakable(text: str) -> str:
     return t[:MAX_TTS_CHARS].rsplit(" ", 1)[0] if len(t) > MAX_TTS_CHARS else t
 
 
-async def synthesize(s, text: str, language: str) -> tuple[bytes, str]:
+def split_parts(text: str) -> list[str]:
+    """The speakable text in sentence batches: a short first one, then larger ones."""
+    parts: list[str] = []
+    cur = ""
+    for sent in re.split(r"(?<=[.!?।])\s+", speakable(text)):
+        if not sent:
+            continue
+        if cur and len(cur) + 1 + len(sent) > (FIRST_CHARS if not parts else NEXT_CHARS):
+            parts.append(cur)
+            cur = sent
+        else:
+            cur = f"{cur} {sent}".strip()
+    if cur:
+        parts.append(cur)
+    return parts or [""]
+
+
+async def synthesize(s, text: str, language: str, part: int = 0) -> tuple[bytes, str]:
     if language not in LANGS:
         raise ValueError("language must be en-IN or hi-IN")
     if hashlib.sha256(text.encode()).hexdigest() not in s.chat.get("replies", []):
@@ -113,9 +146,19 @@ async def synthesize(s, text: str, language: str) -> tuple[bytes, str]:
     model, voice = env.get("GNANI_TTS_MODEL", "").strip(), env.get("GNANI_TTS_VOICE", "").strip()
     if not model:
         raise C.ChatError(503, "unavailable", "Voice is not configured on the server.")
-    body = {"text": speakable(text), "model": model, "language": language,
+    parts = split_parts(text)
+    if not 0 <= part < len(parts):
+        raise ValueError("No such part of the reply")
+    ck = (model, voice, language, parts[part])
+    if ck in _cache:
+        _cache.move_to_end(ck)
+        return _cache[ck], "audio/mpeg"
+    body = {"text": parts[part], "model": model, "language": language,
             "audio_config": {"sample_rate": 24000, "container": "mp3", "bitrate": "64k"}}
     if voice:
         body["voice"] = voice
     r = await _post(TTS_URL, key, json=body)
+    _cache[ck] = r.content
+    while len(_cache) > CACHE_MAX:
+        _cache.popitem(last=False)
     return r.content, "audio/mpeg"
