@@ -71,3 +71,44 @@ supervisor reports the exit code in `job.json`. Nothing is abandoned silently.
 
 Checkpoints and `.npz` arrays are git-ignored by design; the JSON and CSV records
 are tracked and are the reproducibility record.
+
+## Stage 2 serving and validation
+
+All paths below start at `outputs/live_demo/`. Compact JSON summaries can
+be tracked. Full replays remain on the local machine and are excluded from
+Git. The `final` label partition is excluded from every run.
+
+| Path | Run and interpretation |
+|---|---|
+| `validation/summary.json` | Original Hybrid, both live models, six splits, five uniform baselines. See each `validation/phase*/benchmark.json` for its run configuration. |
+| `phase30_2026/` | Source of both original Phase 3.0 split-2026 replays used by the validation audit |
+| `calibrated_comparison/summary.json` | Calibrated Hybrid against the same five Random arms. Each fresh Random 0 rerun matched its archive. |
+| `confirmation_777/benchmark.json` | Additional standard split after policy selection. Five new Random arms per line. |
+| `grouped_2026/benchmark.json` | Name-group holdout with original Hybrid, one Random arm |
+| `calibrated_grouped_2026/benchmark.json` | Same stress test with the chosen calibrated policy |
+| `profile/` | Local rehearsal traces and plot. Wall times include machine contention. |
+
+### Reproduce with the local scoring environment
+
+The validation script needs full per-split replays. Regenerate them in
+a new directory to preserve the original evidence. The seed 2026 files can
+live in the regular validation folders when regenerated.
+
+```powershell
+$py = ".\.venv\Scripts\python.exe"
+$root = "outputs/live_demo/recheck_" + (Get-Date -Format "yyyyMMdd_HHmmss")
+foreach ($model in "phase26","phase30") {
+    foreach ($seed in 101,202,303,404,505,2026) {
+        & $py -B scripts/benchmark_live_demo.py --model $model --policy hybrid --seed $seed --random-seeds 0 1 2 3 4 --output "$root/validation/$($model)_$seed"
+        if ($LASTEXITCODE -ne 0) { throw "Benchmark failed" }
+    }
+}
+& $py -B scripts/summarize_live_validation.py "$root/validation"
+& $py -B scripts/validate_acquisition.py --root $root --output "$root/calibrated_comparison"
+& $py -B scripts/benchmark_live_demo.py --seed 777 --random-seeds 0 1 2 3 4 --verify-native --output "$root/confirmation_777"
+& $py -B scripts/benchmark_live_demo.py --seed 2026 --split-mode grouped --verify-native --output "$root/calibrated_grouped_2026"
+```
+
+The timed benchmark stops before native metric verification and replay
+validation. Native checks compare the selected round-ten PDS and MAE with
+the installed cell-eval2 bulk routines. Tolerances are 1e-4 and 1e-6.

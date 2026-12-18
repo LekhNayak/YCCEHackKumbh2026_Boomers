@@ -86,11 +86,13 @@ class Heterogeneous:
         os.replace(tmp, path)
 
 
-def restore_prediction(path, data, q):
+def load_fitted(path, data, *, expected_ids=None):
     state = torch.load(path, map_location="cpu", weights_only=True)
     if state["schema"] != 1 or state["fingerprint"] != data.fingerprint:
         raise ValueError("Mismatched archive or checkpoint")
     ids = np.array(state["ids"], dtype=int)
+    if expected_ids is not None and not np.array_equal(expected_ids, ids):
+        raise ValueError("Unexpected training rows in Phase 2.7 checkpoint")
     obj = Heterogeneous.__new__(Heterogeneous)
     g = obj.g = Geometry(ids, data.delta[ids], data.target_col, data.target_symbol, state["rank"])
     g.basis, g.x = state["basis"].numpy(), state["features"].numpy()
@@ -105,6 +107,11 @@ def restore_prediction(path, data, q):
     obj.tree = XGBRegressor(n_jobs=1, device="cpu")
     obj.tree.load_model(bytearray(state["xgb"]))
     floor = np.maximum(data.control_delta.std(0, ddof=1), 1.e-4)
+    return obj, state, floor
+
+
+def restore_prediction(path, data, q):
+    obj, state, floor = load_fitted(path, data)
     return combine(obj.components(q, floor), state["weights"], state["correction"])
 
 

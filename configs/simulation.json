@@ -1,0 +1,12 @@
+{
+  "dataset": "K562",
+  "model": "phase30",
+  "policy": "calibrated_hybrid",
+  "split_mode": "random",
+  "split_seed": 20261218,
+  "start_seed": 20261218,
+  "random_seeds": [0],
+  "initial": 300,
+  "batch": 20,
+  "rounds": 10
+}

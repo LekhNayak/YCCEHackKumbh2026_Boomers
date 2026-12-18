@@ -1,14 +1,14 @@
-# MED-01 | Stage 1 prediction benchmark
+# MED-01 | Prediction and active-learning benchmark
 
 Run `run_20261218T103835Z` (Phase 3.0) · K562 and RPE1 · development panels ·
-cell-eval2 0.22.0 · the reserved `final` partition has never been read.
+cell-eval2 0.22.0 · the reserved `final` partition remains unscored.
 
 Earlier cycles: Phase 2.7 is `outputs/phase27/run_20261218T093532Z`, Phase 2.6 is
-`outputs/phase26/run_20261218T085512Z`. All runs since Phase 2.5 share split seed
-20261218 and the identical five-way target partition, so every row below is scored
+`outputs/phase26/run_20261218T085512Z`. Stage 1 comparisons since Phase 2.5 share split seed
+20261218 and the identical five-way target partition, so every Stage 1 row below is scored
 on exactly the same development targets.
 
-## Decision
+## Stage 1 decision
 
 - **K562** — freeze Phase 3.0. It beats Perturbation-Mean and Ridge-Linear on both
   PDS definitions, both overlap proxies and MAE, and beats Phase 2.6 by +0.0479
@@ -194,9 +194,96 @@ archived development predictions bit-exactly (maximum absolute difference 0.0).
    require at least ten real off-target calls.
 
 The same development panel has been examined in earlier cycles. These comparisons do
-not establish performance on a fresh blind split. This report covers Stage 1 only.
+not establish performance on a fresh blind split. The Stage 2 checks use independently refitted models.
 
-## Reproduction and sources
+## Stage 2 | Live active learning
+
+**Engineering status.** Both datasets support a newly seeded oracle, 300 starting
+labels and ten batches of 20. Each arm refits from its own visible rows. The
+selected arm and each Random arm share a fixed evaluation panel. Ridge and
+Mean use the selected arm's batches. All arms start with the same 300 rows.
+The live Phase 3.0 predictor learns its mixture and calibration from the 300
+initial rows. Stage 1 checkpoints are excluded from the simulation.
+
+**Policy choice.** Calibrated Hybrid uses estimated MAE and model disagreement
+to weight variance reduction, with four of each 20 slots reserved for uniform
+exploration. The estimate learns from out-of-fold errors and includes
+measurement noise. The original Hybrid uses raw MLP spread in place of
+estimated MAE. On K562, using calibration reduced mean ALC-AUC by 0.00036
+but raised the number of positive development splits from five to six. On
+RPE1, it raised mean ALC-AUC by 0.00056. Consistency and explicit use of
+calibration motivated the default. The original Hybrid remains selectable.
+
+### Standard development comparisons
+
+Split seeds 101, 202, 303, 404, 505 and 2026 reshuffle the original train and
+dev targets. Some targets recur across splits. Initial-set seed 20261218
+and Random seeds 0 through 4 stay fixed. The mean of the Random arms is
+computed separately for each split. We use normalized trapezoidal PDS area
+over rounds 1 through 10. Round 0 is excluded. The SD is across six paired
+gains. These are descriptive development results.
+
+| Dataset | Calibrated Hybrid | Random | Ridge | Mean | Gain ± SD | Positive splits |
+|---|---:|---:|---:|---:|---:|---:|
+| K562 | 0.59971 | 0.59695 | 0.55624 | 0.50000 | +0.00276 ± 0.00154 | 6/6 |
+| RPE1 | 0.56652 | 0.56228 | 0.52831 | 0.50000 | +0.00424 ± 0.00239 | 6/6 |
+
+| Dataset | Round 10 PDS | Final gap vs Random | MAE | Sign agreement proxy | Δ Pearson proxy | Raw → calibrated Spearman |
+|---|---:|---:|---:|---:|---:|---:|
+| K562 | 0.60296 | −0.00513 | 0.11281 | 0.76196 | 0.48195 | 0.184 → 0.236 |
+| RPE1 | 0.57084 | +0.00441 | 0.15915 | 0.79889 | 0.63825 | 0.131 → 0.281 |
+
+K562 finished above Random on only two of the six splits. Its learning-curve
+advantage was concentrated in earlier rounds. RPE1 finished above Random
+on all six. Spearman measures correlation with actual held-out per-row MAE.
+The Stage 2 sign score and Δ Pearson use the historical pseudobulk control-null
+mask at FDR 0.05. Sign agreement measures direction at called positions.
+The Stage 1 overlap proxy instead measures recovery of significant sets.
+Official DES remains unresolved.
+
+The offline comparison verified all archived Phase 2.6 and 3.0 partitions
+and budgets. The new runs replicated every archived Random 0 batch and its
+four metric curves exactly before using the five archived Random seeds.
+The local service always computes its own Random baselines in live mode.
+
+### Checks after selecting the policy
+
+After choosing the default, we ran split seed 777 on both lines with five
+fresh Random arms. The same data archives were reshuffled. This run was
+excluded from the six-split policy comparison. **The selected policy failed
+the Random ALC-AUC gate on both lines in this check.**
+
+| Dataset | Selected ALC-AUC | Random mean ± SD | Gain | Ridge | Round 10 gap | Calibrated ρ |
+|---|---:|---:|---:|---:|---:|---:|
+| K562 | 0.58399 | 0.59561 ± 0.00286 | −0.01162 | 0.54390 | +0.00920 | 0.379 |
+| RPE1 | 0.57688 | 0.58539 ± 0.00692 | −0.00851 | 0.53422 | −0.00876 | 0.361 |
+
+K562 recovered by round ten after a weak start. RPE1's largest deficit
+occurred in round seven. The result shows why selecting by final PDS alone
+is misleading. Both runs passed the budget checks and reproduced the local
+round-ten PDS exactly with native cell-eval2. Absolute MAE differences
+were below 2e-9. The API and evaluator work, but winning on a newly seeded
+panel remains uncertain.
+
+### Name-group stress test
+
+Holding out connected groups of shared target-name prefixes and stems
+removes a feature the model often relies on. This test uses seed 2026 with
+one Random arm. It evaluates a specific shift within the same archive.
+There is no independent external OOD cohort in this benchmark.
+
+| Dataset | Held-out rows | Calibrated Hybrid | Random | Ridge | Calibrated ρ |
+|---|---:|---:|---:|---:|---:|
+| K562 | 319 | 0.53401 | 0.53514 | 0.55137 | 0.038 |
+| RPE1 | 362 | 0.51190 | 0.51311 | 0.52802 | 0.252 |
+
+Both grouped runs lost to Random and Ridge. In particular, the K562
+uncertainty ranking was weak. The protected final split remains unscored.
+
+See [the experiment registry](docs/EXPERIMENT_REGISTRY.md) for evidence
+paths and [the live guide](docs/LIVE_DEMO_GUIDE.md) for execution.
+
+## Stage 1 reproduction and sources
 
 ```powershell
 python -B -m pytest -q -p no:cacheprovider tests

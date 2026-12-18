@@ -12,3 +12,4 @@ matplotlib
 psutil
 pytest
 nbformat
+threadpoolctl>=3.1

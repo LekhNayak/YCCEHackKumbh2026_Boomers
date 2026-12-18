@@ -69,12 +69,36 @@ checkpoint validation set. Those results are archived. The corrected replay uses
 only training targets for acquisition, scores a fixed development panel and keeps
 the final partition reserved. The dashboard is deferred.
 
+### Run inference and the live benchmark
+
+The [live demo guide](docs/LIVE_DEMO_GUIDE.md) includes the dataset switch,
+a fresh split and a self-refreshing local chart. Use the prepared environment
+at the repository root. The chart and result paths must be new.
+
+```powershell
+$py = ".\.venv\Scripts\python.exe"
+& $py -B scripts/run_inference.py --line K562
+& $py -B scripts/run_simulation.py --line RPE1 --seed 2026 --view outputs/live_demo/profile/demo.html --output outputs/live_demo/profile/demo.json
+```
+
+Open the file URL printed at round zero. Stage 1 loads a trusted frozen
+checkpoint. Stage 2 fits the Phase 3.0 families from 300 visible labels
+and uses Calibrated Hybrid by default. The terminal and chart distinguish live runs
+from read-only replay. The live refit never restores the Stage 1 checkpoint.
+Calibrated Hybrid beat the five-seed Random average on each of six development
+splits per dataset. The next split, seed 777, lost on both datasets. The
+[full evaluation](EVAL_REPORT.md) reports both results and the separate
+name-group stress test. The protected final partition remains unscored.
+
 ### Start here
 
 | Document | What it answers |
 |---|---|
 | [Final model report](docs/FINAL_MODEL_REPORT.md) | **Start here** for what is frozen for submission, what improved, what failed and the known risks |
-| [Model integration guide](docs/MODEL_INTEGRATION_GUIDE.md) | How to load and serve the Phase 3.0 checkpoints in the Stage 2 engine |
+| [Stage 1 inference](docs/INFERENCE_ENGINE.md) | Load models, members and baselines |
+| [Stage 2 engine](docs/STAGE2_ENGINE.md) | Oracle budgets, evaluation and calibration |
+| [Dashboard API](docs/DASHBOARD_API_CONTRACT.md) | Service calls, events and examples |
+| [Model integration guide](docs/MODEL_INTEGRATION_GUIDE.md) | The frozen Phase 3.0 checkpoint format |
 | [Phase 3.0 error analysis](docs/PHASE30_ERROR_ANALYSIS.md) | The out-of-fold diagnosis the cycle was designed from |
 | [Phase 3.0 experiments](docs/PHASE30_EXPERIMENTS.md) | What was searched, the budget, the predeclared rule and the leakage policy |
 | [Phase 3.0 ablations](docs/PHASE30_ABLATIONS.md) | Per-component contribution, cost and statistical consistency |

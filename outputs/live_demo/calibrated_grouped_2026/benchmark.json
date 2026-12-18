@@ -1,0 +1,100 @@
+[
+  {
+    "dataset": "K562",
+    "config": {
+      "dataset": "K562",
+      "model": "phase30",
+      "policy": "calibrated_hybrid",
+      "split_seed": 2026,
+      "start_seed": 20261218,
+      "random_seeds": [
+        0
+      ],
+      "initial": 300,
+      "batch": 20,
+      "rounds": 10,
+      "split_mode": "grouped"
+    },
+    "seconds": 33.68802269999287,
+    "alc_auc": {
+      "selected": 0.5340095818300112,
+      "random:0": 0.5351388532910978,
+      "ridge": 0.5513670647047354,
+      "mean": 0.5
+    },
+    "random_mean": 0.5351388532910978,
+    "random_sd": null,
+    "gain": -0.001129271461086545,
+    "final_pds": {
+      "selected": 0.5337138463358373,
+      "random:0": 0.5349165040121449,
+      "ridge": 0.5581120246051932,
+      "mean": 0.5
+    },
+    "final_spearman": {
+      "raw": 0.03775529821021194,
+      "calibrated": 0.03775529821021194
+    },
+    "native_check": {
+      "round": 10,
+      "native": {
+        "pds": 0.5337138463358373,
+        "mae": 0.12006087769827624
+      },
+      "absolute_difference": {
+        "pds": 0.0,
+        "mae": 1.6864277890826784e-09
+      },
+      "within_tolerance": true
+    }
+  },
+  {
+    "dataset": "RPE1",
+    "config": {
+      "dataset": "RPE1",
+      "model": "phase30",
+      "policy": "calibrated_hybrid",
+      "split_seed": 2026,
+      "start_seed": 20261218,
+      "random_seeds": [
+        0
+      ],
+      "initial": 300,
+      "batch": 20,
+      "rounds": 10,
+      "split_mode": "grouped"
+    },
+    "seconds": 43.77318779999041,
+    "alc_auc": {
+      "selected": 0.5119033650813085,
+      "random:0": 0.5131064551948836,
+      "ridge": 0.5280234972426704,
+      "mean": 0.5
+    },
+    "random_mean": 0.5131064551948836,
+    "random_sd": null,
+    "gain": -0.0012030901135751115,
+    "final_pds": {
+      "selected": 0.5128785907776128,
+      "random:0": 0.5134984160022038,
+      "ridge": 0.5249460522489707,
+      "mean": 0.5
+    },
+    "final_spearman": {
+      "raw": 0.17265525881343705,
+      "calibrated": 0.2515157677934082
+    },
+    "native_check": {
+      "round": 10,
+      "native": {
+        "pds": 0.5128785907776128,
+        "mae": 0.16220326913395067
+      },
+      "absolute_difference": {
+        "pds": 0.0,
+        "mae": 1.917268233064817e-09
+      },
+      "within_tolerance": true
+    }
+  }
+]

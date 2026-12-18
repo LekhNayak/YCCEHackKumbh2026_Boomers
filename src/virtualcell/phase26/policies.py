@@ -94,7 +94,7 @@ def greedy_coverage(matrix, n, batch):
     return np.array(picks), marginal
 
 
-def propose(policy, candidates, model, plan, floor, cfg, seed, rnd):
+def propose(policy, candidates, model, plan, floor, cfg, seed, rnd, *, pool_risk=None):
     """One simulated batch. All data passed here can be computed before a query."""
     g = model.g
     batch = cfg["batch"]
@@ -106,10 +106,12 @@ def propose(policy, candidates, model, plan, floor, cfg, seed, rnd):
     if policy in ("random", "diversity", "uncertainty"):
         raw = None
         if policy == "uncertainty":
-            raw = model.predict(candidates, plan.recipe, floor).risk[:, 0]
+            if pool_risk is None:
+                pool_risk = model.predict(candidates, plan.recipe, floor).risk
+            raw = pool_risk[:, 0]
         picked = A.select_batch(policy, candidates, None, raw, g.ids, batch,
                                 feats=g.x[candidates], labelled_feats=g.x[g.ids], rng=rng)
-    elif policy in ("coverage", "variance_reduction", "hybrid"):
+    elif policy in ("coverage", "variance_reduction", "hybrid", "calibrated_hybrid"):
         n = len(g.ids)
         gram = similarity(g, np.r_[g.ids, candidates])
         if policy == "coverage":
@@ -118,16 +120,20 @@ def propose(policy, candidates, model, plan, floor, cfg, seed, rnd):
             noise = cfg["noise"]
             cov = conditional_covariance(gram, n, noise)
             free, weights = 0, None
-            if policy == "hybrid":
+            if policy in ("hybrid", "calibrated_hybrid"):
                 # Keep selection dominated by information shared with other rows.
-                risk = model.predict(candidates, plan.recipe, floor).risk
-                weights = .5 + .5*_rank(risk[:, 0]) + .5*_rank(risk[:, 4])
+                risk = (pool_risk if pool_risk is not None else
+                        model.predict(candidates, plan.recipe, floor).risk)
+                signal = plan.estimate(risk) if policy == "calibrated_hybrid" else risk[:, 0]
+                weights = .5 + .5*_rank(signal) + .5*_rank(risk[:, 4])
                 free = min(batch-1, round(batch * cfg["exploration_fraction"]))
             positions, gains = greedy_variance(cov, batch-free, noise, weights)
             if free:
                 remaining = np.setdiff1d(np.arange(len(candidates)), positions)
                 positions = np.r_[positions, rng.choice(remaining, free, replace=False)]
             note["random_slots"] = free
+            if weights is not None and pool_risk is not None:
+                note["priority_weights"] = weights[positions[:batch-free]].tolist()
         picked = candidates[positions]
         note["marginal_gains"] = gains
     else:

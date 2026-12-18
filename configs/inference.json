@@ -1,0 +1,23 @@
+{
+  "panels": {
+    "K562": {
+      "fingerprint": "79766954:620e1b0352f02d0f",
+      "order_sha256": "556dc55b705b397aa9d2de7579ddd3d3e8de2d97219a060de11152afc5e10982"
+    },
+    "RPE1": {
+      "fingerprint": "95350546:bcc5936126bc9a9b",
+      "order_sha256": "37b1a3913771659b5a59b2a08b16aa03fd134ef10ba859994ded4df97aeafe5a"
+    }
+  },
+  "models": {
+    "phase30": {"kind": "phase30", "version": "3.0", "path": "checkpoints/phase30/{line}/model.pt"},
+    "phase27": {"kind": "phase27", "version": "2.7", "path": "outputs/phase27/run_20261218T093532Z/{line}/model.pt"},
+    "phase26": {"kind": "phase26", "version": "2.6", "path": "outputs/phase26/run_20261218T085512Z/{line}/supervised.pt"},
+    "mlp": {"kind": "family", "version": "3.0", "parent": "phase30", "family": "mlp"},
+    "kernel": {"kind": "family", "version": "3.0", "parent": "phase30", "family": "kernel"},
+    "xgboost": {"kind": "family", "version": "2.7", "parent": "phase27", "family": "xgboost"},
+    "mean": {"kind": "mean", "version": "1"},
+    "ridge": {"kind": "ridge", "version": "1", "alpha": 10},
+    "ensemble": {"kind": "ensemble", "version": "1", "members": ["mlp", "kernel"], "weights": [0.25, 0.75]}
+  }
+}

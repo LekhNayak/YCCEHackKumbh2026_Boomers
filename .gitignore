@@ -66,3 +66,11 @@ outputs/phase30/*/*.log
 outputs/phase30/*/*/status.json
 outputs/phase30/**/*.tmp
 outputs/phase30/**/*.part
+
+# Per-row live simulation replays. Keep compact benchmark summaries.
+outputs/live_demo/**/K562.json
+outputs/live_demo/**/RPE1.json
+outputs/live_demo/profile/*.json
+outputs/live_demo/profile/*.html
+outputs/live_demo/validation_logs/*.log
+outputs/live_demo/calibrated_comparison/*/*_comparison.json

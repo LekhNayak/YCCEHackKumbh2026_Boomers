@@ -167,11 +167,13 @@ def save_fitted(path, model, plan, fingerprint, variant, rank=32):
     os.replace(tmp, path)
 
 
-def restore(path, d, q):
+def load_fitted(path, d, *, expected_ids=None):
     state = torch.load(path, map_location="cpu", weights_only=True)
     if state.get("phase") != "2.6" or state["fingerprint"] != d.fingerprint:
         raise ValueError("Wrong checkpoint version or archive")
     ids = np.asarray(state["ids"], dtype=int)
+    if expected_ids is not None and not np.array_equal(expected_ids, ids):
+        raise ValueError("Unexpected training rows in Phase 2.6 checkpoint")
     g = Geometry(ids, d.delta[ids], d.target_col, d.target_symbol, state["rank"])
     obj = Predictor.__new__(Predictor)
     obj.g, obj.members = g, []
@@ -180,5 +182,10 @@ def restore(path, d, q):
         member.load_state_dict(weights)
         obj.members.append(member.eval())
     floor = np.maximum(d.control_delta.std(0, ddof=1), 1.e-4)
+    return obj, state, floor
+
+
+def restore(path, d, q):
+    obj, state, floor = load_fitted(path, d)
     return next(variants(obj, q, state["recipe"], floor, [state["variant"]]))[1]
 

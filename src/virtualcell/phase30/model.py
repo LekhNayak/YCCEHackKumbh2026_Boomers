@@ -133,17 +133,23 @@ class Phase30Model:
         return os.path.getsize(path)
 
     @classmethod
-    def load(cls, path, data):
+    def load(cls, path, data, *, expected_ids=None):
         st = torch.load(path, map_location="cpu", weights_only=False)
         if st["schema"] != SCHEMA or st["phase"] != "3.0":
             raise ValueError("Unsupported checkpoint schema")
         if st["fingerprint"] != data.fingerprint:
             raise ValueError("Checkpoint and archive disagree")
+        if st.get("feature_order") != feature_order(st["features"].shape[1]):
+            raise ValueError("Input feature order mismatch")
+        if st["features"].shape[0] != len(data.delta) or st["basis"].shape[1] != data.delta.shape[1]:
+            raise ValueError("Checkpoint panel shape mismatch")
         obj = cls(st["cfg"], st["weights"], st["correction"], st["calibrator"],
                   st["metadata"])
         obj.fingerprint = st["fingerprint"]
         obj.floor = np.maximum(data.control_delta.std(0, ddof=1), 1.e-4)
         ids = np.asarray(st["ids"], dtype=np.int64)
+        if expected_ids is not None and not np.array_equal(expected_ids, ids):
+            raise ValueError("Unexpected training rows in Phase 3.0 checkpoint")
         g = obj.g = Geometry(ids, data.delta[ids], data.target_col, data.target_symbol,
                              st["rank"])
         g.basis, g.x = st["basis"].numpy(), st["features"].numpy()
