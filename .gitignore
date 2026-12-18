@@ -74,3 +74,13 @@ outputs/live_demo/profile/*.json
 outputs/live_demo/profile/*.html
 outputs/live_demo/validation_logs/*.log
 outputs/live_demo/calibrated_comparison/*/*_comparison.json
+
+# Local records and transient files for the Stage 2 ensemble comparison
+outputs/ensemble_sweep/latest.json
+outputs/ensemble_sweep/*/job.json
+outputs/ensemble_sweep/*/*.log
+outputs/ensemble_sweep/*/*/status.json
+outputs/ensemble_sweep/*/*/split_*.json
+outputs/ensemble_sweep/**/*.tmp
+outputs/ensemble_sweep/**/*.writing
+outputs/ensemble_sweep/*/recovery.json

@@ -1,0 +1,12 @@
+{
+  "historical": [777, 101, 202, 303, 404, 505, 2026],
+  "fresh": [11003, 23003, 37003, 47003, 59003],
+  "start_seed": 20261218,
+  "random_seeds": [0, 1, 2, 3, 4],
+  "model": "phase30",
+  "policy": "calibrated_hybrid",
+  "split_mode": "random",
+  "initial": 300,
+  "rounds": 10,
+  "batch": 20
+}

@@ -27,7 +27,16 @@ def read(path):
 def write(path, data):
     temp = path.with_suffix(".tmp")
     temp.write_text(json.dumps(data, indent=2), encoding="utf-8")
-    os.replace(temp, path)
+    # A Windows reader or file indexer can briefly hold the previous status
+    # file open. Keep the complete temporary file and retry the atomic swap.
+    for attempt in range(11):
+        try:
+            os.replace(temp, path)
+            return
+        except PermissionError:
+            if attempt == 10:
+                raise
+            time.sleep(min(.025 * (2**attempt), 1.))
 
 
 def age(job):
@@ -38,6 +47,17 @@ def status(folder):
     info = read(folder / "job.json")
     if not info:
         raise SystemExit("No job file in the requested directory.")
+    # A replacement worker can finish an interrupted line while its
+    # original sibling continues. Keep both visible in the status view.
+    retry = read(folder / "recovery.json")
+    if retry and not retry.get("finished") and age(retry) < 60:
+        info["retry_attempts"] = retry["attempts"]
+        info["recovery_pid"] = retry["pid"]
+        info.update(state="running", heartbeat=retry["heartbeat"])
+        info["exit_codes"].update(retry["exit_codes"])
+        for line, pid in retry["active"].items():
+            info["active"][line] = pid
+            info["exit_codes"].pop(line, None)
     if info["state"] == "running" and age(info) > 60:
         info["state"] = "stale heartbeat, process state unknown"
     info["heartbeat_age_sec"] = round(age(info))
@@ -56,6 +76,9 @@ def memory_available_mb():
 def supervise(folder, sequential=False, worker="run_phase25.py"):
     path = folder / "job.json"
     previous = read(path)
+    retry = read(folder / "recovery.json")
+    if retry and not retry.get("finished") and age(retry) < 60:
+        raise SystemExit("A replacement worker is already running.")
     if previous.get("state") == "running" and age(previous) < 60:
         raise SystemExit("This run already has a live supervisor.")
     pending = list(LINES)
