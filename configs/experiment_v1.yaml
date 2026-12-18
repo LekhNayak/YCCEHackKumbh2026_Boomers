@@ -1,0 +1,39 @@
+# Phase 1 experiment plan
+version: v1
+phase: 1_stage1_predictor
+primary_cell_line: K562
+seed: 20261218
+
+baselines:                       # the mandatory Stage 1 set, plus one diagnostic
+  - control_zero                 # mandatory 1
+  - perturbation_mean            # mandatory 2
+  - ridge_linear                 # mandatory 3 (alpha=10, same frozen features)
+  - mean_plus_self_knockdown     # diagnostic: isolates the trivial own-gene fingerprint
+# mandatory 4, Uniform Random Acquisition, is a Stage 2 baseline -- out of Phase 1 scope
+
+runs:
+  - id: primary
+    args: --cell-line K562
+  - id: ablation_no_readout_pcs
+    args: --cell-line K562 --ablate readout_pc --tag _ab_nopc
+  - id: ablation_no_baseline_stats
+    args: --cell-line K562 --ablate baseline_stats --tag _ab_nobase
+  - id: loss_mse
+    args: --cell-line K562 --loss mse --tag _mse
+  - id: basis_k32
+    args: --cell-line K562 --n-components 32 --tag _k32
+  - id: cross_cell_line
+    args: --cell-line RPE1
+
+stage1_gates:
+  - pds_cosine > perturbation_mean.pds_cosine     # hard disqualifier if failed
+  - pds_cosine > ridge_linear.pds_cosine
+  - mae < ridge_linear.mae
+  - dispersion_ratio > 0.1                        # not collapsed to the average response
+
+metrics:
+  computed_here: [pds_cosine, pds_l2, mae, mse, delta_pearson_degs, dispersion_ratio]
+  surrogate: [des_surrogate]        # see docs/CELL_EVAL2_COMPATIBILITY.md
+  deferred_to_stage2: [alc_auc, uncertainty_error_spearman]
+
+registry: experiments/experiment_registry.csv

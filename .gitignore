@@ -1,0 +1,31 @@
+# Datasets -- 170 MB of public H5AD, re-fetchable from figshare (see configs/dataset_v1.yaml)
+data/
+*.h5ad
+
+# Model artifacts and large arrays
+*.pt
+*.pth
+*.ckpt
+*.npz
+
+# The small text records under outputs/ (metrics.json, audit.json, training_history.json,
+# stage1_gates.json, gene_overlap.json) are NOT excluded by the patterns above and stay
+# tracked on purpose -- they are the reproducibility record.
+
+# Exception: the gene lists are ~80 KB each and byte-identical across every run that shares
+# a seed, so keep them only for the two canonical runs. make_target_splits(seed) regenerates
+# any of them exactly, and each run's seed is recorded in its metrics.json and run_id.
+outputs/*/splits_v1.json
+!outputs/K562/splits_v1.json
+!outputs/RPE1/splits_v1.json
+
+# Figures are small enough to keep; drop the line below to exclude them
+# outputs/figures/
+
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.DS_Store

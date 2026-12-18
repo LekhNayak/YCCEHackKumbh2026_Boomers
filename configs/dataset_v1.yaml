@@ -1,0 +1,38 @@
+# Dataset configuration -- HackKumbh 2026 MED-01, Phase 1
+version: v1
+
+sources:
+  K562:
+    filename: K562_essential_normalized_bulk_01.h5ad
+    url: https://ndownloader.figshare.com/files/35780870
+    expected_bytes: 79766954          # 76.07 MiB, verified locally
+    cell_line: K562
+  RPE1:
+    filename: rpe1_normalized_bulk_01.h5ad
+    url: https://ndownloader.figshare.com/files/35775512
+    expected_bytes: 95350546          # 90.93 MiB, verified locally
+    cell_line: RPE1
+  citation: Replogle et al., Cell (2022), Perturb-seq genome-scale CRISPRi screens
+  documentation: https://annotate.bio/datasets/replogle-2022
+
+# Established by inspection, not assumed from names. See docs/DATASET_AUDIT_REPORT.md.
+semantics:
+  observation_unit: pseudobulk_per_perturbation     # NOT single cells
+  x_meaning: z_normalized_relative_expression_shift # already a delta vs non-targeting
+  recompute_delta: false                            # would double-normalize
+  obs_name_format: "{library_id}_{SYMBOL}_{P1|P2|P1P2}_{ENSG}"
+  control_label: non-targeting
+  control_identification: obs_name                  # core_control flag is a SUBSET
+
+preprocessing:
+  drop_nonfinite_genes: true        # RPE1 only: 2 genes (ATF3, CCL2), 253 inf cells
+  collapse_replicates: mean         # P1/P2/P1P2 of one gene -> one row, by Ensembl id
+  replicate_key: ensembl_id
+  highly_variable_gene_subset: null # full panel kept; 8.5k genes fits Kaggle comfortably
+
+split:
+  unit: target_gene                 # never rows -- the task is unseen targets
+  seed: 20261218
+  val_frac: 0.15
+  test_frac: 0.15
+  saved_to: outputs/<cell_line>/splits_v1.json
