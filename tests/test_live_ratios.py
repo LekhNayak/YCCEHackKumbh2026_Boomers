@@ -103,10 +103,13 @@ def test_offline_sweep_matches_independent_live_arm(root):
     from virtualcell.simulation.comparison import compare_split, comparison_rows
     from virtualcell.simulation.protocol import ENSEMBLES
     data = synthetic("K562")
-    cfg = SimulationConfig(random_seeds=(0, 1))
+    # compare_split is defined as a sweep around the calibrated Hybrid reference, so the
+    # policy is stated here rather than inherited from the default, which is now `hybrid`.
+    cfg = SimulationConfig(random_seeds=(0, 1), policy="calibrated_hybrid")
     record = compare_split(data, cfg, lambda *_: None, root)
     # Compare against the ordinary live service with the fixed 25/75 mix.
-    live = Engine(data, SimulationConfig(ensemble="stage1_ratio", random_seeds=(0, 1)), root)
+    live = Engine(data, SimulationConfig(ensemble="stage1_ratio", random_seeds=(0, 1),
+                                        policy="calibrated_hybrid"), root)
     for _ in range(10):
         live.step()
     assert record["selected"]["0.25"]["batches"] == [r["indices"] for r in live.history["selected"]]

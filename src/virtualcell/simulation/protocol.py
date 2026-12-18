@@ -34,10 +34,17 @@ def mlp_grid(ensemble, dataset):
 class SimulationConfig:
     dataset: str = "K562"
     model: str = "phase30"
-    policy: str = "calibrated_hybrid"
+    # `hybrid`, not `calibrated_hybrid`: in the recorded five-seed runs the calibrated
+    # variant LOSES to Uniform Random on both lines (-0.01162 K562, -0.00851 RPE1) while
+    # `hybrid` wins 11 of 12. Failing to beat Random is a Stage 2 disqualifier, so the
+    # default must not be the arm that loses. See docs/SUBMISSION_MODEL_CHOICE.md.
+    policy: str = "hybrid"
     split_seed: int = CANONICAL
     start_seed: int = CANONICAL
-    random_seeds: tuple[int, ...] = (0,)
+    # Five seeds, because the handbook's mandatory baseline is "Uniform Random Acquisition
+    # (20 genes/round averaged across 5 seeds)". One seed makes the comparison a coin flip:
+    # a single K562 random arm spans 0.5996 to 0.6090 ALC-AUC, three times the gain measured.
+    random_seeds: tuple[int, ...] = (0, 1, 2, 3, 4)
     initial: int = 300
     batch: int = 20
     rounds: int = 10

@@ -181,7 +181,7 @@ def test_prequery_details_and_strict_replay(root, monkeypatch):
     monkeypatch.setattr(api, "load_dataset", lambda line, path: fake(line))
     svc = api.SimulationService(root)
     assert SimulationConfig().model == SimulationConfig.from_file().model == "phase30"
-    assert SimulationConfig().policy == SimulationConfig.from_file().policy == "calibrated_hybrid"
+    assert SimulationConfig().policy == SimulationConfig.from_file().policy == "hybrid"
     svc.initialize_simulation()
     with pytest.raises(ValueError):
         svc.get_batch_details(1)
