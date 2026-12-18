@@ -81,10 +81,11 @@ export const api = {
     const fd = new FormData(); fd.append('file', wav, 'question.wav')
     return call<{ text: string }>(`/chat/stt?language=${encodeURIComponent(language)}`, { method: 'POST', body: fd })
   },
-  tts: async (text: string, language: string) => {
-    const res = await fetch('/api/chat/tts', { method: 'POST', headers: { 'X-Session': sessionId(), 'Content-Type': 'application/json' }, body: JSON.stringify({ text, language }) })
+  /** One sentence batch of a reply as audio, plus how many batches the reply has in all. */
+  tts: async (text: string, language: string, part = 0) => {
+    const res = await fetch('/api/chat/tts', { method: 'POST', headers: { 'X-Session': sessionId(), 'Content-Type': 'application/json' }, body: JSON.stringify({ text, language, part }) })
     if (!res.ok) { const d = (await res.json().catch(() => ({}))).detail ?? {}; throw new ApiError(res.status, d.code ?? 'error', d.message ?? 'Could not read the reply aloud') }
-    return res.blob()
+    return { blob: await res.blob(), parts: Number(res.headers.get('X-Parts')) || 1 }
   },
   exportResults: async () => {
     const res = await fetch('/api/simulation/export', { method: 'POST', headers: { 'X-Session': sessionId() } })

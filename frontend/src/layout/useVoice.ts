@@ -37,14 +37,30 @@ export function useVoice() {
     const mine = ++token.current
     setPlayingId(id); setError(null)
     try {
-      const blob = await api.tts(text, langRef.current)
-      if (mine !== token.current) return
-      const url = URL.createObjectURL(blob)
-      objectUrl.current = url
-      const el = new Audio(url)
-      audio.current = el
-      el.onended = () => { if (mine === token.current) stopAudio() }
-      await el.play()
+      // Sentence batches: play one while the next is fetched, so speech starts after the first short batch.
+      const lang = langRef.current
+      const first = await api.tts(text, lang, 0)
+      let next = first.parts > 1 ? api.tts(text, lang, 1) : null
+      next?.catch(() => undefined)            // surfaced below when awaited; avoids an unhandled rejection if stopped
+      let cur = first
+      for (let i = 0; ; i++) {
+        if (mine !== token.current) return
+        const url = URL.createObjectURL(cur.blob)
+        objectUrl.current = url
+        const el = new Audio(url)
+        el.preload = 'auto'
+        audio.current = el
+        const ended = new Promise<void>(res => { el.onended = () => res(); el.onpause = () => res() })
+        await el.play()
+        await ended
+        URL.revokeObjectURL(url)
+        if (objectUrl.current === url) objectUrl.current = null
+        if (mine !== token.current || !next) break
+        cur = await next
+        next = i + 2 < first.parts ? api.tts(text, lang, i + 2) : null
+        next?.catch(() => undefined)
+      }
+      if (mine === token.current) stopAudio()
     } catch (e) {
       if (mine === token.current) { setError(e instanceof DOMException && e.name === 'NotAllowedError' ? 'Your browser blocked autoplay. Press Listen on the reply.' : errMsg(e)); stopAudio() }
     }
