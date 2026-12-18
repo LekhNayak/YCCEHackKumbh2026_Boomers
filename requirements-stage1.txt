@@ -1,0 +1,14 @@
+# Python 3.11. Native metric functions and CPU models used by run_phase27.py
+cell-eval2==0.22.0
+xgboost==3.0.0
+numpy>=1.26
+scipy>=1.11
+polars>=1.0
+scikit-learn>=1.4
+torch>=2.6
+h5py
+anndata
+matplotlib
+psutil
+pytest
+nbformat

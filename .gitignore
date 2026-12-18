@@ -48,3 +48,11 @@ outputs/phase26/*/*/status.json
 outputs/phase26/**/*.part
 outputs/phase26/**/*.tmp
 outputs/phase26/**/*.writing
+
+# Stage 1 (Phase 2.7) local runtime state
+outputs/phase27/latest.json
+outputs/phase27/*/job.json
+outputs/phase27/*/*.log
+outputs/phase27/*/*/status.json
+outputs/phase27/**/*.tmp
+outputs/phase27/**/*.part

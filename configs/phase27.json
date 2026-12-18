@@ -1,0 +1,96 @@
+{
+  "split_seed": 20261218,
+  "model_seeds": [
+    20261218,
+    7,
+    101
+  ],
+  "fold_seed": 1701,
+  "folds": 3,
+  "epochs": 12,
+  "rank": 128,
+  "tree_seed": 87,
+  "xgb": {
+    "n_estimators": 80,
+    "max_depth": 4,
+    "learning_rate": 0.06,
+    "min_child_weight": 6,
+    "subsample": 0.85,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 5,
+    "max_bin": 64
+  },
+  "reference": "run_20261218T085512Z",
+  "blend_grid": [
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      5,
+      4,
+      1
+    ],
+    [
+      4,
+      5,
+      1
+    ],
+    [
+      3,
+      6,
+      1
+    ],
+    [
+      2,
+      7,
+      1
+    ],
+    [
+      1,
+      8,
+      1
+    ],
+    [
+      3,
+      5,
+      2
+    ],
+    [
+      2,
+      6,
+      2
+    ],
+    [
+      6,
+      2,
+      2
+    ],
+    [
+      5,
+      2,
+      3
+    ],
+    [
+      2,
+      4,
+      4
+    ],
+    [
+      2,
+      2,
+      6
+    ]
+  ],
+  "calibrations": [
+    "raw",
+    "consensus",
+    "light_tail"
+  ],
+  "robustness_seeds": [
+    7,
+    101,
+    9137
+  ]
+}
