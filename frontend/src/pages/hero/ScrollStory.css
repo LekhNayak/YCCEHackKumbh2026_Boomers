@@ -1,0 +1,67 @@
+/* Scroll-driven illustration. The section is tall; the stage sticks while progress runs 0 to 1. */
+.story { position: relative; height: 420vh; width: 100%; }
+.story__sticky { position: sticky; top: 76px; height: calc(100dvh - 92px); min-height: 520px; max-height: 780px; display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); gap: 40px; align-items: center; padding: 0 48px; }
+.story__text { display: flex; flex-direction: column; gap: 20px; }
+.story__steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.story__steps li { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: 12px; border: 1px solid transparent; opacity: .45; transition: opacity 300ms ease, background-color 300ms ease, border-color 300ms ease; }
+.story__steps li.on { opacity: 1; background: #fff; border-color: var(--line); box-shadow: var(--shadow-sm); }
+.story__steps li > div { display: flex; flex-direction: column; gap: 2px; }
+.story__steps b { font-size: 16px; line-height: 22px; color: var(--text-strong); }
+.story__steps span { font-size: 14px; line-height: 20px; color: var(--text-subtle); }
+.story__ico { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #D1D5DC; color: #fff; transition: background-color 300ms ease; }
+.story__steps li.on .story__ico { background: var(--ink); }
+.story__foot { min-height: 44px; display: flex; align-items: center; }
+.story__hint { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--text-subtle); animation: story-bob 1.8s ease-in-out infinite; }
+@keyframes story-bob { 50% { transform: translateY(4px); } }
+.story__round { font-size: 14px; font-weight: 600; color: var(--text); }
+.story__cap { font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: #99A1AF; }
+
+.story-win { background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-md); overflow: hidden; display: flex; flex-direction: column; min-width: 0; height: min(100%, 560px); }
+.story-win__bar { display: flex; align-items: center; gap: 6px; padding: 12px 16px; border-bottom: 1px solid var(--line-faint); position: relative; }
+.story-win__bar i { width: 11px; height: 11px; border-radius: 50%; background: #E5E7EB; }
+.story-win__bar span { position: absolute; left: 0; right: 0; text-align: center; font-size: 14px; font-weight: 600; color: var(--text); pointer-events: none; }
+.story-win__body { flex: 1; min-height: 0; padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 16px; }
+.story-top { display: flex; align-items: center; gap: 16px; }
+.story-count { font-size: 14px; font-weight: 600; color: var(--text); }
+.story-track { margin-left: auto; display: flex; gap: 6px; }
+.story-track i { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid #D1D5DC; background: #fff; transition: background-color 400ms ease, border-color 400ms ease; }
+.story-track i.on { background: var(--ink); border-color: var(--ink); }
+.story-main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; }
+.story-pool { border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; min-width: 0; }
+.story-dots { display: grid; grid-template-columns: repeat(14, 1fr); gap: 8px; place-items: center; flex: 1; align-content: center; }
+.story-dots i { width: 16px; height: 16px; }
+.story-dots i, .story-legend i { display: block; width: 12px; height: 12px; border-radius: 50%; box-sizing: border-box; transition: background-color 450ms ease, border-color 450ms ease, box-shadow 450ms ease, transform 450ms ease; }
+i[data-s="open"] { background: #fff; border: 1.5px solid #99A1AF; }
+i[data-s="initial"] { background: #6A7282; }
+i[data-s="acquired"] { background: var(--ink); }
+i[data-s="held"] { background: #E5E7EB; border-radius: 3px !important; }
+i[data-s="picked"] { background: #fff; border: 2px solid var(--ink); box-shadow: 0 0 0 4px rgb(37 37 37 / .14); transform: scale(1.15); }
+.story-dots i[data-s="picked"][data-phase="oracle"] { background: var(--ink); }
+.story-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11px; color: var(--text-subtle); }
+.story-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.story-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.story-oracle, .story-learner { border: 1px solid var(--line); border-radius: 12px; display: flex; align-items: center; gap: 8px; padding: 10px 14px; color: var(--text-body); transition: border-color 300ms ease, background-color 300ms ease; }
+.story-oracle { flex-direction: column; justify-content: center; gap: 2px; padding: 14px; text-align: center; }
+.story-oracle b { font-size: 14px; } .story-oracle span { font-size: 11px; color: var(--text-subtle); }
+.story-oracle.on, .story-learner.on { border-color: var(--ink); background: var(--surface-field); }
+.story-learner { font-size: 13px; font-weight: 600; justify-content: center; }
+.story-chart { flex: 1; min-height: 0; border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.story-chart svg { flex: 1; min-height: 80px; width: 100%; overflow: visible; }
+.story-grid { stroke: var(--line-faint); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.story-line { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.story-line.selected { stroke: var(--c-selected); stroke-width: 2.5; }
+.story-line.random { stroke: var(--c-random); stroke-width: 2; }
+.story-key { display: flex; gap: 14px; font-size: 11px; color: var(--text-subtle); }
+.story-key span { display: inline-flex; align-items: center; gap: 6px; }
+.story-key i { width: 14px; height: 3px; border-radius: 2px; } .story-key .sel { background: var(--c-selected); } .story-key .rnd { background: var(--c-random); }
+
+@media (max-width: 900px) {
+  .story { height: 360vh; }
+  .story__sticky { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 0 16px; align-content: start; max-height: none; }
+  .story__steps li:not(.on) { display: none; }
+  .story__foot { min-height: 40px; }
+  .story-win { height: auto; }
+  .story-main { grid-template-columns: minmax(0, 1fr); }
+  .story-dots { gap: 5px; }
+}
+@media (prefers-reduced-motion: reduce) { .story__hint { animation: none; } }

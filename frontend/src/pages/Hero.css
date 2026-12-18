@@ -1,0 +1,87 @@
+/* Landing page (THEME.md 2, 9.12, 9.14). Full-width bands; max-width only on text.
+   Selectors are doubled (.hero-page .x) so they beat base.css's .btn rules, which load later. */
+
+.hero-page { min-height: 100dvh; background: #FAFAFA; color: var(--text-body); display: flex; flex-direction: column; }
+.hero-page main { display: flex; flex-direction: column; }
+
+.hero-reveal { opacity: 0; transform: translateY(16px); transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); }
+.hero-reveal[data-in] { opacity: 1; transform: none; }
+
+/* Nav: two floating pill groups */
+.hero-nav { position: fixed; top: 16px; left: 0; right: 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; pointer-events: none; }
+.hero-nav__group { pointer-events: auto; display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 9999px; background: rgb(242 242 242 / .88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.hero-nav__group:first-child { padding-right: 16px; }
+.hero-nav__logo { width: 30px; height: 30px; border-radius: 50%; background: #252525; color: #fff; display: grid; place-items: center; flex: none; }
+.hero-nav__brand { font-size: 15px; font-weight: 600; color: var(--text-strong); margin-left: 10px; white-space: nowrap; }
+.hero-page .hero-pill { height: 36px; padding: 0 16px; border-radius: 9999px; white-space: nowrap; }
+.hero-page .hero-nav__group .btn-ghost { background: transparent; }
+
+/* Bands */
+.hero-band { padding: 96px 48px; width: 100%; }
+
+/* 1. Hero */
+.hero-intro { padding-top: 152px; display: flex; flex-direction: column; align-items: center; gap: 56px; }
+.hero-intro__text { display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
+.hero-page .hero-title { font-size: clamp(60px, 6vw, 72px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 700; color: var(--text-strong); }
+.hero-page .hero-lede { font-size: clamp(20px, 2vw, 24px); line-height: 1.4; font-weight: 400; color: var(--text-muted); max-width: 760px; }
+.hero-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.hero-page .hero-cta { height: 44px; padding: 0 22px; border-radius: 9999px; font-size: 15px; gap: 8px; }
+.hero-page .hero-cta.btn-outline { background: #fff; }
+.hero-intro__demo { width: 100%; }
+
+/* 2. How it works: a dashed timeline through three 40px dots */
+.hero-h2 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; color: var(--text-strong); text-align: center; margin: 0 0 56px; }
+.hero-how .hero-h2 { margin-bottom: 56px; }
+.hero-steps { list-style: none; margin: 0; padding: 0; position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hero-steps::before { content: ""; position: absolute; top: 19px; left: calc(100% / 6); right: calc(100% / 6); border-top: 2px dashed #D1D5DC; }
+.hero-step { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 24px; min-width: 0; }
+.hero-step__dot { position: relative; width: 40px; height: 40px; border-radius: 50%; background: #D1D5DC; transition: background-color 700ms ease-out; }
+.hero-step[data-in] .hero-step__dot { background: #252525; }
+.hero-step__title { margin-top: 32px; font-size: 18px; line-height: 24px; font-weight: 600; color: var(--text-strong); }
+.hero-step__copy { margin-top: 8px; max-width: 300px; font-size: 14px; line-height: 20px; color: #6A7282; }
+.hero-step__demo { width: 100%; margin-top: 28px; }
+
+/* 3. Honesty strip */
+.hero-honesty { background: #F2F2F2; padding: 56px 48px; width: 100%; }
+.hero-honesty__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.hero-honesty__item { font-size: 16px; line-height: 24px; color: var(--text-strong); padding-top: 16px; border-top: 1px solid #252525; }
+
+/* 4. Closing band */
+.hero-closing { padding: 112px 48px; width: 100%; }
+.hero-closing__inner { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+.hero-closing__copy { font-size: 18px; line-height: 28px; color: var(--text-muted); max-width: 560px; }
+.hero-closing .hero-h2 { margin: 0; }
+
+/* Footer, THEME 9.12 */
+.hero-footer { background: #151515; color: #D1D5DC; padding: 64px 48px 56px; width: 100%; }
+.hero-footer__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.hero-footer__head { font-size: 14px; line-height: 20px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: #99A1AF; margin: 0 0 16px; }
+.hero-footer__name { font-size: 16px; font-weight: 500; color: #fff; }
+.hero-footer__blurb { margin-top: 8px; font-size: 14px; line-height: 22px; color: #99A1AF; max-width: 320px; }
+.hero-footer__links, .hero-footer__notes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 20px; }
+.hero-footer__notes { color: #99A1AF; }
+.hero-footer__link { display: inline-flex; align-items: center; gap: 6px; color: #D1D5DC; text-decoration: none; }
+.hero-footer__link:hover { color: #fff; }
+.hero-footer__link svg { color: #6A7282; }
+.hero-footer__link:hover svg { color: #fff; }
+
+@media (max-width: 900px) {
+  .hero-steps { grid-template-columns: minmax(0, 1fr); gap: 56px; }
+  .hero-steps::before { display: none; }
+  .hero-step { padding: 0; align-items: flex-start; text-align: left; }
+  .hero-step__copy { max-width: none; }
+  .hero-honesty__list { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .hero-footer__grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}
+
+@media (max-width: 640px) {
+  .hero-band, .hero-closing, .hero-honesty, .hero-footer { padding-left: 20px; padding-right: 20px; }
+  .hero-intro { padding-top: 120px; gap: 40px; }
+  .hero-nav { padding: 0 12px; }
+  .hero-nav__brand { display: none; }
+  .hero-nav__group:first-child { padding-right: 6px; }
+  .hero-page .hero-pill { padding: 0 12px; }
+  .hero-h2 { font-size: 28px; margin-bottom: 40px; }
+  .hero-ctas { flex-direction: column; align-items: stretch; width: 100%; }
+  .hero-page .hero-cta { justify-content: center; }
+}

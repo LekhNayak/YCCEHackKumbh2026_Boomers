@@ -180,3 +180,7 @@ The five-way split reserves a **`final`** partition that is read only when
 ## Stage 2 ensemble comparison
 
 See the [paired ensemble comparison](docs/ENSEMBLE_SWEEP.md) for the six MLP and kernel ridge configurations, the historical and fresh split seeds, and how to read the results.
+
+## Dashboard
+
+A web dashboard (React + FastAPI adapter) is in `frontend/` and `backend/`. See [docs/DASHBOARD_APP.md](docs/DASHBOARD_APP.md) to run it.
