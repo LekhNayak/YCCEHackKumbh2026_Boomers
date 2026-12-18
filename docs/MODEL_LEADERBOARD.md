@@ -56,6 +56,13 @@ Perturbation-Mean and Ridge-Linear.
 `phase30` is the best of the checkpoint-backed models and stays the right second choice — it
 is ahead of `phase26`/`phase27` on PDS on both lines.
 
+### Stage 2 is a separate question
+
+This leaderboard is Stage 1 only. On Stage 2, `vcnext` runs in the Active Learning Lab but
+**no acquisition policy beats Uniform Random by more than the harness noise floor**, on
+either line — the full nine-policy table and why it counts as a result is in
+`docs/VCNEXT_PAIRED_SCREEN.md` §7. Being best at Stage 1 does not make it the Stage 2 arm.
+
 ## 3. How the app uses this
 
 The order is declared once, in `configs/inference.json`:
