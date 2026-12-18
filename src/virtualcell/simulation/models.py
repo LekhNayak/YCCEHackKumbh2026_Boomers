@@ -18,11 +18,14 @@ from .protocol import mlp_grid
 class LivePredictor:
     """Freeze selection and uncertainty calibration on the initial labels only."""
 
-    def __init__(self, model, ids, y, cols, names, controls, cfg):
+    def __init__(self, model, ids, y, cols, names, controls, cfg, prior=None):
         self.model, self.cfg = model, cfg
         self.cols, self.names = cols, names
+        self.prior = prior
         self.floor = np.maximum(controls.std(0, ddof=1), 1.e-4)
-        if model == "phase26":
+        if model == "vcnext":
+            self._fit_transfer(ids, y)
+        elif model == "phase26":
             self.plan = fit_plan(ids, y, cols, names, self.floor, cfg)
             choice = select_initial(ids, y, cols, names, self.floor, controls, cfg, self.plan)
             self.variant = choice["variant"]
@@ -34,6 +37,49 @@ class LivePredictor:
             self._fit_stack(ids, y)
         else:
             raise ValueError("Unsupported live predictor")
+
+    def _fit_transfer(self, ids, y):
+        """Cross-fit the paired-screen model on the initial labels, then freeze a calibrator.
+
+        The donor prior is not a label: it is the other screen, aligned by gene identity and
+        fixed before the run starts, so using it here is the same claim Stage 1 makes. Every
+        recipient label still comes from `ids`, and the calibrator sees only out-of-fold
+        error on those rows -- no evaluation row and no oracle answer.
+
+        The deviation gain is the Stage 1 value for this line, carried over unchanged. It was
+        selected on development panels at the Stage 1 training size and is deliberately NOT
+        re-tuned here: re-fitting it against the active-learning curve would be selection on
+        the benchmark being reported.
+        """
+        from ..phase30.stack import fit_calibrator
+        from ..vcnext.serve import GAIN, VERSION, WEIGHTS
+        if self.prior is None:
+            raise ValueError("The paired-screen model needs its donor prior")
+        self.gain = float(GAIN[self.cfg["dataset"]])
+        # `recipe` is the engine's per-model scalar; for this model it is the gain.
+        self.recipe = self.gain
+        cv = KFold(self.cfg["folds"], shuffle=True, random_state=self.cfg["fold_seed"])
+        held_order, risks, errors = [], [], []
+        for tr, held in cv.split(ids):
+            fit = self.fit(ids[tr], y[tr])
+            out = fit.predict(ids[held], self.recipe, self.floor)
+            held_order.append(held)
+            risks.append(out.risk)
+            errors.append(np.abs(out.pred - y[held]).mean(1))
+        order = np.concatenate(held_order)
+        self.calibrator = fit_calibrator(self.features(np.vstack(risks)),
+                                         np.concatenate(errors))
+        self.metadata = {
+            "version": VERSION, "weights": dict(WEIGHTS.__dict__),
+            "deviation_gain": self.gain,
+            "deviation_gain_source": "Stage 1 value for this line, not re-tuned on Stage 2",
+            "donor": self.prior.donor,
+            "targets_with_donor": int(self.prior.have.sum()),
+            "calibration_target": "initial OOF transfer MAE",
+            "members_are": "additive decomposition, not a mixture",
+        }
+        self.metadata["calibrator_weights"] = dict(
+            zip([*self.calibrator["keys"], "bias"], self.calibrator["w"]))
 
     def _fit_stack(self, ids, y):
         # The production stack's weights, tuning and calibration saw more than
@@ -61,6 +107,8 @@ class LivePredictor:
 
     def with_ensemble(self, ensemble):
         """Use only cached initial out-of-fold statistics, never evaluation outcomes."""
+        if self.model != "phase30":
+            raise ValueError("Ensemble weights are a Phase 3.0 feature")
         predictor = copy(self)
         predictor._configure(ensemble)
         return predictor
@@ -91,6 +139,8 @@ class LivePredictor:
         g = Geometry(ids, y, self.cols, self.names)
         if self.model == "phase26":
             return Predictor(g, self.cfg["model_seeds"], self.plan.epochs)
+        if self.model == "vcnext":
+            return TransferFit(g, self.prior, self.gain)
         return StackFit(g, self.cfg)
 
     def estimate(self, risk):
@@ -131,6 +181,45 @@ class LivePredictor:
             "estimated_mae": self.estimate(picked_risk).tolist(),
         }
         return picks, note
+
+
+class TransferFit:
+    """The paired-screen model over one visible geometry, beside the live ridge.
+
+    Two geometries, the same visible rows and nothing else: `g` is the shared `Geometry`
+    the acquisition policies and the two mandatory baselines are written against, and
+    `geo` is the transfer geometry that makes the prediction. Splitting them is what lets
+    every existing policy run unchanged against this model.
+    """
+
+    def __init__(self, g, prior, gain, rank: int = 32):
+        from ..vcnext.model import TransferGeometry
+        self.g, self.gain = g, float(gain)
+        self.geo = TransferGeometry(g.ids, g.y, g.cols, g.names, prior, rank=rank)
+        self.ridge = RidgeLinearBaseline().fit(g.x[g.ids], g.y)
+
+    def components(self, q):
+        """Prediction plus the five risk columns the policies and calibrator consume."""
+        from ..vcnext.serve import WEIGHTS, apply_gain
+        c = self.geo.components(q, WEIGHTS)
+        gained = (lambda v: apply_gain(v, q, self.geo.mean, self.geo.cols, self.geo.dip,
+                                       self.gain))
+        pred = gained(c["pred"])
+        anchor = gained(self.geo.mean + c["shared"])
+        context = gained(self.geo.mean + c["specific"])
+        # Column 0 is the epistemic signal the policies rank on; for this model it is a
+        # genuine GP posterior variance, not an effect-size restatement. Column 4 is the
+        # disagreement between the donor-only and recipient-only halves -- the same role
+        # |mlp - kernel| plays for Phase 3.0, and the reason `hybrid` works here too.
+        spread = self.geo.posterior_variance(q, WEIGHTS)
+        distance, match = self.g.coverage(q)
+        risk = np.column_stack((spread, np.zeros_like(spread), distance, match,
+                                np.abs(anchor - context).mean(1)))
+        return pred, risk
+
+    def predict(self, q, recipe, floor):
+        pred, risk = self.components(q)
+        return Prediction(pred, risk)
 
 
 class StackFit:

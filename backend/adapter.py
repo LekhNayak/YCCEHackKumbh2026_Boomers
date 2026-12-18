@@ -73,22 +73,57 @@ def availability():
     return data, ckpt
 
 
-def require(line, checkpoint=False):
+#: Models served straight from the archive, with no checkpoint on disk.
+NO_CHECKPOINT = ("mean", "ridge", "vcnext")
+#: Models that read the OTHER cell line as a frozen prior, so both archives must be present.
+PAIRED = ("vcnext",)
+
+
+def require(line, checkpoint=False, paired=False):
     if line not in FILES:
         raise ValueError(f"Unknown dataset: {line}")
     missing = []
-    if not (ROOT / "data" / FILES[line]).exists():
-        missing.append(f"data/{FILES[line]}")
+    for need in (line, *([l for l in FILES if l != line] if paired else [])):
+        if not (ROOT / "data" / FILES[need]).exists():
+            missing.append(f"data/{FILES[need]}")
     if checkpoint and not (ROOT / "checkpoints" / "phase30" / line / "model.pt").exists():
         missing.append(f"checkpoints/phase30/{line}/model.pt")
     if missing:
         raise Unavailable(f"Required files are missing for {line}: {', '.join(missing)}", missing)
 
 
+def servable(line, name):
+    """True when `name` could be loaded for `line` right now. Same test `load_model` applies."""
+    try:
+        require(line, checkpoint=name not in NO_CHECKPOINT, paired=name in PAIRED)
+        return True
+    except (Unavailable, ValueError):
+        return False
+
+
+def recommended_model(line, names):
+    """The best model for `line` whose files are present.
+
+    The ranking lives in `configs/inference.json` -> `preferred`, best first, measured on the
+    development partition; see docs/MODEL_LEADERBOARD.md. Nothing in the backend or the
+    dashboard names a model directly, so dropping a checkpoint in or taking one out changes
+    what is served without a code edit. Falls back to whatever is registered and servable,
+    then to the first registered name, so this never returns None for a non-empty registry.
+    """
+    cfg = json.loads((ROOT / "configs" / "inference.json").read_text(encoding="utf-8-sig"))
+    known = set(names)
+    ranked = [n for n in cfg.get("preferred", []) if n in known]
+    for name in [*ranked, *[n for n in names if n not in ranked]]:
+        if servable(line, name):
+            return name
+    return names[0] if names else None
+
+
 def config_payload():
     data, ckpt = availability()
     defaults = json.loads((ROOT / "configs" / "simulation.json").read_text(encoding="utf-8-sig"))
     ps = PredictionService(ROOT)
+    pred_models = {line: ps.list_models(line) for line in ps.list_datasets()}
     return {
         "datasets": ps.list_datasets(),
         "policies": list(POLICIES),
@@ -97,7 +132,9 @@ def config_payload():
         "split_modes": ["random", "grouped"],
         "fixed": FIXED,
         "defaults": defaults,
-        "prediction_models": {line: ps.list_models(line) for line in ps.list_datasets()},
+        "prediction_models": pred_models,
+        "recommended_model": {line: recommended_model(line, [m["name"] for m in ms])
+                              for line, ms in pred_models.items()},
         "data_files": data,
         "checkpoints": ckpt,
         "seed_max": 2**32 - 1,
@@ -205,7 +242,7 @@ def pred_state(s):
 
 
 def load_model(s, line, name):
-    require(line, checkpoint=name not in ("mean", "ridge"))
+    require(line, checkpoint=name not in NO_CHECKPOINT, paired=name in PAIRED)
     s.pred_loaded = s.targets = None
     meta = s.pred.load_model(line, name)
     s.targets = s.pred.list_development_targets()  # cached: listing never waits for a job
@@ -300,6 +337,8 @@ def run_uncertainty(s, index):
 
 
 def run_evaluation(s):
+    if s.pred_loaded is None:
+        raise RuntimeError("Load a model before scoring the development panel.")
     key = (s.pred_loaded["line"], s.pred_loaded["name"])
     if key not in s.eval_cache:
         started = time.time()
@@ -385,7 +424,7 @@ def public_state(s):
 def initialize(s, opts):
     cfg = SimulationConfig.from_file(ROOT / "configs" / "simulation.json", **{
         k: (tuple(v) if k == "random_seeds" else v) for k, v in opts.items()})
-    require(cfg.dataset)
+    require(cfg.dataset, paired=cfg.model in PAIRED)
     s.reset_caches()
     s.replay_source = None
     s.sim.initialize_simulation(cfg)

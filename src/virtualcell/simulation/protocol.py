@@ -12,7 +12,7 @@ from ..splits import make_active_learning_split, make_target_splits
 CANONICAL = 20261218
 POLICIES = ("random", "uncertainty", "diversity", "combined", "coverage",
             "variance_reduction", "hybrid", "calibrated_combined", "calibrated_hybrid")
-MODELS = ("phase26", "phase30")
+MODELS = ("phase26", "phase30", "vcnext")
 ENSEMBLES = ("dynamic", "stage1_ratio", "dataset_average", "conservative", "capped", "kernel_only")
 
 
@@ -50,7 +50,9 @@ class SimulationConfig:
         if self.dataset not in list_datasets() or self.model not in MODELS:
             raise ValueError("Unknown dataset or live model")
         if self.ensemble not in ENSEMBLES or (self.model != "phase30" and self.ensemble != "dynamic"):
-            raise ValueError("Choose a supported Phase 3.0 ensemble or use the Phase 2.6 default")
+            # Only Phase 3.0 mixes two families, so only it has ensemble weights to choose.
+            raise ValueError("Ensemble weights are a Phase 3.0 option; other models take the "
+                             "'dynamic' default")
         if self.policy not in POLICIES:
             raise ValueError(f"Expected a policy in {POLICIES}")
         if not isinstance(self.random_seeds, (tuple, list)) or not self.random_seeds:

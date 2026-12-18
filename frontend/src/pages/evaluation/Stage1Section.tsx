@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Loader2, Play } from 'lucide-react'
 import { useApp } from '../../state/app'
+import { bestModel } from '../predict/explorerData'
 import { Empty, Notice, Select } from '../../components/ui'
 import { ProgressLoader } from '../../components/ProgressLoader'
 import { errMsg, modelLabel } from '../../lib/format'
@@ -22,7 +23,7 @@ export function Stage1Section() {
   const models = config?.prediction_models[line] ?? []
   const [picked, setPicked] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
-  const current = picked ?? models.find(m => m.name === 'phase30')?.name ?? models[0]?.name ?? ''
+  const current = picked ?? models.find(m => m.name === bestModel(config, line))?.name ?? models[0]?.name ?? ''
   const busy = evaluating || stage1.loading
 
   const evs = Object.values(evaluations).filter(e => e.cell_line === line)
@@ -42,7 +43,7 @@ export function Stage1Section() {
   const run = async () => {
     setError(null)
     try {
-      if (stage1.line !== line || stage1.name !== current) await loadModel(current, line)
+      if ((stage1.line !== line || stage1.name !== current) && !await loadModel(current, line)) return
       await evaluate()
     } catch (e) { setError(errMsg(e)) }
   }

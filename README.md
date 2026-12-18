@@ -99,6 +99,8 @@ name-group stress test. The protected final partition remains unscored.
 | [Stage 2 engine](docs/STAGE2_ENGINE.md) | Oracle budgets, evaluation and calibration |
 | [Dashboard API](docs/DASHBOARD_API_CONTRACT.md) | Service calls, events and examples |
 | [Model integration guide](docs/MODEL_INTEGRATION_GUIDE.md) | The frozen Phase 3.0 checkpoint format |
+| [Paired-screen transfer](docs/VCNEXT_PAIRED_SCREEN.md) | The `vcnext` Stage 1 model: the donor screen, the leakage argument, the deviation gain and what it measured |
+| [Stage 1 leaderboard](docs/MODEL_LEADERBOARD.md) | Every model on one development panel, which one is best, and how the app picks it without a hard-coded name |
 | [Phase 3.0 error analysis](docs/PHASE30_ERROR_ANALYSIS.md) | The out-of-fold diagnosis the cycle was designed from |
 | [Phase 3.0 experiments](docs/PHASE30_EXPERIMENTS.md) | What was searched, the budget, the predeclared rule and the leakage policy |
 | [Phase 3.0 ablations](docs/PHASE30_ABLATIONS.md) | Per-component contribution, cost and statistical consistency |

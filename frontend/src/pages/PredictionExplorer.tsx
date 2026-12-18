@@ -8,7 +8,7 @@ import { ModelMeta } from './predict/ModelMeta'
 import { ModelPicker } from './predict/ModelPicker'
 import { ResultsGrid } from './predict/ResultsGrid'
 import { TargetPicker } from './predict/TargetPicker'
-import { DEFAULT_MODEL, TOP_OPTIONS, explain } from './predict/explorerData'
+import { DEFAULT_MODEL, TOP_OPTIONS, bestModel, explain, needsCheckpoint } from './predict/explorerData'
 import './PredictionExplorer.css'
 
 export function PredictionExplorer() {
@@ -31,19 +31,25 @@ export function PredictionExplorer() {
   const checkpointKey = stage1.loaded ? `${stage1.line}:${stage1.name}` : ''
   const run = result?.run ?? null
   const canRun = loadedHere && !stage1.loading && selected !== null && !running
-  const missingCheckpoint = config?.checkpoints[line] === false && modelValue === DEFAULT_MODEL
+  const best = bestModel(config, line)
+  // Only the checkpoint-backed kinds need that file. The archive-only models (including the
+  // ranked default here) do not, so the warning no longer fires for them.
+  const missingCheckpoint = config?.checkpoints[line] === false && needsCheckpoint(config, line, modelValue)
     ? `checkpoints/phase30/${line}/model.pt` : null
   const options = config?.prediction_models[line]?.map(m => m.name) ?? []
 
-  // Auto-load phase30 once per global line change. The guard stops a failed load from retrying in a loop.
+  // Auto-load the best servable model once per global line change. The guard stops a failed
+  // load from retrying in a loop.
   useEffect(() => {
-    if (autoLine.current === line) return
+    // Wait for /api/config: the ranking lives there, and auto-loading before it lands would
+    // pin the fallback name for the rest of the session.
+    if (!config || autoLine.current === line) return
     autoLine.current = line
     if (!loadedHere) {
-      setPick(DEFAULT_MODEL)
-      void loadModel(DEFAULT_MODEL, line)
+      setPick(best)
+      void loadModel(best, line)
     }
-  }, [line, loadedHere, loadModel])
+  }, [best, config, line, loadedHere, loadModel])
 
   // Targets belong to the loaded panel: refetch when the loaded line changes.
   useEffect(() => {

@@ -47,8 +47,16 @@ class Engine:
         self._symbols = data.target_symbol.copy()
         self._keys = data.target_key.copy()
         y = data.delta[ids].copy()
+        # The paired-screen model reads the OTHER cell line. That archive is fixed before
+        # the run and holds no recipient label, so it is built here -- where the archive
+        # already lives -- and handed to the live factory as plain aligned data.
+        prior = None
+        if config.model == "vcnext":
+            from ..vcnext.serve import donor_prior_for
+            prior = donor_prior_for(data, root)
         self._predictor = LivePredictor(config.model, ids, y, data.target_col,
-                                        data.target_symbol, data.control_delta, cfg)
+                                        data.target_symbol, data.control_delta, cfg,
+                                        prior=prior)
         self._model = self._predictor.fit(ids, y)
         self._arms = {}
         for name, seed in [("selected", cfg["acquisition_seed"])] + [

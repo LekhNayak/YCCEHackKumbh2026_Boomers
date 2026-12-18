@@ -18,6 +18,9 @@
     "xgboost": {"kind": "family", "version": "2.7", "parent": "phase27", "family": "xgboost"},
     "mean": {"kind": "mean", "version": "1"},
     "ridge": {"kind": "ridge", "version": "1", "alpha": 10},
-    "ensemble": {"kind": "ensemble", "version": "1", "members": ["mlp", "kernel"], "weights": [0.25, 0.75]}
-  }
+    "ensemble": {"kind": "ensemble", "version": "1", "members": ["mlp", "kernel"], "weights": [0.25, 0.75]},
+    "vcnext": {"kind": "vcnext", "version": "vcnext-1.1", "rank": 32}
+  },
+  "_preferred": "Stage 1 models best first, by development PDS with MAE as the tiebreak (see docs/MODEL_LEADERBOARD.md). The services serve the first entry whose files are present, so nothing in the app hard-codes a model name.",
+  "preferred": ["vcnext", "phase30", "phase27", "phase26", "ensemble", "ridge", "mean"]
 }

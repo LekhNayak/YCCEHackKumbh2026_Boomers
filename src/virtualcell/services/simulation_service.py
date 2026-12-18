@@ -264,9 +264,9 @@ class SimulationService:
             "calibrated_hybrid": "variance reduction weighted by estimated error and disagreement",
             "coverage": "coverage of similar unlabelled rows",
             "diversity": "distance from previously represented rows",
-            "uncertainty": "largest ensemble spread",
+            "uncertainty": "largest model spread",
             "variance_reduction": "variance reduction on other rows",
-            "combined": "ensemble spread with a redundancy penalty",
+            "combined": "model spread with a redundancy penalty",
             "calibrated_combined": "estimated error with a redundancy penalty",
         }
         out = []

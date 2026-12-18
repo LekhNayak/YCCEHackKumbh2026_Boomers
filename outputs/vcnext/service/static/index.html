@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Virtual Cell — Paired-Screen Oracle</title>
+<style>
+  .viz-root{color-scheme:dark;
+    --surface-0:#111;--surface-1:#191919;--surface-2:#212121;--line:#333;
+    --text-primary:#efefef;--text-secondary:#9c9c9c;
+    --series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-4:#d28e05;--series-5:#e24d8b;
+    --band:#4a4a4a;--good:#0aac23;--warn:#d28e05;--bad:#eb6263;}
+  :root[data-theme="light"] .viz-root{color-scheme:light;
+    --surface-0:#f7f7f7;--surface-1:#fff;--surface-2:#f0f0f0;--line:#e0e0e0;
+    --text-primary:#191919;--text-secondary:#666;
+    --series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--series-4:#f2a600;--series-5:#ee7fac;
+    --band:#c9c9c9;--good:#008a17;--warn:#f2a600;--bad:#ec4647;}
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+  .viz-root{background:var(--surface-0);color:var(--text-primary);min-height:100vh;padding:20px}
+  h1{font-size:19px;margin:0 0 2px;letter-spacing:-.01em}
+  h2{font-size:13px;margin:0 0 12px;color:var(--text-secondary);font-weight:600;
+     text-transform:uppercase;letter-spacing:.07em}
+  .sub{color:var(--text-secondary);font-size:12.5px;margin:0 0 18px}
+  .wrap{max-width:1360px;margin:0 auto}
+  .grid{display:grid;gap:14px}
+  .cols{grid-template-columns:320px 1fr}
+  @media(max-width:980px){.cols{grid-template-columns:1fr}}
+  .card{background:var(--surface-1);border:1px solid var(--line);border-radius:10px;padding:16px}
+  label{display:block;font-size:11.5px;color:var(--text-secondary);margin:10px 0 4px;
+        text-transform:uppercase;letter-spacing:.05em}
+  select,input,button{font:inherit;background:var(--surface-2);color:var(--text-primary);
+    border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%}
+  button{cursor:pointer;font-weight:600}
+  button.primary{background:var(--series-1);border-color:var(--series-1);color:#fff}
+  button:disabled{opacity:.5;cursor:default}
+  .row{display:flex;gap:8px}.row>*{flex:1}
+  .pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;
+        border:1px solid var(--line);color:var(--text-secondary);margin:2px 4px 2px 0}
+  .pill.ok{color:var(--good);border-color:var(--good)}
+  .pill.no{color:var(--bad);border-color:var(--bad)}
+  table{border-collapse:collapse;width:100%;font-size:12.5px}
+  th,td{text-align:right;padding:5px 8px;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--text-secondary);font-weight:600;font-size:11px;text-transform:uppercase;
+     letter-spacing:.05em}
+  td.num{font-variant-numeric:tabular-nums}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px}
+  .muted{color:var(--text-secondary)}
+  .note{font-size:11.5px;color:var(--text-secondary);margin-top:10px;line-height:1.5}
+  .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+  .chip{background:var(--surface-2);border:1px solid var(--line);border-radius:5px;
+        padding:2px 7px;font-size:11.5px;font-family:ui-monospace,monospace}
+  .chip.m{border-color:var(--good);color:var(--good)}
+  .bar{height:7px;background:var(--surface-2);border-radius:4px;overflow:hidden;margin-top:3px}
+  .bar>i{display:block;height:100%;border-radius:4px}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+  .tog{width:auto;padding:5px 11px;font-size:12px}
+  svg{display:block;width:100%;height:auto;overflow:visible}
+  .ax{stroke:var(--line);stroke-width:1}
+  .gl{stroke:var(--line);stroke-width:1;opacity:.5;stroke-dasharray:2 4}
+  .tick{fill:var(--text-secondary);font-size:10.5px}
+  .alab{fill:var(--text-secondary);font-size:11px}
+  .dlab{font-size:11px;font-weight:600}
+  .status{font-size:12px;padding:7px 10px;border-radius:6px;background:var(--surface-2);
+          margin-top:10px}
+  details{margin-top:12px}summary{cursor:pointer;font-size:12px;color:var(--text-secondary)}
+</style>
+</head>
+<body class="viz-root">
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Virtual Cell — Paired-Screen Oracle</h1>
+      <p class="sub">Stage&nbsp;1 prediction and the 10-round Stage&nbsp;2 acquisition loop,
+        run live against a blind split minted on demand. The paired screen in the other
+        cell line is the prior for both.</p>
+    </div>
+    <button class="tog" id="theme">Light</button>
+  </div>
+
+  <div class="grid cols">
+    <div class="grid" style="align-content:start">
+      <div class="card">
+        <h2>1 · Mint a blind oracle</h2>
+        <label for="line">Cell line</label>
+        <select id="line"></select>
+        <label for="seed">Split seed — change it to swap the oracle live</label>
+        <input id="seed" type="number" value="20261218">
+        <label for="ninit">Initial labelled rows</label>
+        <input id="ninit" type="number" value="300">
+        <div style="margin-top:12px"><button class="primary" id="mint">Mint oracle</button></div>
+        <div id="orc"></div>
+      </div>
+
+      <div class="card">
+        <h2>2 · Run the loop</h2>
+        <label for="pols">Policies (ctrl-click for several)</label>
+        <select id="pols" multiple size="8"></select>
+        <div class="row">
+          <div><label for="rounds">Rounds</label><input id="rounds" type="number" value="10"></div>
+          <div><label for="batch">Batch</label><input id="batch" type="number" value="20"></div>
+          <div><label for="seeds">Rand seeds</label><input id="seeds" type="number" value="3"></div>
+        </div>
+        <div style="margin-top:12px"><button class="primary" id="run" disabled>Run 10 rounds</button></div>
+        <div id="status"></div>
+      </div>
+    </div>
+
+    <div class="grid" style="align-content:start">
+      <div class="card">
+        <h2>3 · Learning curve vs Random and Linear</h2>
+        <div id="chart"></div>
+        <div id="auc"></div>
+        <p class="note" id="chartnote"></p>
+        <details><summary>Table view of the curve</summary><div id="curvetable"></div></details>
+      </div>
+
+      <div class="card">
+        <h2>4 · Why these 20 genes</h2>
+        <div id="batchsel"></div>
+        <div id="why"></div>
+      </div>
+
+      <div class="card">
+        <h2>5 · Triage — predicted shifts and reliability</h2>
+        <div id="triage"></div>
+      </div>
+
+      <div class="card">
+        <h2>6 · Offline benchmark — Δ ALC-AUC vs Uniform Random</h2>
+        <p class="note">Pre-computed, <strong>not</strong> a live curve: 3 starting subsets ×
+        5 Uniform-Random seeds × 10 rounds × 20, scored on <code>dev</code>. Shown so this
+        page says something before a live run finishes. A margin counts only if it clears
+        the random seed spread at its own starting subset.</p>
+        <div id="bench"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>

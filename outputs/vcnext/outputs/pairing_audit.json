@@ -1,0 +1,32 @@
+{
+  "K562": {
+    "n_targets": 2057,
+    "n_genes": 8563,
+    "shared_panel_genes": 7226,
+    "shared_panel_frac": 0.8439,
+    "targets_also_in_other": 2055,
+    "targets_also_in_other_frac": 0.999,
+    "targets_on_shared_panel_frac": 0.8746,
+    "fingerprint": "79766954:620e1b0352f02d0f"
+  },
+  "RPE1": {
+    "n_targets": 2393,
+    "n_genes": 8747,
+    "shared_panel_genes": 7226,
+    "shared_panel_frac": 0.8261,
+    "targets_also_in_other": 2055,
+    "targets_also_in_other_frac": 0.8588,
+    "targets_on_shared_panel_frac": 0.8667,
+    "fingerprint": "95350546:bcc5936126bc9a9b"
+  },
+  "pairing": {
+    "n_paired_targets": 2055,
+    "n_shared_panel": 7226,
+    "mean_cosine_same_gene": 0.1799,
+    "median_cosine_same_gene": 0.1333,
+    "mean_cosine_permuted": 0.0524,
+    "frac_both_above_floor": 0.4141,
+    "mean_cosine_same_gene_strong": 0.2913,
+    "mean_cosine_permuted_strong": 0.0832
+  }
+}

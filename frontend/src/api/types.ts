@@ -14,6 +14,8 @@ export interface AppConfig {
   fixed: { initial: number; batch: number; rounds: number }
   defaults: SimConfig & Record<string, unknown>
   prediction_models: Record<string, ModelEntry[]>
+  /** Per line, the best Stage 1 model whose files are present. Ranked server-side. */
+  recommended_model: Record<string, string>
   data_files: Record<string, boolean>
   checkpoints: Record<string, boolean>
   seed_max: number
@@ -36,6 +38,10 @@ export interface ModelMetadata {
   n_features: number; n_train: number; uncertainty: string
   path?: string; digest?: string
   weights?: Record<string, number>; correction?: string
+  // Paired-screen transfer models carry a donor screen and an amplitude gain, and their
+  // members are an additive decomposition rather than a mixture.
+  donor?: string; targets_with_donor?: number; shared_panel_genes?: number
+  deviation_gain?: number; members_are?: string
 }
 export interface PredictionState { loaded: boolean; line?: CellLine; name?: string; metadata?: ModelMetadata; busy?: Busy | null }
 export interface DevTarget { index: number; key: string; symbol: string }

@@ -3,6 +3,7 @@ import { ArrowRight, FlaskConical, Target, TrendingDown } from 'lucide-react'
 import { Card, Notice } from '../../components/ui'
 import { fmt, fmtSigned, modelLabel } from '../../lib/format'
 import { useApp } from '../../state/app'
+import { bestModel } from '../predict/explorerData'
 import { useSim } from '../../state/sim'
 
 const inr = (v: number) => `₹${Math.round(v).toLocaleString('en-IN')}`
@@ -10,7 +11,7 @@ const PRESETS = [{ label: 'Conservative', pct: 5 }, { label: 'Target', pct: 15 }
 
 /** The business case. Savings are a scenario the user controls, never presented as a measurement. */
 export function ImpactCase() {
-  const { line, evaluations, stage1 } = useApp()
+  const { config, line, evaluations, stage1 } = useApp()
   const { state } = useSim()
   const fixed = state?.fixed ?? { initial: 300, batch: 20, rounds: 10 }
   const planned = fixed.initial + fixed.batch * fixed.rounds        // labelled targets per screen in this protocol
@@ -24,7 +25,8 @@ export function ImpactCase() {
     return { avoided, perScreen: avoided * cost, yearly: avoided * cost * screens }
   }, [planned, pct, cost, screens])
 
-  const ev = evaluations[`${line}:${stage1.name ?? 'phase30'}`] ?? Object.values(evaluations).find(e => e.cell_line === line)
+  const ev = evaluations[`${line}:${stage1.name ?? bestModel(config, line)}`]
+    ?? Object.values(evaluations).find(e => e.cell_line === line)
   const cmp = state?.comparison
   const gain = cmp?.pds_gain_auc_absolute
   const sd = cmp?.random_auc_sd

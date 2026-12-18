@@ -1,0 +1,30 @@
+{
+  "K562": {
+    "n_targets": 2057,
+    "unmeasurable_frac": 0.5348,
+    "control_floor_l2": 12.9856,
+    "targets_with_donor_frac": 0.999,
+    "spearman_donor_strength_vs_recipient_effect": 0.6315,
+    "pointbiserial_donor_strength_vs_measurable": 0.5629,
+    "measurable_rate_random": 0.4652,
+    "measurable_rate_top200_by_donor_strength": 0.87,
+    "measurable_rate_top400_by_donor_strength": 0.8725,
+    "measurable_rate_top800_by_donor_strength": 0.7875,
+    "measurable_rate_bottom200_by_donor_strength": 0.095,
+    "auc_donor_strength_predicts_measurable": 0.8258
+  },
+  "RPE1": {
+    "n_targets": 2393,
+    "unmeasurable_frac": 0.3443,
+    "control_floor_l2": 15.5109,
+    "targets_with_donor_frac": 0.8588,
+    "spearman_donor_strength_vs_recipient_effect": 0.6338,
+    "pointbiserial_donor_strength_vs_measurable": 0.4939,
+    "measurable_rate_random": 0.6652,
+    "measurable_rate_top200_by_donor_strength": 0.975,
+    "measurable_rate_top400_by_donor_strength": 0.9675,
+    "measurable_rate_top800_by_donor_strength": 0.9137,
+    "measurable_rate_bottom200_by_donor_strength": 0.285,
+    "auc_donor_strength_predicts_measurable": 0.8021
+  }
+}

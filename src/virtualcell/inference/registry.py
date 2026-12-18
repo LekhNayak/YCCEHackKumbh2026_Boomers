@@ -91,6 +91,11 @@ class ModelRegistry:
                 meta["alpha"] = float(spec.get("alpha", 10))
                 fit = RidgeLinearBaseline(meta["alpha"]).fit(g.x[ids], g.y)
                 model = PredictorAdapter(meta, splits, lambda q: fit.predict(g.x[q]))
+            elif kind == "vcnext":
+                from ..vcnext.serve import build_vcnext_model
+                model = build_vcnext_model(data, self.root, splits=splits, meta=meta,
+                                           rank=int(spec.get("rank", 32)),
+                                           gain=spec.get("gain"))
             elif kind == "ensemble":
                 mix = weights if key == name and weights is not None else _mixture(spec)
                 if not isinstance(mix, dict) or not mix:

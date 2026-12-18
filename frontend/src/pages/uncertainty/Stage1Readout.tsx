@@ -5,7 +5,7 @@ import { Strip } from './Strip'
 
 export const SIGNALS: { key: string; label: string }[] = [
   { key: 'bootstrap_sd', label: 'Bootstrap SD' },
-  { key: 'mlp_sd', label: 'MLP SD' },
+  { key: 'mlp_sd', label: 'Model spread' },
   { key: 'mc_dropout_sd', label: 'MC-dropout SD' },
   { key: 'family_gap', label: 'Family disagreement' },
   { key: 'distance', label: 'Distance to training rows' },

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { ApiError } from '../../api/client'
-import type { PredictionRun, Shift } from '../../api/types'
-import { chartRows, ensembleRows, explain } from './explorerData'
+import type { AppConfig, PredictionRun, Shift } from '../../api/types'
+import { bestModel, chartRows, ensembleRows, explain, memberKeys, membersAreMixture, needsCheckpoint } from './explorerData'
 
 function shift(i: number, delta: number, is_self = false): Shift {
   return { feature_index: i, gene_id: `G${i}`, symbol: `G${i}`, delta, is_self }
@@ -54,5 +54,58 @@ describe('explain', () => {
   it('passes other errors through their message', () => {
     expect(explain(new Error('boom'))).toBe('boom')
     expect(explain(new ApiError(500, 'error', 'server broke'))).toBe('server broke')
+  })
+})
+
+// Only the fields the helpers read; the rest of AppConfig is irrelevant here.
+const config = {
+  prediction_models: {
+    K562: [{ name: 'phase30', kind: 'phase30' }, { name: 'mean', kind: 'mean' }, { name: 'vcnext', kind: 'vcnext' }],
+  },
+  recommended_model: { K562: 'vcnext' },
+} as unknown as AppConfig
+
+describe('bestModel', () => {
+  it('uses the ranking the server computed', () => {
+    expect(bestModel(config, 'K562')).toBe('vcnext')
+  })
+
+  it('falls back to the first registered model for a line the server did not rank', () => {
+    const partial = { ...config, recommended_model: {} } as unknown as AppConfig
+    expect(bestModel(partial, 'K562')).toBe('phase30')
+  })
+
+  it('falls back to the default before /api/config has arrived', () => {
+    expect(bestModel(null, 'K562')).toBe('phase30')
+  })
+})
+
+describe('needsCheckpoint', () => {
+  it('is true for a checkpoint-backed kind and false for the archive-only kinds', () => {
+    expect(needsCheckpoint(config, 'K562', 'phase30')).toBe(true)
+    expect(needsCheckpoint(config, 'K562', 'mean')).toBe(false)
+    expect(needsCheckpoint(config, 'K562', 'vcnext')).toBe(false)
+  })
+
+  it('is false for a model the config does not list, so no warning is invented', () => {
+    expect(needsCheckpoint(config, 'K562', 'nope')).toBe(false)
+  })
+})
+
+describe('members', () => {
+  it('keeps the ensemble pair first and takes at most two members', () => {
+    const r = { members: { context_kernel: {}, mlp: {}, kernel: {} } } as unknown as PredictionRun
+    expect(memberKeys(r)).toEqual(['mlp', 'kernel'])
+  })
+
+  it('takes whatever two members a non-ensemble model returned', () => {
+    const r = { members: { transfer_anchor: {}, context_kernel: {} } } as unknown as PredictionRun
+    expect(memberKeys(r)).toEqual(['transfer_anchor', 'context_kernel'])
+  })
+
+  it('treats members as a mixture unless the metadata says otherwise', () => {
+    expect(membersAreMixture({ metadata: {} } as unknown as PredictionRun)).toBe(true)
+    const additive = { metadata: { members_are: 'additive decomposition, not a mixture' } } as unknown as PredictionRun
+    expect(membersAreMixture(additive)).toBe(false)
   })
 })

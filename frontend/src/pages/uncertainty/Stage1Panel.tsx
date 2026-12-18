@@ -4,11 +4,10 @@ import type { DevTarget, Stage1Uncertainty } from '../../api/types'
 import { Card, Empty, Loading, Notice, Select } from '../../components/ui'
 import { ProgressLoader } from '../../components/ProgressLoader'
 import { useApp } from '../../state/app'
+import { bestModel, uncertaintyModels } from '../predict/explorerData'
 import { errMsg, modelLabel } from '../../lib/format'
 import { Stage1Readout } from './Stage1Readout'
 import { TargetPicker } from './TargetPicker'
-
-const MODELS = ['phase30', 'phase26', 'phase27', 'ensemble']
 
 type Unc =
   | { status: 'idle' }
@@ -26,11 +25,11 @@ export function Stage1Panel() {
   // Auto-load the frozen model once per line; a failure is shown, not retried in a loop.
   useEffect(() => {
     const wanted = stage1.loaded && stage1.line === line
-    if (!wanted && !stage1.loading && autoTried.current !== line) {
+    if (config && !wanted && !stage1.loading && autoTried.current !== line) {
       autoTried.current = line
-      void loadModel('phase30', line)
+      void loadModel(bestModel(config, line), line)
     }
-  }, [line, stage1.loaded, stage1.line, stage1.loading, loadModel])
+  }, [config, line, stage1.loaded, stage1.line, stage1.loading, loadModel])
 
   const [targets, setTargets] = useState<{ line: string; items: DevTarget[] } | null>(null)
   const [targetErr, setTargetErr] = useState<string | null>(null)
@@ -70,8 +69,10 @@ export function Stage1Panel() {
     return () => { alive = false; window.clearTimeout(timer) }
   }, [ready, selIndex, stage1.name, retry])
 
-  const base = config?.prediction_models[line]?.map(m => m.name).filter(n => MODELS.includes(n)) ?? []
-  const names = base.length ? base : ['phase30']
+  // Every registered model that exposes a sigma, asked of its kind -- not a name list that
+  // a new model has to be added to by hand.
+  const base = uncertaintyModels(config, line)
+  const names = base.length ? base : [bestModel(config, line)]
   const opts = loadedName && !names.includes(loadedName) ? [...names, loadedName] : names
 
   let body: ReactNode
@@ -99,12 +100,12 @@ export function Stage1Panel() {
     <Card
       title="One prediction, one target"
       tour="unc-stage1"
-      aside={<span className="chip">Stage 1 · frozen Phase 3.0</span>}
+      aside={<span className="chip">Stage 1 · {modelLabel(loadedName ?? bestModel(config, line))}</span>}
     >
       <div className="unc-controls">
         <Select
           label="Model"
-          value={loadedName ?? 'phase30'}
+          value={loadedName ?? bestModel(config, line)}
           disabled={stage1.loading}
           onChange={e => void loadModel(e.target.value, line)}
         >

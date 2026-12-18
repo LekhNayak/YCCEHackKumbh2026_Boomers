@@ -12,8 +12,8 @@ const recorded = (v: number | null | undefined) => (isNum(v) ? fmt(v, 3) : 'not 
 type SignalKey = 'estimated_mae' | 'mlp_sd' | 'family_gap' | 'marginal_gain' | 'priority_weight'
 const SIGNALS: { key: SignalKey; name: string; meaning: string }[] = [
   { key: 'estimated_mae', name: 'Estimated absolute error', meaning: 'Calibrated estimate of the mean absolute error.' },
-  { key: 'mlp_sd', name: 'Model spread', meaning: 'Spread of the residual MLP members (MLP spread).' },
-  { key: 'family_gap', name: 'Model family gap', meaning: '|MLP − kernel| disagreement between the two model families.' },
+  { key: 'mlp_sd', name: 'Model spread', meaning: 'How uncertain the model is about this row on its own terms: spread of the residual MLP members for Phase 3.0, GP posterior variance for the paired-screen model.' },
+  { key: 'family_gap', name: 'Model family gap', meaning: 'Disagreement between the model\u2019s two halves: |MLP \u2212 kernel| for Phase 3.0, |transfer anchor \u2212 context kernel| for the paired-screen model.' },
   { key: 'marginal_gain', name: 'Marginal gain', meaning: 'Variance reduction gain recorded for this pick.' },
   { key: 'priority_weight', name: 'Priority weight', meaning: 'Weight used by the greedy rule.' },
 ]

@@ -1,0 +1,765 @@
+{
+  "gain_baseline": {
+    "K562": 1.4,
+    "RPE1": 1.3
+  },
+  "lambdas": [
+    null,
+    100.0,
+    30.0,
+    10.0,
+    3.0,
+    1.0,
+    0.3
+  ],
+  "clip": [
+    0.25,
+    4.0
+  ],
+  "arms": [
+    "gene",
+    "gene_target",
+    "target"
+  ],
+  "selection_seed": 20261218,
+  "lines": {
+    "K562": {
+      "gates": {
+        "val_mae": 0.1171309897818868,
+        "val_dir": 0.7626635462890112,
+        "dev_pds": 0.5,
+        "dev_mae": 0.11259967202739528,
+        "dev_dir": 0.76034128246537
+      },
+      "rows": [
+        {
+          "arm": "gene",
+          "lam": null,
+          "is_shipped_degenerate": true,
+          "val_pds_l1": 0.6894464758542428,
+          "val_mae": 0.11236940646850743,
+          "val_direction": 0.7900758599038059,
+          "val_passes": true,
+          "dev": {
+            "pds_l1": 0.6978102803345522,
+            "pds_cosine": 0.7953494725339386,
+            "mae": 0.1086336359940696,
+            "direction_at_de_proxy": 0.8184927066746778,
+            "des_overlap_proxy": 0.20299411474227072,
+            "des_offtarget_proxy": 0.14237393184217215,
+            "delta_pearson_degs_proxy": 0.6206962108496705,
+            "dispersion_ratio": 2.3678245544433594,
+            "mean_pred_calls": 216.63106796116506
+          },
+          "dev_all_three": true
+        },
+        {
+          "arm": "gene",
+          "lam": 100.0,
+          "is_shipped_degenerate": false,
+          "val_pds_l1": 0.6889106039591477,
+          "val_mae": 0.11227932197340142,
+          "val_direction": 0.7902436214568644,
+          "val_passes": true,
+          "dev": {
+            "pds_l1": 0.697274408439457,
+            "pds_cosine": 0.7947715714706006,
+            "mae": 0.10854677203348875,
+            "direction_at_de_proxy": 0.8187671122288671,
+            "des_overlap_proxy": 0.201295266167075,
+            "des_offtarget_proxy": 0.14026381779648167,
+            "delta_pearson_degs_proxy": 0.6210025551171574,
+            "dispersion_ratio": 2.3581814765930176,
+            "mean_pred_calls": 214.76051779935275
+          },
+          "dev_all_three": true
+        },
+        {
+          "arm": "gene",
+          "lam": 30.0,
+          "is_shipped_degenerate": false,
+          "val_pds_l1": 0.6881961080990207,
+          "val_mae": 0.1120791098903586,
+          "val_direction": 0.7908078686775851,
+          "val_passes": true,
+          "dev": {
+            "pds_l1": 0.6960870844365991,
+            "pds_cosine": 0.7934056235027109,
+            "mae": 0.10835346331540174,
+            "direction_at_de_proxy": 0.8190669570343074,
+            "des_overlap_proxy": 0.2001874340097525,
+            "des_offtarget_proxy": 0.1390695959915981,
+            "delta_pearson_degs_proxy": 0.621694275394548,
+            "dispersion_ratio": 2.336456060409546,
+            "mean_pred_calls": 210.62783171521036
+          },
+          "dev_all_three": true
+        },
+        {
+          "arm": "gene",
+          "lam": 10.0,
+          "is_shipped_degenerate": false,
+          "val_pds_l1": 0.6860210986424579,
+          "val_mae": 0.11157569797455545,
+          "val_direction": 0.7942190609527694,
+          "val_passes": true,
+          "dev": {
+            "pds_l1": 0.6929454041104526,
+            "pds_cosine": 0.7889400243769176,
+            "mae": 0.10786578487627656,
+            "direction_at_de_proxy": 0.8207349526201038,
+            "des_overlap_proxy": 0.1980491683680821,
+            "des_offtarget_proxy": 0.13534913564879986,
+            "delta_pearson_degs_proxy": 0.6235064356559463,
+            "dispersion_ratio": 2.279796838760376,
+            "mean_pred_calls": 200.19417475728156
+          },
+          "dev_all_three": true
+        },
+        {
+          "arm": "gene",
+          "lam": 3.0,
+          "is_shipped_degenerate": false,
+          "val_pds_l1": 0.6794645483965872,
+          "val_mae": 0.11037349306043301,
+          "val_direction": 0.8004682600862486,
+          "val_passes": true,
+          "dev": {
+            "pds_l1": 0.6835098558399528,
+            "pds_cosine": 0.7761631572311184,
+            "mae": 0.10669229421643153,
+            "direction_at_de_proxy": 0.8255450099680166,
+            "des_overlap_proxy": 0.18945624581085302,
+            "des_offtarget_proxy": 0.12431727655188192,
+            "delta_pearson_degs_proxy": 0.6283496903988173,
+            "dispersion_ratio": 2.1286890506744385,
+            "mean_pred_calls": 173.57928802588998
+          },
+          "dev_all_three": true
+        },
+        {
+          "arm": "gene",
+          "lam": 1.0,
+          "is_shipped_degenerate": false,
+          "val_pds_l1": 0.6682532677678309,
+          "val_mae": 0.1089955312864365,
+          "val_direction": 0.8121749538519484,
+          "val_passes": true,
+          "dev": {
+            "pds_l1": 0.6671184802252763,
+            "pds_cosine": 0.7499474635396965,
+            "mae": 0.10531483459616275,
+            "direction_at_de_proxy": 0.8334561795382603,
+            "des_overlap_proxy": 0.17428194483152132,
+            "des_offtarget_proxy": 0.10995971434899006,
+            "delta_pearson_degs_proxy": 0.6353115312221256,
+            "dispersion_ratio": 1.8997663259506226,
+            "mean_pred_calls": 136.67313915857605
+          },
+          "dev_all_three": true
+        },
+        {
+          "arm": "gene",
+          "lam": 0.3,
+          "is_shipped_degenerate": false,
+          "val_pds_l1": 0.6541945109906275,
+          "val_mae": 0.10823898989895084,
+          "val_direction": 0.8244118695494792,
+          "val_passes": true,
+          "dev": {
+            "pds_l1": 0.6488462993317362,
+            "pds_cosine": 0.719518345731938,
+            "mae": 0.1045065628147718,
+            "direction_at_de_proxy": 0.8433315295447388,
+            "des_overlap_proxy": 0.15793193699120134,
+            "des_offtarget_proxy": 0.09121021880303683,
+            "delta_pearson_degs_proxy": 0.6406044548583755,
+            "dispersion_ratio": 1.6673098802566528,
+            "mean_pred_calls": 102.81553398058253
+          },
+          "dev_all_three": true
+        },
+        {
+          "arm": "gene_target",
+          "lam": null,
+          "is_shipped_degenerate": false,
+          "val_pds_l1": 0.6487097045349473,
+          "val_mae": 0.1073352447281918,
+          "val_direction": 0.8402004713760369,
+          "val_passes": true,
+          "dev": {
+            "pds_l1": 0.6368154499222461,
+            "pds_cosine": 0.6693039969738999,
+            "mae": 0.10364443345888481,
+            "direction_at_de_proxy": 0.8548464576130912,
+            "des_overlap_proxy": 0.15173555195655336,
+            "des_offtarget_proxy": 0.07651524843477901,
+            "delta_pearson_degs_proxy": 0.6604652594703463,
+            "dispersion_ratio": 1.262805461883545,
+            "mean_pred_calls": 114.89320388349515
+          },
+          "dev_all_three": true
+        },
+        {
+          "arm": "gene_target",
+          "lam": 100.0,
+          "is_shipped_degenerate": false,
+          "val_pds_l1": 0.6483419493128232,
+          "val_mae": 0.1073192359324285,
+          "val_direction": 0.8404269835182653,
+          "val_passes": true,
+          "dev": {
+            "pds_l1": 0.6363951582398185,
+            "pds_cosine": 0.669030807380322,
+            "mae": 0.10363413349555639,
+            "direction_at_de_proxy": 0.854842912572499,
+            "des_overlap_proxy": 0.15134336635877987,
+            "des_offtarget_proxy": 0.0761220786774548,
+            "delta_pearson_degs_proxy": 0.6605630675902328,
+            "dispersion_ratio": 1.2583409547805786,
+            "mean_pred_calls": 113.86407766990291
+          },
+          "dev_all_three": true
+        },
+        {
+          "arm": "gene_target",
+          "lam": 30.0,
+          "is_shipped_degenerate": false,
+          "val_pds_l1": 0.6476694826209389,
+          "val_mae": 0.10728491127220259,
+          "val_direction": 0.841085544561994,
+          "val_passes": true,
+          "dev": {
+            "pds_l1": 0.6355230529987811,
+            "pds_cosine": 0.6680326146345564,
+            "mae": 0.10361241759490714,
+            "direction_at_de_proxy": 0.8550268764000323,
+            "des_overlap_proxy": 0.15052770214302452,
+            "des_offtarget_proxy": 0.07530283367978306,
+            "delta_pearson_degs_proxy": 0.6607760418488254,
+            "dispersion_ratio": 1.2482739686965942,
+            "mean_pred_calls": 111.66990291262135
+          },
+          "dev_all_three": true
+        },
+        {
+          "arm": "gene_target",
+          "lam": 10.0,
+          "is_shipped_degenerate": false,
+          "val_pds_l1": 0.6455154877484974,
+          "val_mae": 0.10720685589656849,
+          "val_direction": 0.8418291331555868,
+          "val_passes": true,
+          "dev": {
+            "pds_l1": 0.6330958685327617,
+            "pds_cosine": 0.6655423864161728,
+            "mae": 0.10356527978171334,
+            "direction_at_de_proxy": 0.8547378413938918,
+            "des_overlap_proxy": 0.15151746766285493,
+            "des_offtarget_proxy": 0.07304835479279288,
+            "delta_pearson_degs_proxy": 0.6612804299520969,
+            "dispersion_ratio": 1.2219574451446533,
+            "mean_pred_calls": 105.77669902912622
+          },
+          "dev_all_three": true
+        },
+        {
+          "arm": "gene_target",
+          "lam": 3.0,
+          "is_shipped_degenerate": false,
+          "val_pds_l1": 0.6396419114865717,
+          "val_mae": 0.10708291590291595,
+          "val_direction": 0.8432673740988862,
+          "val_passes": true,
+          "dev": {
+            "pds_l1": 0.6247740932206952,
+            "pds_cosine": 0.6595742445257008,
+            "mae": 0.10350961690013527,
+            "direction_at_de_proxy": 0.8564075523340952,
+            "des_overlap_proxy": 0.14498099100991022,
+            "des_offtarget_proxy": 0.06518315572896365,
+            "delta_pearson_degs_proxy": 0.6622032131962877,
+            "dispersion_ratio": 1.1513280868530273,
+            "mean_pred_calls": 91.2200647249191
+          },
+          "dev_all_three": true
+        },
+        {
+          "arm": "gene_target",
+          "lam": 1.0,
+          "is_shipped_degenerate": false,
+          "val_pds_l1": 0.6283991089816332,
+          "val_mae": 0.10715562864194532,
+          "val_direction": 0.8458149432614804,
+          "val_passes": true,
+          "dev": {
+            "pds_l1": 0.6129113604841759,
+            "pds_cosine": 0.6501912327155045,
+            "mae": 0.10363745885338578,
+            "direction_at_de_proxy": 0.8580777482408838,
+            "des_overlap_proxy": 0.13376373213091655,
+            "des_offtarget_proxy": 0.05371363487764931,
+            "delta_pearson_degs_proxy": 0.6620102057882901,
+            "dispersion_ratio": 1.0430673360824585,
+            "mean_pred_calls": 71.11003236245955
+          },
+          "dev_all_three": true
+        },
+        {
+          "arm": "gene_target",
+          "lam": 0.3,
+          "is_shipped_degenerate": false,
+          "val_pds_l1": 0.6138885386458203,
+          "val_mae": 0.10760208550090315,
+          "val_direction": 0.8478437450449804,
+          "val_passes": true,
+          "dev": {
+            "pds_l1": 0.599892825620981,
+            "pds_cosine": 0.6405875677720337,
+            "mae": 0.10406825846637645,
+            "direction_at_de_proxy": 0.8581320410943374,
+            "des_overlap_proxy": 0.12270113404557516,
+            "des_offtarget_proxy": 0.04324182718592271,
+            "delta_pearson_degs_proxy": 0.6586769320945768,
+            "dispersion_ratio": 0.9315301179885864,
+            "mean_pred_calls": 53.566343042071196
+          },
+          "dev_all_three": true
+        },
+        {
+          "arm": "target",
+          "lam": null,
+          "is_shipped_degenerate": false,
+          "val_pds_l1": 0.6487097045349473,
+          "val_mae": 0.1073352447281918,
+          "val_direction": 0.8402004713760369,
+          "val_passes": true,
+          "dev": {
+            "pds_l1": 0.6368154499222461,
+            "pds_cosine": 0.6693039969738999,
+            "mae": 0.10364443345887529,
+            "direction_at_de_proxy": 0.8548464576130912,
+            "des_overlap_proxy": 0.15173555195655336,
+            "des_offtarget_proxy": 0.07651524843477901,
+            "delta_pearson_degs_proxy": 0.6604652594705429,
+            "dispersion_ratio": 1.262805461883545,
+            "mean_pred_calls": 114.89320388349515
+          },
+          "dev_all_three": true
+        }
+      ],
+      "shipped_degenerate": {
+        "arm": "gene",
+        "lam": null,
+        "is_shipped_degenerate": true,
+        "val_pds_l1": 0.6894464758542428,
+        "val_mae": 0.11236940646850743,
+        "val_direction": 0.7900758599038059,
+        "val_passes": true,
+        "dev": {
+          "pds_l1": 0.6978102803345522,
+          "pds_cosine": 0.7953494725339386,
+          "mae": 0.1086336359940696,
+          "direction_at_de_proxy": 0.8184927066746778,
+          "des_overlap_proxy": 0.20299411474227072,
+          "des_offtarget_proxy": 0.14237393184217215,
+          "delta_pearson_degs_proxy": 0.6206962108496705,
+          "dispersion_ratio": 2.3678245544433594,
+          "mean_pred_calls": 216.63106796116506
+        },
+        "dev_all_three": true
+      },
+      "best_gated": {
+        "arm": "gene",
+        "lam": null,
+        "is_shipped_degenerate": true,
+        "val_pds_l1": 0.6894464758542428,
+        "val_mae": 0.11236940646850743,
+        "val_direction": 0.7900758599038059,
+        "val_passes": true,
+        "dev": {
+          "pds_l1": 0.6978102803345522,
+          "pds_cosine": 0.7953494725339386,
+          "mae": 0.1086336359940696,
+          "direction_at_de_proxy": 0.8184927066746778,
+          "des_overlap_proxy": 0.20299411474227072,
+          "des_offtarget_proxy": 0.14237393184217215,
+          "delta_pearson_degs_proxy": 0.6206962108496705,
+          "dispersion_ratio": 2.3678245544433594,
+          "mean_pred_calls": 216.63106796116506
+        },
+        "dev_all_three": true
+      },
+      "head_beats_degenerate_on_val": false
+    },
+    "RPE1": {
+      "gates": {
+        "val_mae": 0.16016161487670014,
+        "val_dir": 0.7913543476520204,
+        "dev_pds": 0.5,
+        "dev_mae": 0.1612332954373185,
+        "dev_dir": 0.7957122853491367
+      },
+      "rows": [
+        {
+          "arm": "gene",
+          "lam": null,
+          "is_shipped_degenerate": true,
+          "val_pds_l1": 0.682373445791382,
+          "val_mae": 0.15088516827209433,
+          "val_direction": 0.795832624240697,
+          "val_passes": true,
+          "dev": {
+            "pds_l1": 0.6782185151180343,
+            "pds_cosine": 0.6893916994755761,
+            "mae": 0.15297452004938636,
+            "direction_at_de_proxy": 0.7997255720523411,
+            "des_overlap_proxy": 0.17934985338612724,
+            "des_offtarget_proxy": 0.16475778942986624,
+            "delta_pearson_degs_proxy": 0.6398585905247145,
+            "dispersion_ratio": 1.1795263290405273,
+            "mean_pred_calls": 488.4233983286908
+          },
+          "dev_all_three": true
+        },
+        {
+          "arm": "gene",
+          "lam": 100.0,
+          "is_shipped_degenerate": false,
+          "val_pds_l1": 0.6821322419507944,
+          "val_mae": 0.15080447196733696,
+          "val_direction": 0.796007019469339,
+          "val_passes": true,
+          "dev": {
+            "pds_l1": 0.6779539689702931,
+            "pds_cosine": 0.6887458956443254,
+            "mae": 0.15288428092466788,
+            "direction_at_de_proxy": 0.8000740175483951,
+            "des_overlap_proxy": 0.17901754611116896,
+            "des_offtarget_proxy": 0.16443587681654143,
+            "delta_pearson_degs_proxy": 0.6402789819900045,
+            "dispersion_ratio": 1.1763898134231567,
+            "mean_pred_calls": 486.18105849582173
+          },
+          "dev_all_three": true
+        },
+        {
+          "arm": "gene",
+          "lam": 30.0,
+          "is_shipped_degenerate": false,
+          "val_pds_l1": 0.6813775073528267,
+          "val_mae": 0.15062487531977578,
+          "val_direction": 0.7963379814830673,
+          "val_passes": true,
+          "dev": {
+            "pds_l1": 0.6772770420628375,
+            "pds_cosine": 0.6876954918224116,
+            "mae": 0.1526831179114871,
+            "direction_at_de_proxy": 0.800312645294137,
+            "des_overlap_proxy": 0.1786844784003391,
+            "des_offtarget_proxy": 0.16379323166005982,
+            "delta_pearson_degs_proxy": 0.6412241692367178,
+            "dispersion_ratio": 1.1693284511566162,
+            "mean_pred_calls": 480.84122562674094
+          },
+          "dev_all_three": true
+        },
+        {
+          "arm": "gene",
+          "lam": 10.0,
+          "is_shipped_degenerate": false,
+          "val_pds_l1": 0.679486780473382,
+          "val_mae": 0.1501714609529224,
+          "val_direction": 0.7983172941069218,
+          "val_passes": true,
+          "dev": {
+            "pds_l1": 0.6755886151787243,
+            "pds_cosine": 0.6840151880611879,
+            "mae": 0.15217331130973508,
+            "direction_at_de_proxy": 0.8012147783036343,
+            "des_overlap_proxy": 0.1765843281407658,
+            "des_offtarget_proxy": 0.16167981678942392,
+            "delta_pearson_degs_proxy": 0.6436729074606162,
+            "dispersion_ratio": 1.1509453058242798,
+            "mean_pred_calls": 467.2367688022284
+          },
+          "dev_all_three": true
+        },
+        {
+          "arm": "gene",
+          "lam": 3.0,
+          "is_shipped_degenerate": false,
+          "val_pds_l1": 0.6735111498420503,
+          "val_mae": 0.14907553373554416,
+          "val_direction": 0.8024113030129836,
+          "val_passes": true,
+          "dev": {
+            "pds_l1": 0.6705544576025895,
+            "pds_cosine": 0.6751139882666003,
+            "mae": 0.15092438337501282,
+            "direction_at_de_proxy": 0.8045882813382057,
+            "des_overlap_proxy": 0.17177283416187455,
+            "des_offtarget_proxy": 0.1554463593279316,
+            "delta_pearson_degs_proxy": 0.6500147918834001,
+            "dispersion_ratio": 1.1021746397018433,
+            "mean_pred_calls": 432.16713091922
+          },
+          "dev_all_three": true
+        },
+        {
+          "arm": "gene",
+          "lam": 1.0,
+          "is_shipped_degenerate": false,
+          "val_pds_l1": 0.6643142808235165,
+          "val_mae": 0.14777052997826415,
+          "val_direction": 0.8078988610567192,
+          "val_passes": true,
+          "dev": {
+            "pds_l1": 0.6620345154915112,
+            "pds_cosine": 0.6614743001198238,
+            "mae": 0.1493818751414975,
+            "direction_at_de_proxy": 0.8108556758709291,
+            "des_overlap_proxy": 0.16074932671516198,
+            "des_offtarget_proxy": 0.14639406206577035,
+            "delta_pearson_degs_proxy": 0.658742635846828,
+            "dispersion_ratio": 1.0291558504104614,
+            "mean_pred_calls": 381.1532033426184
+          },
+          "dev_all_three": true
+        },
+        {
+          "arm": "gene",
+          "lam": 0.3,
+          "is_shipped_degenerate": false,
+          "val_pds_l1": 0.6537713387591229,
+          "val_mae": 0.1469570507267527,
+          "val_direction": 0.8142512839805203,
+          "val_passes": true,
+          "dev": {
+            "pds_l1": 0.6509858234387887,
+            "pds_cosine": 0.6472899581394624,
+            "mae": 0.14833493741090326,
+            "direction_at_de_proxy": 0.8163253534232969,
+            "des_overlap_proxy": 0.1530658139578999,
+            "des_offtarget_proxy": 0.13539889487657925,
+            "delta_pearson_degs_proxy": 0.665948325937168,
+            "dispersion_ratio": 0.956426203250885,
+            "mean_pred_calls": 332.02228412256267
+          },
+          "dev_all_three": true
+        },
+        {
+          "arm": "gene_target",
+          "lam": null,
+          "is_shipped_degenerate": false,
+          "val_pds_l1": 0.6421468697966107,
+          "val_mae": 0.147272510067838,
+          "val_direction": 0.8171146360362362,
+          "val_passes": true,
+          "dev": {
+            "pds_l1": 0.6444421966667185,
+            "pds_cosine": 0.6226327010161684,
+            "mae": 0.14764447699688552,
+            "direction_at_de_proxy": 0.8239464633979063,
+            "des_overlap_proxy": 0.14488771826464733,
+            "des_offtarget_proxy": 0.11967428912293468,
+            "delta_pearson_degs_proxy": 0.6804354757578882,
+            "dispersion_ratio": 0.8438360691070557,
+            "mean_pred_calls": 295.2367688022284
+          },
+          "dev_all_three": true
+        },
+        {
+          "arm": "gene_target",
+          "lam": 100.0,
+          "is_shipped_degenerate": false,
+          "val_pds_l1": 0.6418667621107671,
+          "val_mae": 0.14725197755877545,
+          "val_direction": 0.817514247769515,
+          "val_passes": true,
+          "dev": {
+            "pds_l1": 0.6442632389785407,
+            "pds_cosine": 0.6223448125612736,
+            "mae": 0.14761997216762535,
+            "direction_at_de_proxy": 0.8242329600498687,
+            "des_overlap_proxy": 0.14470666439655716,
+            "des_offtarget_proxy": 0.11949403144744294,
+            "delta_pearson_degs_proxy": 0.6806008767166466,
+            "dispersion_ratio": 0.8417018055915833,
+            "mean_pred_calls": 293.92200557103064
+          },
+          "dev_all_three": true
+        },
+        {
+          "arm": "gene_target",
+          "lam": 30.0,
+          "is_shipped_degenerate": false,
+          "val_pds_l1": 0.6412520813557212,
+          "val_mae": 0.14720728644122452,
+          "val_direction": 0.8175099528219676,
+          "val_passes": true,
+          "dev": {
+            "pds_l1": 0.6435863120710851,
+            "pds_cosine": 0.6215356125799474,
+            "mae": 0.14756641824117706,
+            "direction_at_de_proxy": 0.8247221842616688,
+            "des_overlap_proxy": 0.14415376841853086,
+            "des_offtarget_proxy": 0.11889090185874118,
+            "delta_pearson_degs_proxy": 0.6809678703341563,
+            "dispersion_ratio": 0.836898922920227,
+            "mean_pred_calls": 290.88579387186627
+          },
+          "dev_all_three": true
+        },
+        {
+          "arm": "gene_target",
+          "lam": 10.0,
+          "is_shipped_degenerate": false,
+          "val_pds_l1": 0.6395558737025567,
+          "val_mae": 0.14710067607625998,
+          "val_direction": 0.817956136777502,
+          "val_passes": true,
+          "dev": {
+            "pds_l1": 0.6418901044179206,
+            "pds_cosine": 0.6193569972456078,
+            "mae": 0.14743783491961107,
+            "direction_at_de_proxy": 0.8249967363359967,
+            "des_overlap_proxy": 0.14248007831269566,
+            "des_offtarget_proxy": 0.11717546415547139,
+            "delta_pearson_degs_proxy": 0.6818864104688896,
+            "dispersion_ratio": 0.824409008026123,
+            "mean_pred_calls": 282.8467966573816
+          },
+          "dev_all_three": true
+        },
+        {
+          "arm": "gene_target",
+          "lam": 3.0,
+          "is_shipped_degenerate": false,
+          "val_pds_l1": 0.6345528392026268,
+          "val_mae": 0.1468883313269846,
+          "val_direction": 0.8194956557916085,
+          "val_passes": true,
+          "dev": {
+            "pds_l1": 0.6374395045206268,
+            "pds_cosine": 0.6143617435147289,
+            "mae": 0.1471719497332239,
+            "direction_at_de_proxy": 0.8276254394262055,
+            "des_overlap_proxy": 0.13833701505527798,
+            "des_offtarget_proxy": 0.11235414771300413,
+            "delta_pearson_degs_proxy": 0.6840272969634787,
+            "dispersion_ratio": 0.7913715243339539,
+            "mean_pred_calls": 261.6044568245125
+          },
+          "dev_all_three": true
+        },
+        {
+          "arm": "gene_target",
+          "lam": 1.0,
+          "is_shipped_degenerate": false,
+          "val_pds_l1": 0.6262429778559313,
+          "val_mae": 0.1467815038925136,
+          "val_direction": 0.8231554315893164,
+          "val_passes": true,
+          "dev": {
+            "pds_l1": 0.6301489239196403,
+            "pds_cosine": 0.608300524423834,
+            "mae": 0.14700506810324024,
+            "direction_at_de_proxy": 0.8295520167241099,
+            "des_overlap_proxy": 0.1298861852734525,
+            "des_offtarget_proxy": 0.10377428772668343,
+            "delta_pearson_degs_proxy": 0.6861985480753228,
+            "dispersion_ratio": 0.7422058582305908,
+            "mean_pred_calls": 230.24512534818942
+          },
+          "dev_all_three": true
+        },
+        {
+          "arm": "gene_target",
+          "lam": 0.3,
+          "is_shipped_degenerate": false,
+          "val_pds_l1": 0.6158400896344595,
+          "val_mae": 0.1469886921795099,
+          "val_direction": 0.8240175419023439,
+          "val_passes": true,
+          "dev": {
+            "pds_l1": 0.6220880471825836,
+            "pds_cosine": 0.601764678420815,
+            "mae": 0.14717900400786135,
+            "direction_at_de_proxy": 0.8314777555677382,
+            "des_overlap_proxy": 0.11602608730461503,
+            "des_offtarget_proxy": 0.09340526753584284,
+            "delta_pearson_degs_proxy": 0.6866109992667118,
+            "dispersion_ratio": 0.6936693787574768,
+            "mean_pred_calls": 199.95264623955433
+          },
+          "dev_all_three": true
+        },
+        {
+          "arm": "target",
+          "lam": null,
+          "is_shipped_degenerate": false,
+          "val_pds_l1": 0.6421468697966107,
+          "val_mae": 0.147272510067838,
+          "val_direction": 0.8171146360362362,
+          "val_passes": true,
+          "dev": {
+            "pds_l1": 0.6444421966667185,
+            "pds_cosine": 0.6226327010161684,
+            "mae": 0.14764447699688626,
+            "direction_at_de_proxy": 0.8239464633979063,
+            "des_overlap_proxy": 0.14488771826464733,
+            "des_offtarget_proxy": 0.11967428912293468,
+            "delta_pearson_degs_proxy": 0.6804354757578882,
+            "dispersion_ratio": 0.8438360691070557,
+            "mean_pred_calls": 295.2367688022284
+          },
+          "dev_all_three": true
+        }
+      ],
+      "shipped_degenerate": {
+        "arm": "gene",
+        "lam": null,
+        "is_shipped_degenerate": true,
+        "val_pds_l1": 0.682373445791382,
+        "val_mae": 0.15088516827209433,
+        "val_direction": 0.795832624240697,
+        "val_passes": true,
+        "dev": {
+          "pds_l1": 0.6782185151180343,
+          "pds_cosine": 0.6893916994755761,
+          "mae": 0.15297452004938636,
+          "direction_at_de_proxy": 0.7997255720523411,
+          "des_overlap_proxy": 0.17934985338612724,
+          "des_offtarget_proxy": 0.16475778942986624,
+          "delta_pearson_degs_proxy": 0.6398585905247145,
+          "dispersion_ratio": 1.1795263290405273,
+          "mean_pred_calls": 488.4233983286908
+        },
+        "dev_all_three": true
+      },
+      "best_gated": {
+        "arm": "gene",
+        "lam": null,
+        "is_shipped_degenerate": true,
+        "val_pds_l1": 0.682373445791382,
+        "val_mae": 0.15088516827209433,
+        "val_direction": 0.795832624240697,
+        "val_passes": true,
+        "dev": {
+          "pds_l1": 0.6782185151180343,
+          "pds_cosine": 0.6893916994755761,
+          "mae": 0.15297452004938636,
+          "direction_at_de_proxy": 0.7997255720523411,
+          "des_overlap_proxy": 0.17934985338612724,
+          "des_offtarget_proxy": 0.16475778942986624,
+          "delta_pearson_degs_proxy": 0.6398585905247145,
+          "dispersion_ratio": 1.1795263290405273,
+          "mean_pred_calls": 488.4233983286908
+        },
+        "dev_all_three": true
+      },
+      "head_beats_degenerate_on_val": false
+    }
+  }
+}

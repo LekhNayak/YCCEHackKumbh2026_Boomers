@@ -1,0 +1,232 @@
+{
+  "K562": {
+    "n_calib": 206,
+    "n_dev": 309,
+    "n_dev_transfer_orphan": 0,
+    "estimators": [
+      {
+        "estimator": "estimated_mae",
+        "rho_mae": 0.3906,
+        "rho_effect": 0.4903,
+        "rho_normalised": -0.4324,
+        "rho_mae_low_effect_tercile": 0.2997,
+        "rho_mae_mid_effect_tercile": -0.1534,
+        "rho_mae_high_effect_tercile": 0.0057
+      },
+      {
+        "estimator": "estimated_relative_error",
+        "rho_mae": -0.2505,
+        "rho_effect": -0.4445,
+        "rho_normalised": 0.4693,
+        "rho_mae_low_effect_tercile": -0.1007,
+        "rho_mae_mid_effect_tercile": 0.1101,
+        "rho_mae_high_effect_tercile": 0.2803
+      },
+      {
+        "estimator": "distance",
+        "rho_mae": -0.1013,
+        "rho_effect": -0.1928,
+        "rho_normalised": 0.1464,
+        "rho_mae_low_effect_tercile": -0.0967,
+        "rho_mae_mid_effect_tercile": 0.0344,
+        "rho_mae_high_effect_tercile": 0.226
+      },
+      {
+        "estimator": "donor_strength",
+        "rho_mae": 0.4299,
+        "rho_effect": 0.5993,
+        "rho_normalised": -0.5259,
+        "rho_mae_low_effect_tercile": 0.3496,
+        "rho_mae_mid_effect_tercile": -0.14,
+        "rho_mae_high_effect_tercile": -0.1285
+      },
+      {
+        "estimator": "predicted_magnitude",
+        "rho_mae": 0.3608,
+        "rho_effect": 0.5684,
+        "rho_normalised": -0.5524,
+        "rho_mae_low_effect_tercile": 0.2147,
+        "rho_mae_mid_effect_tercile": -0.166,
+        "rho_mae_high_effect_tercile": -0.3736
+      },
+      {
+        "estimator": "noise_adjusted",
+        "rho_mae": 0.3598,
+        "rho_effect": 0.5665,
+        "rho_normalised": -0.5498,
+        "rho_mae_low_effect_tercile": 0.2144,
+        "rho_mae_mid_effect_tercile": -0.1615,
+        "rho_mae_high_effect_tercile": -0.3727
+      },
+      {
+        "estimator": "anchor_norm",
+        "rho_mae": 0.3484,
+        "rho_effect": 0.5556,
+        "rho_normalised": -0.5769,
+        "rho_mae_low_effect_tercile": 0.2351,
+        "rho_mae_mid_effect_tercile": -0.2129,
+        "rho_mae_high_effect_tercile": -0.1711
+      }
+    ],
+    "reliability_bands": [
+      {
+        "band": "low",
+        "n": 103,
+        "mean_estimated_mae": 0.08142,
+        "mean_actual_mae": 0.09153,
+        "mean_effect_norm": 11.374
+      },
+      {
+        "band": "medium",
+        "n": 103,
+        "mean_estimated_mae": 0.09765,
+        "mean_actual_mae": 0.10604,
+        "mean_effect_norm": 13.576
+      },
+      {
+        "band": "high",
+        "n": 103,
+        "mean_estimated_mae": 0.12529,
+        "mean_actual_mae": 0.116,
+        "mean_effect_norm": 17.812
+      }
+    ],
+    "note": "estimated_mae is an absolute-error estimate that includes measurement noise, not an epistemic quantity; presented as 3 coarse bands and never used to gate a decision."
+  },
+  "RPE1": {
+    "n_calib": 239,
+    "n_dev": 359,
+    "n_dev_transfer_orphan": 69,
+    "estimators": [
+      {
+        "estimator": "estimated_mae",
+        "rho_mae": 0.4037,
+        "rho_effect": 0.5272,
+        "rho_normalised": -0.4948,
+        "rho_mae_low_effect_tercile": 0.2988,
+        "rho_mae_mid_effect_tercile": 0.0534,
+        "rho_mae_high_effect_tercile": -0.2677,
+        "rho_mae_transfer_covered": 0.4471,
+        "rho_mae_transfer_orphan": 0.1557,
+        "mean_estimate_covered": 0.14778,
+        "mean_estimate_orphan": 0.13733,
+        "mean_error_covered": 0.14811,
+        "mean_error_orphan": 0.15036
+      },
+      {
+        "estimator": "estimated_relative_error",
+        "rho_mae": -0.3299,
+        "rho_effect": -0.5042,
+        "rho_normalised": 0.5158,
+        "rho_mae_low_effect_tercile": -0.1349,
+        "rho_mae_mid_effect_tercile": 0.0444,
+        "rho_mae_high_effect_tercile": 0.3574,
+        "rho_mae_transfer_covered": -0.3786,
+        "rho_mae_transfer_orphan": -0.0242,
+        "mean_estimate_covered": 0.00737,
+        "mean_estimate_orphan": 0.00816,
+        "mean_error_covered": 0.14811,
+        "mean_error_orphan": 0.15036
+      },
+      {
+        "estimator": "distance",
+        "rho_mae": -0.223,
+        "rho_effect": -0.2814,
+        "rho_normalised": 0.2588,
+        "rho_mae_low_effect_tercile": -0.1355,
+        "rho_mae_mid_effect_tercile": -0.0731,
+        "rho_mae_high_effect_tercile": 0.1839,
+        "rho_mae_transfer_covered": -0.2443,
+        "rho_mae_transfer_orphan": -0.1254,
+        "mean_estimate_covered": 0.57168,
+        "mean_estimate_orphan": 0.67444,
+        "mean_error_covered": 0.14811,
+        "mean_error_orphan": 0.15036
+      },
+      {
+        "estimator": "donor_strength",
+        "rho_mae": 0.3151,
+        "rho_effect": 0.4853,
+        "rho_normalised": -0.4907,
+        "rho_mae_low_effect_tercile": -0.0201,
+        "rho_mae_mid_effect_tercile": -0.0015,
+        "rho_mae_high_effect_tercile": -0.1957,
+        "rho_mae_transfer_covered": 0.486,
+        "rho_mae_transfer_orphan": NaN,
+        "mean_estimate_covered": 1.09834,
+        "mean_estimate_orphan": 0.0,
+        "mean_error_covered": 0.14811,
+        "mean_error_orphan": 0.15036
+      },
+      {
+        "estimator": "predicted_magnitude",
+        "rho_mae": 0.1487,
+        "rho_effect": 0.3714,
+        "rho_normalised": -0.4553,
+        "rho_mae_low_effect_tercile": -0.2368,
+        "rho_mae_mid_effect_tercile": -0.0995,
+        "rho_mae_high_effect_tercile": -0.4621,
+        "rho_mae_transfer_covered": 0.2233,
+        "rho_mae_transfer_orphan": 0.1566,
+        "mean_estimate_covered": 0.08088,
+        "mean_estimate_orphan": 0.02653,
+        "mean_error_covered": 0.14811,
+        "mean_error_orphan": 0.15036
+      },
+      {
+        "estimator": "noise_adjusted",
+        "rho_mae": 0.1582,
+        "rho_effect": 0.3791,
+        "rho_normalised": -0.4605,
+        "rho_mae_low_effect_tercile": -0.2187,
+        "rho_mae_mid_effect_tercile": -0.1045,
+        "rho_mae_high_effect_tercile": -0.4629,
+        "rho_mae_transfer_covered": 0.2354,
+        "rho_mae_transfer_orphan": 0.1743,
+        "mean_estimate_covered": 0.63475,
+        "mean_estimate_orphan": 0.21073,
+        "mean_error_covered": 0.14811,
+        "mean_error_orphan": 0.15036
+      },
+      {
+        "estimator": "anchor_norm",
+        "rho_mae": 0.294,
+        "rho_effect": 0.4819,
+        "rho_normalised": -0.5077,
+        "rho_mae_low_effect_tercile": -0.0286,
+        "rho_mae_mid_effect_tercile": -0.0378,
+        "rho_mae_high_effect_tercile": -0.2097,
+        "rho_mae_transfer_covered": 0.4587,
+        "rho_mae_transfer_orphan": NaN,
+        "mean_estimate_covered": 4.69407,
+        "mean_estimate_orphan": 1.35533,
+        "mean_error_covered": 0.14811,
+        "mean_error_orphan": 0.15036
+      }
+    ],
+    "reliability_bands": [
+      {
+        "band": "low",
+        "n": 120,
+        "mean_estimated_mae": 0.11405,
+        "mean_actual_mae": 0.12381,
+        "mean_effect_norm": 16.755
+      },
+      {
+        "band": "medium",
+        "n": 119,
+        "mean_estimated_mae": 0.1432,
+        "mean_actual_mae": 0.15373,
+        "mean_effect_norm": 23.16
+      },
+      {
+        "band": "high",
+        "n": 120,
+        "mean_estimated_mae": 0.18003,
+        "mean_actual_mae": 0.16814,
+        "mean_effect_norm": 31.094
+      }
+    ],
+    "note": "estimated_mae is an absolute-error estimate that includes measurement noise, not an epistemic quantity; presented as 3 coarse bands and never used to gate a decision."
+  }
+}

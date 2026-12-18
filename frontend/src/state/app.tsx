@@ -14,7 +14,8 @@ interface AppCtx {
   setLine: (l: CellLine) => void
   stage1: Stage1
   /** Load a registered model for the active line. Resolves when the checkpoint is ready. */
-  loadModel: (name: string, line?: CellLine) => Promise<void>
+  /** Resolves true when the model is loaded, false when it failed; the reason lands in `stage1.error`. */
+  loadModel: (name: string, line?: CellLine) => Promise<boolean>
   evaluations: Record<string, Stage1Evaluation>
   evaluating: boolean
   evaluate: () => Promise<void>
@@ -61,8 +62,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
     try {
       const r = await api.loadModel(ln, name)
       if (seq === loadSeq.current) setStage1({ loaded: true, line: ln, name, metadata: r.metadata, loading: false, error: null })
+      return true
     } catch (e) {
       if (seq === loadSeq.current) setStage1(p => ({ ...p, loaded: false, loading: false, error: errMsg(e) }))
+      return false
     }
   }, [line])
 

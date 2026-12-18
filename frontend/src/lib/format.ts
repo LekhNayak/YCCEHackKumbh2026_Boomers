@@ -21,7 +21,7 @@ const POLICY: Record<string, string> = {
   variance_reduction: 'Variance reduction', hybrid: 'Hybrid', calibrated_combined: 'Calibrated Combined', calibrated_hybrid: 'Calibrated Hybrid',
 }
 export const policyLabel = (p: string) => POLICY[p] ?? p
-const MODEL: Record<string, string> = { phase30: 'Phase 3.0 (live refit)', phase26: 'Phase 2.6', phase27: 'Phase 2.7', mlp: 'Residual MLP', kernel: 'Kernel Ridge', xgboost: 'XGBoost', mean: 'Perturbation-Mean', ridge: 'Ridge-Linear', ensemble: 'Ensemble' }
+const MODEL: Record<string, string> = { phase30: 'Phase 3.0 (live refit)', phase26: 'Phase 2.6', phase27: 'Phase 2.7', mlp: 'Residual MLP', kernel: 'Kernel Ridge', xgboost: 'XGBoost', mean: 'Perturbation-Mean', ridge: 'Ridge-Linear', ensemble: 'Ensemble', vcnext: 'Paired-Screen Transfer' }
 export const modelLabel = (m: string) => MODEL[m] ?? m
 export const ensembleLabel = (e: string) => e.replace(/_/g, ' ').replace(/^./, c => c.toUpperCase())
 

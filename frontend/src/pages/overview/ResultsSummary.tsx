@@ -5,7 +5,8 @@ import { ProgressLoader } from '../../components/ProgressLoader'
 import { Card, Empty, ModeBadge, Notice, Stat } from '../../components/ui'
 import { useApp } from '../../state/app'
 import { useSim } from '../../state/sim'
-import { errMsg, fmt, fmtSigned, policyLabel } from '../../lib/format'
+import { errMsg, fmt, fmtSigned, modelLabel, policyLabel } from '../../lib/format'
+import { bestModel } from '../predict/explorerData'
 
 export function ResultsSummary() {
   return (
@@ -17,21 +18,27 @@ export function ResultsSummary() {
 }
 
 function Stage1Scores() {
-  const { line, evaluations, evaluating, evaluate, loadModel, stage1 } = useApp()
+  const { config, line, evaluations, evaluating, evaluate, loadModel, stage1 } = useApp()
   const [err, setErr] = useState<string | null>(null)
-  const ev = evaluations[`${line}:phase30`]
+  // The best model for this line that the server can actually serve, not a fixed name:
+  // a missing checkpoint moves this panel down the ranking instead of breaking it.
+  const best = bestModel(config, line)
+  const ev = evaluations[`${line}:${best}`]
   const busy = evaluating || stage1.loading
 
   const run = async () => {
     setErr(null)
     try {
-      if (!(stage1.loaded && stage1.line === line && stage1.name === 'phase30')) await loadModel('phase30', line)
+      // Scoring a model that failed to load used to reach the backend with no model and
+      // surface its TypeError. stage1.error already says why the load failed.
+      if (!(stage1.loaded && stage1.line === line && stage1.name === best)
+          && !await loadModel(best, line)) return
       await evaluate()
     } catch (e) { setErr(errMsg(e)) }
   }
 
   return (
-    <Card title="Prediction accuracy" aside={<span className="chip outline">Stage 1 · frozen Phase 3.0</span>}>
+    <Card title="Prediction accuracy" aside={<span className="chip outline">Stage 1 · {modelLabel(best)}</span>}>
       {ev ? (
         <>
           <div className="overview-tiles">
@@ -50,7 +57,7 @@ function Stage1Scores() {
             {busy ? 'Computing…' : 'Compute Stage 1 scores (~30 s)'}
           </button>
           <ProgressLoader active={busy} expectedSec={stage1.loading ? 42 : 32} compact
-            steps={[{ at: 0, label: 'Loading the frozen checkpoint' }, { at: 15, label: 'Scoring held-out development targets' }, { at: 70, label: 'Scoring the baselines' }]} />
+            steps={[{ at: 0, label: `Loading ${modelLabel(best)}` }, { at: 15, label: 'Scoring held-out development targets' }, { at: 70, label: 'Scoring the baselines' }]} />
         </div>
       )}
       {(err ?? stage1.error) && <Notice tone="bad">{err ?? stage1.error}</Notice>}

@@ -1,0 +1,440 @@
+{
+  "frozen_config": {
+    "response": 0.8,
+    "donor": 0.4,
+    "name": 0.0,
+    "alpha": 0.5,
+    "centering": 1.25
+  },
+  "config_selected_on": "split seed 20261218 validation partition only",
+  "lines": {
+    "K562": {
+      "per_seed": [
+        {
+          "split_seed": 20261218,
+          "n_train": 926,
+          "n_dev": 309,
+          "mean": {
+            "pds_l1": 0.5,
+            "pds_cosine": 0.4999999999999999,
+            "mae": 0.112599678337574,
+            "des_surrogate": 0.76034128246537,
+            "delta_pearson_degs": 0.44848241026550983,
+            "pds_l1_measurable": 0.5
+          },
+          "ridge": {
+            "pds_l1": 0.5356827638381036,
+            "pds_cosine": 0.5635796242592359,
+            "mae": 0.11410728842020035,
+            "des_surrogate": 0.7445446682945087,
+            "delta_pearson_degs": 0.4393874895546494,
+            "pds_l1_measurable": 0.5536787156505467
+          },
+          "single_line_kernel": {
+            "pds_l1": 0.5944605556256042,
+            "pds_cosine": 0.6144979615853403,
+            "mae": 0.11014262586832047,
+            "des_surrogate": 0.7910809881549092,
+            "delta_pearson_degs": 0.527854861546025,
+            "pds_l1_measurable": 0.6436521225253619
+          },
+          "transfer": {
+            "pds_l1": 0.6502332618837473,
+            "pds_cosine": 0.7165868112470055,
+            "mae": 0.10452040284872055,
+            "des_surrogate": 0.8395384278697967,
+            "delta_pearson_degs": 0.6452171132507993,
+            "pds_l1_measurable": 0.7256968383728947
+          },
+          "gain_pds_l1_vs_single_line": 0.05577,
+          "gain_pds_l1_vs_mean": 0.15023,
+          "mae_ratio_vs_mean": 0.92825
+        },
+        {
+          "split_seed": 9137,
+          "n_train": 926,
+          "n_dev": 309,
+          "mean": {
+            "pds_l1": 0.5,
+            "pds_cosine": 0.4999999999999999,
+            "mae": 0.1194886788725853,
+            "des_surrogate": 0.7711300152299471,
+            "delta_pearson_degs": 0.46083333035910273,
+            "pds_l1_measurable": 0.5
+          },
+          "ridge": {
+            "pds_l1": 0.537574076409028,
+            "pds_cosine": 0.5656075316269491,
+            "mae": 0.11836164444684982,
+            "des_surrogate": 0.7564706759747064,
+            "delta_pearson_degs": 0.4617404522361387,
+            "pds_l1_measurable": 0.5582712985938793
+          },
+          "single_line_kernel": {
+            "pds_l1": 0.6026457361408818,
+            "pds_cosine": 0.637088639515824,
+            "mae": 0.11409689486026764,
+            "des_surrogate": 0.8018894562835815,
+            "delta_pearson_degs": 0.5599503250521882,
+            "pds_l1_measurable": 0.6590984284532672
+          },
+          "transfer": {
+            "pds_l1": 0.6552137183205144,
+            "pds_cosine": 0.7345542806707855,
+            "mae": 0.10900691896677017,
+            "des_surrogate": 0.8465383630720617,
+            "delta_pearson_degs": 0.6726472344265669,
+            "pds_l1_measurable": 0.7289495450785773
+          },
+          "gain_pds_l1_vs_single_line": 0.05257,
+          "gain_pds_l1_vs_mean": 0.15521,
+          "mae_ratio_vs_mean": 0.91228
+        },
+        {
+          "split_seed": 777,
+          "n_train": 926,
+          "n_dev": 309,
+          "mean": {
+            "pds_l1": 0.5,
+            "pds_cosine": 0.5,
+            "mae": 0.11800985783338547,
+            "des_surrogate": 0.7751284838201405,
+            "delta_pearson_degs": 0.4759267585076422,
+            "pds_l1_measurable": 0.5
+          },
+          "ridge": {
+            "pds_l1": 0.5242298154919514,
+            "pds_cosine": 0.5540705249443114,
+            "mae": 0.11966239660978317,
+            "des_surrogate": 0.7572264389206195,
+            "delta_pearson_degs": 0.4544835186359973,
+            "pds_l1_measurable": 0.5356800766283525
+          },
+          "single_line_kernel": {
+            "pds_l1": 0.5985058630689698,
+            "pds_cosine": 0.6267284495439835,
+            "mae": 0.11598292738199234,
+            "des_surrogate": 0.7999343864623045,
+            "delta_pearson_degs": 0.5586458235592108,
+            "pds_l1_measurable": 0.6411877394636015
+          },
+          "transfer": {
+            "pds_l1": 0.6398940864960283,
+            "pds_cosine": 0.7103980162232589,
+            "mae": 0.11131048947572708,
+            "des_surrogate": 0.8356154189827024,
+            "delta_pearson_degs": 0.6465369273944117,
+            "pds_l1_measurable": 0.6943007662835249
+          },
+          "gain_pds_l1_vs_single_line": 0.04139,
+          "gain_pds_l1_vs_mean": 0.13989,
+          "mae_ratio_vs_mean": 0.94323
+        },
+        {
+          "split_seed": 31337,
+          "n_train": 926,
+          "n_dev": 309,
+          "mean": {
+            "pds_l1": 0.5,
+            "pds_cosine": 0.5,
+            "mae": 0.11213875561952591,
+            "des_surrogate": 0.7725495444103812,
+            "delta_pearson_degs": 0.4561152724293975,
+            "pds_l1_measurable": 0.4999999999999999
+          },
+          "ridge": {
+            "pds_l1": 0.5399066952465011,
+            "pds_cosine": 0.5527676207287857,
+            "mae": 0.11192619055509567,
+            "des_surrogate": 0.7557646831969439,
+            "delta_pearson_degs": 0.44668101321263004,
+            "pds_l1_measurable": 0.5634466308884913
+          },
+          "single_line_kernel": {
+            "pds_l1": 0.586159794897659,
+            "pds_cosine": 0.6006493506493507,
+            "mae": 0.10954350233078003,
+            "des_surrogate": 0.7851820139952986,
+            "delta_pearson_degs": 0.5352691973267861,
+            "pds_l1_measurable": 0.6336911150864639
+          },
+          "transfer": {
+            "pds_l1": 0.63261253309797,
+            "pds_cosine": 0.6864729122010675,
+            "mae": 0.10439293086528778,
+            "des_surrogate": 0.8227167360103685,
+            "delta_pearson_degs": 0.6231616157497587,
+            "pds_l1_measurable": 0.7073941562313656
+          },
+          "gain_pds_l1_vs_single_line": 0.04645,
+          "gain_pds_l1_vs_mean": 0.13261,
+          "mae_ratio_vs_mean": 0.93093
+        },
+        {
+          "split_seed": 101,
+          "n_train": 926,
+          "n_dev": 309,
+          "mean": {
+            "pds_l1": 0.5,
+            "pds_cosine": 0.5,
+            "mae": 0.11073069274425507,
+            "des_surrogate": 0.7845347272005075,
+            "delta_pearson_degs": 0.5004206893746849,
+            "pds_l1_measurable": 0.5
+          },
+          "ridge": {
+            "pds_l1": 0.5353780523683437,
+            "pds_cosine": 0.5565817677468163,
+            "mae": 0.11144925653934479,
+            "des_surrogate": 0.7632763507838423,
+            "delta_pearson_degs": 0.4930006770482191,
+            "pds_l1_measurable": 0.5549560985930392
+          },
+          "single_line_kernel": {
+            "pds_l1": 0.5780166435506241,
+            "pds_cosine": 0.6007754381540789,
+            "mae": 0.10873597860336304,
+            "des_surrogate": 0.7938357242723598,
+            "delta_pearson_degs": 0.5604535541792199,
+            "pds_l1_measurable": 0.6165767481222892
+          },
+          "transfer": {
+            "pds_l1": 0.6494557222712563,
+            "pds_cosine": 0.7216513260202579,
+            "mae": 0.10307246446609497,
+            "des_surrogate": 0.84321808598327,
+            "delta_pearson_degs": 0.6756513430453269,
+            "pds_l1_measurable": 0.7229450967946682
+          },
+          "gain_pds_l1_vs_single_line": 0.07144,
+          "gain_pds_l1_vs_mean": 0.14946,
+          "mae_ratio_vs_mean": 0.93084
+        }
+      ],
+      "aggregate": {
+        "n_seeds": 5,
+        "mean_gain_vs_single_line": 0.05352,
+        "sd_gain_vs_single_line": 0.01145,
+        "min_gain": 0.04139,
+        "max_gain": 0.07144,
+        "seeds_with_gain": 5,
+        "beats_mean_on_all_three_metrics_in_n_seeds": 5,
+        "beats_ridge_on_all_three_metrics_in_n_seeds": 5
+      }
+    },
+    "RPE1": {
+      "per_seed": [
+        {
+          "split_seed": 20261218,
+          "n_train": 1077,
+          "n_dev": 359,
+          "mean": {
+            "pds_l1": 0.5,
+            "pds_cosine": 0.5,
+            "mae": 0.16123329102993011,
+            "des_surrogate": 0.7957122853491367,
+            "delta_pearson_degs": 0.6074659609063611,
+            "pds_l1_measurable": 0.5
+          },
+          "ridge": {
+            "pds_l1": 0.5370520222218763,
+            "pds_cosine": 0.5258165917119249,
+            "mae": 0.16125766932964325,
+            "des_surrogate": 0.7785624721371822,
+            "delta_pearson_degs": 0.5836892764237993,
+            "pds_l1_measurable": 0.5402794029004007
+          },
+          "single_line_kernel": {
+            "pds_l1": 0.5963726054683245,
+            "pds_cosine": 0.5840945519055104,
+            "mae": 0.15720750391483307,
+            "des_surrogate": 0.7962066352797003,
+            "delta_pearson_degs": 0.6352787197160922,
+            "pds_l1_measurable": 0.6103428713257456
+          },
+          "transfer": {
+            "pds_l1": 0.6503944849908965,
+            "pds_cosine": 0.6407852352126484,
+            "mae": 0.1485441029071808,
+            "des_surrogate": 0.8166159202321636,
+            "delta_pearson_degs": 0.6717394795174867,
+            "pds_l1_measurable": 0.6713115625997235
+          },
+          "gain_pds_l1_vs_single_line": 0.05402,
+          "gain_pds_l1_vs_mean": 0.15039,
+          "mae_ratio_vs_mean": 0.9213
+        },
+        {
+          "split_seed": 9137,
+          "n_train": 1077,
+          "n_dev": 359,
+          "mean": {
+            "pds_l1": 0.5,
+            "pds_cosine": 0.5,
+            "mae": 0.16116590797901154,
+            "des_surrogate": 0.794262134092772,
+            "delta_pearson_degs": 0.6034949553811877,
+            "pds_l1_measurable": 0.49999999999999994
+          },
+          "ridge": {
+            "pds_l1": 0.5325625184793266,
+            "pds_cosine": 0.5287110377989761,
+            "mae": 0.16194508969783783,
+            "des_surrogate": 0.7817320565308588,
+            "delta_pearson_degs": 0.5915833809674879,
+            "pds_l1_measurable": 0.53453533312059
+          },
+          "single_line_kernel": {
+            "pds_l1": 0.5846392057390952,
+            "pds_cosine": 0.578531302033893,
+            "mae": 0.15871311724185944,
+            "des_surrogate": 0.7938038154497746,
+            "delta_pearson_degs": 0.6180707950752852,
+            "pds_l1_measurable": 0.6059107187178668
+          },
+          "transfer": {
+            "pds_l1": 0.638326512192465,
+            "pds_cosine": 0.6356265853316941,
+            "mae": 0.1490364670753479,
+            "des_surrogate": 0.8165698025729581,
+            "delta_pearson_degs": 0.674621103154714,
+            "pds_l1_measurable": 0.6620572279544729
+          },
+          "gain_pds_l1_vs_single_line": 0.05369,
+          "gain_pds_l1_vs_mean": 0.13833,
+          "mae_ratio_vs_mean": 0.92474
+        },
+        {
+          "split_seed": 777,
+          "n_train": 1077,
+          "n_dev": 359,
+          "mean": {
+            "pds_l1": 0.5,
+            "pds_cosine": 0.5,
+            "mae": 0.16175445914268494,
+            "des_surrogate": 0.8075513098966898,
+            "delta_pearson_degs": 0.6399015336111615,
+            "pds_l1_measurable": 0.5000000000000001
+          },
+          "ridge": {
+            "pds_l1": 0.5224864225580057,
+            "pds_cosine": 0.5359938376309115,
+            "mae": 0.16259656846523285,
+            "des_surrogate": 0.8031411152048632,
+            "delta_pearson_degs": 0.6415466527630047,
+            "pds_l1_measurable": 0.5254627725215961
+          },
+          "single_line_kernel": {
+            "pds_l1": 0.5758469367112246,
+            "pds_cosine": 0.5746175752011329,
+            "mae": 0.15898434817790985,
+            "des_surrogate": 0.7925580330792201,
+            "delta_pearson_degs": 0.6351853534541446,
+            "pds_l1_measurable": 0.5955368161250515
+          },
+          "transfer": {
+            "pds_l1": 0.6339148161404274,
+            "pds_cosine": 0.6292541354787508,
+            "mae": 0.15025225281715393,
+            "des_surrogate": 0.8262601950726842,
+            "delta_pearson_degs": 0.6862284061322471,
+            "pds_l1_measurable": 0.6576717400246813
+          },
+          "gain_pds_l1_vs_single_line": 0.05807,
+          "gain_pds_l1_vs_mean": 0.13391,
+          "mae_ratio_vs_mean": 0.92889
+        },
+        {
+          "split_seed": 31337,
+          "n_train": 1077,
+          "n_dev": 359,
+          "mean": {
+            "pds_l1": 0.5,
+            "pds_cosine": 0.5,
+            "mae": 0.16432048380374908,
+            "des_surrogate": 0.7914361285853783,
+            "delta_pearson_degs": 0.6066231437649173,
+            "pds_l1_measurable": 0.5
+          },
+          "ridge": {
+            "pds_l1": 0.5300493300757847,
+            "pds_cosine": 0.5174444842128195,
+            "mae": 0.16625288128852844,
+            "des_surrogate": 0.7737341232166194,
+            "delta_pearson_degs": 0.5845278820609737,
+            "pds_l1_measurable": 0.5344212044716913
+          },
+          "single_line_kernel": {
+            "pds_l1": 0.5903502902226856,
+            "pds_cosine": 0.5925055632498717,
+            "mae": 0.1605437994003296,
+            "des_surrogate": 0.7881935102250002,
+            "delta_pearson_degs": 0.6269718054307317,
+            "pds_l1_measurable": 0.6022178146411828
+          },
+          "transfer": {
+            "pds_l1": 0.6336347084545836,
+            "pds_cosine": 0.6377818583588801,
+            "mae": 0.1522158831357956,
+            "des_surrogate": 0.81220799500284,
+            "delta_pearson_degs": 0.6828233106595619,
+            "pds_l1_measurable": 0.6581500180310133
+          },
+          "gain_pds_l1_vs_single_line": 0.04328,
+          "gain_pds_l1_vs_mean": 0.13363,
+          "mae_ratio_vs_mean": 0.92634
+        },
+        {
+          "split_seed": 101,
+          "n_train": 1077,
+          "n_dev": 359,
+          "mean": {
+            "pds_l1": 0.5,
+            "pds_cosine": 0.5,
+            "mae": 0.16439607739448547,
+            "des_surrogate": 0.789557935361498,
+            "delta_pearson_degs": 0.5940337497643214,
+            "pds_l1_measurable": 0.5
+          },
+          "ridge": {
+            "pds_l1": 0.5280185493534181,
+            "pds_cosine": 0.5251085417282644,
+            "mae": 0.16745518147945404,
+            "des_surrogate": 0.7811679778188613,
+            "delta_pearson_degs": 0.5952821488780168,
+            "pds_l1_measurable": 0.5311628405921477
+          },
+          "single_line_kernel": {
+            "pds_l1": 0.5917819517281088,
+            "pds_cosine": 0.5943107016697531,
+            "mae": 0.1590040624141693,
+            "des_surrogate": 0.7991491564257008,
+            "delta_pearson_degs": 0.6266229625746901,
+            "pds_l1_measurable": 0.6056461417435459
+          },
+          "transfer": {
+            "pds_l1": 0.6376340237469071,
+            "pds_cosine": 0.6453836697219153,
+            "mae": 0.15191909670829773,
+            "des_surrogate": 0.817207437353819,
+            "delta_pearson_degs": 0.6582248455008908,
+            "pds_l1_measurable": 0.6586390617178003
+          },
+          "gain_pds_l1_vs_single_line": 0.04585,
+          "gain_pds_l1_vs_mean": 0.13763,
+          "mae_ratio_vs_mean": 0.9241
+        }
+      ],
+      "aggregate": {
+        "n_seeds": 5,
+        "mean_gain_vs_single_line": 0.05098,
+        "sd_gain_vs_single_line": 0.00617,
+        "min_gain": 0.04328,
+        "max_gain": 0.05807,
+        "seeds_with_gain": 5,
+        "beats_mean_on_all_three_metrics_in_n_seeds": 5,
+        "beats_ridge_on_all_three_metrics_in_n_seeds": 5
+      }
+    }
+  }
+}
