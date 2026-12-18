@@ -22,6 +22,7 @@ def env(tmp_path, monkeypatch):
         if k.startswith("GNANI_"):
             monkeypatch.delenv(k)
     monkeypatch.setattr(V, "MIN_GAP_S", 0)
+    V._cache.clear()
     return f
 
 
@@ -134,3 +135,49 @@ def test_speakable_trims_long_text_on_a_word_boundary():
     assert len(out) <= V.MAX_TTS_CHARS and not out.endswith("wor")
 
 
+
+
+LONG = " ".join(f"Sentence number {i} says something useful." for i in range(30))
+
+
+def test_long_replies_are_split_into_a_short_first_batch_then_larger_ones():
+    parts = V.split_parts(LONG)
+    assert len(parts) > 2 and len(parts[0]) <= V.FIRST_CHARS
+    assert all(len(p) <= V.NEXT_CHARS for p in parts[1:])
+    assert " ".join(parts) == V.speakable(LONG)          # nothing lost, nothing repeated
+    assert V.split_parts("Short.") == ["Short."]
+
+
+def test_each_part_is_its_own_call_and_repeats_come_from_cache(env, monkeypatch):
+    texts = []
+
+    def handler(req):
+        texts.append(json.loads(req.content)["text"])
+        return httpx.Response(200, content=b"A" + str(len(texts)).encode())
+    mock(monkeypatch, handler)
+    s = _with_reply(LONG)
+    n = len(V.split_parts(LONG))
+    first = asyncio.run(V.synthesize(s, LONG, "en-IN", 0))
+    second = asyncio.run(V.synthesize(s, LONG, "en-IN", 1))
+    again = asyncio.run(V.synthesize(s, LONG, "en-IN", 0))
+    assert texts == V.split_parts(LONG)[:2] and again == first and first != second and n > 2
+    with pytest.raises(ValueError):
+        asyncio.run(V.synthesize(s, LONG, "en-IN", n))
+
+
+def test_calls_are_spaced_from_request_start_not_from_the_response(env, monkeypatch):
+    monkeypatch.setattr(V, "MIN_GAP_S", 0.3)
+    starts = []
+
+    async def slow(req):
+        starts.append(__import__("time").monotonic())
+        await asyncio.sleep(0.25)
+        return httpx.Response(200, json={"transcript": "ok"})
+    mock(monkeypatch, slow)
+
+    async def two():
+        await V.transcribe(WAV, "en-IN")
+        await V.transcribe(WAV, "en-IN")
+    asyncio.run(two())
+    # a 0.25 s call plus 0.3 s counted from its end would put the second start ~0.55 s after the first
+    assert 0.25 <= starts[1] - starts[0] < 0.45
