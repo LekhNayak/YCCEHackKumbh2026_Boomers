@@ -111,6 +111,45 @@ The principle, which is what to take away:
 That is why the cosine clause is in the eligibility rule at all, and it is doing real work:
 it is the only gate that rejects the per-target gain.
 
+### The DEG call count is set by the calling rule, not the prediction
+
+Three of `cell_eval2`'s six scored `vcc2026` members are bounded by how many genes we call
+significant, and we were calling about half as many as the data does. Every attempt above to
+buy calls by making the prediction *bigger* either hit a mandatory gate or cost cosine.
+
+That was the wrong channel. `cell_eval2.de.prepare_de` takes `de_pred` and `de_real` as DE
+**tables**, and `rank_de_side` selects the predicted DEGs by thresholding the `p_adj` column
+*we submit* at 0.05. It never runs a test on the predicted matrix. So the call count is a
+property of the significance we report — independent of PDS and MAE, which read the matrix.
+
+We under-call for a reason, and the reason is fixable. The z-score is
+`|pred − control_mean| / sd(control)`. The denominator is right. The numerator is shrunk,
+because the prediction is a smoother and is under-dispersed as a whole. A fixed alpha
+applied to uniformly shrunken z-scores cuts too deep — not because the model disagrees about
+*which* genes moved, but because it is systematically unsure about all of them at once.
+
+So we fit **one scalar per line** that puts the predicted z-scores on the observed scale,
+by bisection on `calib`, and leave alpha at 0.05:
+
+| | z-scale | calls → | observed | jaccard | direction fidelity | direction reach |
+|---|---|---|---|---|---|---|
+| K562 | 1.424 ± 0.115 | 246 → **604** | 607 | 0.099 → **0.115** | 0.115 → **0.137** | 0.169 → **0.273** |
+| RPE1 | 1.535 ± 0.045 | 451 → **1139** | 1265 | 0.115 → **0.140** | 0.134 → **0.166** | 0.170 → **0.282** |
+
+All three members improve on **5 seeds out of 5**, on both lines. PDS and MAE are unchanged
+by construction.
+
+Two things make this a calibration rather than a tuned knob. It is **one number applied to
+every row**, so by the principle above it cannot disturb a rank metric. And it is fitted to
+match the *observed* call count on a held-out partition, not to maximise the score: an alpha
+sweep tuned directly on the scored members reaches a similar total but a **worse** jaccard
+and direction-fidelity on both lines, because those two are symmetric and over-calling hurts
+them. Loosening alpha to 0.7 would also mean reporting significance the stated null does not
+support; rescaling a demonstrably shrunken statistic does not.
+
+`model.significance(pred)` returns the calibrated z and the BH mask, which is what a
+submission's DE table should be built from.
+
 ## 4. Measured, through *your* evaluator
 
 `POST /api/prediction/evaluate`, development partition, this checkout:

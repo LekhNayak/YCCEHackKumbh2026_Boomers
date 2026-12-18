@@ -1,0 +1,159 @@
+{
+ "seeds": [
+  20261218,
+  9137,
+  777,
+  31337,
+  101
+ ],
+ "alphas": [
+  0.05,
+  0.1,
+  0.2,
+  0.3,
+  0.5,
+  0.7
+ ],
+ "purity_floor": 0.9,
+ "note": "PDS and MAE are untouched by alpha: they read the expression matrix, which this does not modify",
+ "lines": {
+  "K562": {
+   "real_calls": 606.7,
+   "rows": [
+    {
+     "alpha": 0.05,
+     "n_pred": 245.7,
+     "jaccard": 0.09902,
+     "fidelity": 0.11512,
+     "reach": 0.16926,
+     "sum3": 0.3834
+    },
+    {
+     "alpha": 0.1,
+     "n_pred": 312.0,
+     "jaccard": 0.10389,
+     "fidelity": 0.12095,
+     "reach": 0.18905,
+     "sum3": 0.41389
+    },
+    {
+     "alpha": 0.2,
+     "n_pred": 420.7,
+     "jaccard": 0.10794,
+     "fidelity": 0.12678,
+     "reach": 0.21637,
+     "sum3": 0.45109
+    },
+    {
+     "alpha": 0.3,
+     "n_pred": 523.3,
+     "jaccard": 0.10907,
+     "fidelity": 0.12894,
+     "reach": 0.23521,
+     "sum3": 0.47322
+    },
+    {
+     "alpha": 0.5,
+     "n_pred": 752.0,
+     "jaccard": 0.10718,
+     "fidelity": 0.12592,
+     "reach": 0.26622,
+     "sum3": 0.49932
+    },
+    {
+     "alpha": 0.7,
+     "n_pred": 1058.6,
+     "jaccard": 0.10257,
+     "fidelity": 0.11778,
+     "reach": 0.29399,
+     "sum3": 0.51434
+    }
+   ],
+   "current": {
+    "alpha": 0.05,
+    "n_pred": 245.7,
+    "jaccard": 0.09902,
+    "fidelity": 0.11512,
+    "reach": 0.16926,
+    "sum3": 0.3834
+   },
+   "best": {
+    "alpha": 0.7,
+    "n_pred": 1058.6,
+    "jaccard": 0.10257,
+    "fidelity": 0.11778,
+    "reach": 0.29399,
+    "sum3": 0.51434
+   }
+  },
+  "RPE1": {
+   "real_calls": 1264.8,
+   "rows": [
+    {
+     "alpha": 0.05,
+     "n_pred": 451.3,
+     "jaccard": 0.11456,
+     "fidelity": 0.13406,
+     "reach": 0.17012,
+     "sum3": 0.41874
+    },
+    {
+     "alpha": 0.1,
+     "n_pred": 575.7,
+     "jaccard": 0.12265,
+     "fidelity": 0.14493,
+     "reach": 0.19288,
+     "sum3": 0.46046
+    },
+    {
+     "alpha": 0.2,
+     "n_pred": 771.6,
+     "jaccard": 0.12992,
+     "fidelity": 0.15456,
+     "reach": 0.22276,
+     "sum3": 0.50724
+    },
+    {
+     "alpha": 0.3,
+     "n_pred": 951.4,
+     "jaccard": 0.1331,
+     "fidelity": 0.15723,
+     "reach": 0.24471,
+     "sum3": 0.53504
+    },
+    {
+     "alpha": 0.5,
+     "n_pred": 1334.4,
+     "jaccard": 0.13432,
+     "fidelity": 0.15451,
+     "reach": 0.28005,
+     "sum3": 0.56888
+    },
+    {
+     "alpha": 0.7,
+     "n_pred": 1821.8,
+     "jaccard": 0.13253,
+     "fidelity": 0.14487,
+     "reach": 0.31164,
+     "sum3": 0.58904
+    }
+   ],
+   "current": {
+    "alpha": 0.05,
+    "n_pred": 451.3,
+    "jaccard": 0.11456,
+    "fidelity": 0.13406,
+    "reach": 0.17012,
+    "sum3": 0.41874
+   },
+   "best": {
+    "alpha": 0.7,
+    "n_pred": 1821.8,
+    "jaccard": 0.13253,
+    "fidelity": 0.14487,
+    "reach": 0.31164,
+    "sum3": 0.58904
+   }
+  }
+ }
+}

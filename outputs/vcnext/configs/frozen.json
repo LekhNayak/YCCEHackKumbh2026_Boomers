@@ -105,6 +105,64 @@
     "dispersion_ratio": 1.196
    },
    "measured_through": "the peer project's own Evaluator on the canonical split seed"
+  },
+  "significance_calibration": {
+   "rule": "two-sided Gaussian control null, per-row Benjamini-Hochberg at alpha=0.05; the z-scores are multiplied by one per-line scalar before thresholding",
+   "alpha": 0.05,
+   "z_scale": {
+    "K562": 1.4237,
+    "RPE1": 1.5348
+   },
+   "z_scale_sd_over_5_seeds": {
+    "K562": 0.115,
+    "RPE1": 0.0445
+   },
+   "fitted_on": "calib only, by bisection on the single scalar that makes the predicted call count match the observed call count; dev and final are never read",
+   "why_not_a_looser_alpha": "cell_eval2 thresholds the p_adj column of the submitted DE table at 0.05 and never runs a test on the predicted matrix, so raising the call count by loosening alpha means reporting significance the stated null does not support; the under-call has a cause -- the prediction is a smoother and is under-dispersed as a whole -- and correcting that cause is a calibration",
+   "measured_dev_effect_5_seeds": {
+    "K562": {
+     "calls": "246 -> 604 (observed 607)",
+     "jaccard": [
+      0.09902,
+      0.11466
+     ],
+     "direction_fidelity": [
+      0.11512,
+      0.137
+     ],
+     "direction_reach": [
+      0.16926,
+      0.27336
+     ],
+     "sum_of_three": [
+      0.3834,
+      0.52502
+     ],
+     "improved_on": "5/5 seeds, all three members"
+    },
+    "RPE1": {
+     "calls": "451 -> 1139 (observed 1265)",
+     "jaccard": [
+      0.11456,
+      0.13962
+     ],
+     "direction_fidelity": [
+      0.13406,
+      0.16585
+     ],
+     "direction_reach": [
+      0.17012,
+      0.2818
+     ],
+     "sum_of_three": [
+      0.41873,
+      0.58728
+     ],
+     "improved_on": "5/5 seeds, all three members"
+    }
+   },
+   "beats_the_tuned_alternative": "an alpha sweep's argmax (alpha=0.7) reaches a similar sum but a WORSE jaccard and direction-fidelity on both lines; the calibration wins the two symmetric members outright (scripts/25, 26)",
+   "costs_nothing_elsewhere": "PDS and MAE read the expression matrix, which this does not modify"
   }
  },
  "stage2": {
