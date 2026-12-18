@@ -589,4 +589,93 @@ is shown separately from overlap."""),
         code("""from IPython.display import Markdown, display
 display(Markdown((out / "EVAL_REPORT.md").read_text(encoding="utf-8")))"""),
     ]
+    nbs["11_phase30_stacking_v1.ipynb"] = [
+        md("""# Phase 3.0 | Cross-fitted stacking and dispersion calibration
+
+Attach both Replogle H5AD files and the repository's src, scripts and configs
+folders. Use an environment with cell-eval2 0.22.0, XGBoost 3.0.0 and Optuna.
+
+This cycle starts from one diagnosis: out-of-fold, every model family reproduces
+only 15 to 36 percent of the true response magnitude. Cosine PDS scores the angle
+of the mean profile plus the deviation, so a shrunken deviation hands the shared
+mean control of the measured quantity. The worker recalibrates that scale, and
+lets a cross-fitted selection drop a family, which the Phase 2.7 search could not.
+
+Nothing here reads the reserved final partition. The development panel is scored
+once, after the checkpoint is on disk."""),
+        code(bootstrap),
+        md("## 1. Locate the benchmark and check the environment"),
+        code("""from pathlib import Path
+from datetime import datetime, timezone
+import importlib.metadata as metadata
+import json, subprocess
+repo = Path(_pkg).resolve().parent
+worker = repo / "scripts" / "run_phase30.py"
+data = find_data_dir(required=("K562", "RPE1"))
+base = Path(OUT_ROOT) if ON_KAGGLE else repo / "outputs"
+out = base / "phase30" / datetime.now(timezone.utc).strftime("nb_%Y%m%dT%H%M%SZ")
+SMOKE = False      # True runs two folds, three Optuna trials and one-epoch networks
+assert worker.is_file() and (repo / "configs/phase30.json").is_file()
+for package in ("cell-eval2", "xgboost", "optuna", "numpy", "scikit-learn", "torch"):
+    print(package, metadata.version(package))
+print(out)"""),
+        md("""## 2. Fit, freeze and evaluate
+
+Each stage writes its own JSON, so rerunning this cell resumes at the first
+missing stage instead of reselecting anything. Budget is about six minutes per
+cell line on one thread: sixty Optuna trials for the kernel, an eight-point
+predeclared grid for the network, then stacking over eighty rules."""),
+        code("""cmd = [sys.executable, "-B", str(worker), "--data-dir", str(data), "--out", str(out)]
+for line in ("K562", "RPE1"):
+    subprocess.run(cmd + ["--line", line] + (["--smoke"] if SMOKE else []), check=True)
+subprocess.run([sys.executable, "-B", str(repo / "scripts/report_phase30.py"),
+                "--base", str(out.parent), "--run", out.name], check=True)"""),
+        md("""## 3. Read the error analysis the experiments were chosen from
+
+Dispersion is the mean deviation of the prediction divided by the mean deviation
+of the truth. One means the prediction varies across targets as much as the truth
+does. Residual correlation above 0.98 against the Perturbation-Mean baseline means
+a family is a shrunken mean predictor and contributes nothing of its own."""),
+        code("""for line in ("K562", "RPE1"):
+    diag = json.loads((out / line / "diagnostics.json").read_text())
+    print(line, "out-of-fold, Phase 2.7 parameters")
+    for family, row in diag["families"].items():
+        print(f"  {family:16} PDS {row['pds_cosine']:.5f}  MAE {row['mae']:.5f}"
+              f"  dispersion {row['dispersion_ratio']:.3f}")
+    print("  XGBoost residual vs Perturbation-Mean:",
+          round(diag["residual_correlation"]["xgboost|mean"], 4))
+    print("  oracle reconstruction MAE:",
+          {r['rank']: round(r['mae'], 5) for r in diag["reconstruction_mae"]})"""),
+        md("""## 4. Inspect the selection, then the development comparison
+
+The stacking weights come from training folds, the correction from validation and
+the uncertainty calibrator from the calibration partition. Overlap columns use
+locally estimated gene sets and are proxies, never an official DES score."""),
+        code("""for line in ("K562", "RPE1"):
+    locked = json.loads((out / line / "locked.json").read_text())
+    print(line, locked["stack_rule"], locked["weights"], locked["correction"])
+    scores = json.loads((out / line / "scores.json").read_text())
+    for name in ("mean", "ridge", "phase26", "phase27", "phase30", "truth"):
+        row = scores[name]
+        print(f"  {name:9} PDS {row['pds_cosine']:.5f}  L1 {row['pds_l1']:.5f}"
+              f"  overlap {row['des_overlap_proxy']:.5f}  MAE {row['mae']:.5f}"
+              f"  dispersion {row['dispersion_ratio']:.3f}")"""),
+        md("""## 5. The trade-off, and the uncertainty check
+
+The deviation gain moves discrimination and absolute error together. The selected
+point is the largest gain whose validation MAE still beats both mandatory
+baselines. Uncertainty is reported with its correlation against the true response
+magnitude alongside, so magnitude re-discovery stays visible."""),
+        code("""from IPython.display import Image, Markdown, display
+display(Markdown((out / "PHASE30_REPORT.md").read_text(encoding="utf-8")))
+for figure in ("gain_tradeoff.png", "dispersion.png", "uncertainty_calibration.png"):
+    display(Image(filename=str(out / figure)))"""),
+        md("""## 6. Verify that the frozen checkpoints reload exactly
+
+A served model must reproduce the predictions it was scored on. This is the same
+health check an inference service should run at startup."""),
+        code("""subprocess.run([sys.executable, "-B", str(repo / "scripts/verify_phase30.py"),
+                "--run", out.name, "--checkpoints", str(out),
+                "--data-dir", str(data)], check=True)"""),
+    ]
     return nbs

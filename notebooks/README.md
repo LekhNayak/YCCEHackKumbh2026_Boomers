@@ -85,4 +85,10 @@ python scripts/phase25_jobs.py start
 
 # Phase 2.6 paired comparison
 python scripts/phase26_jobs.py start
+
+# Phase 3.0 cross-fitted stacking, the frozen Stage 1 model
+python scripts/run_phase30.py --line K562 --out outputs/phase30_smoke/run_smoke --smoke
+python scripts/phase30_jobs.py start --sequential
+python scripts/report_phase30.py
+python scripts/verify_phase30.py
 ```
