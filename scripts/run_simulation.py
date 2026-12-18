@@ -28,6 +28,7 @@ def main():
     p.add_argument("--line", dest="dataset", choices=service.list_datasets())
     p.add_argument("--policy", choices=service.list_policies())
     p.add_argument("--model", choices=service.list_models())
+    p.add_argument("--ensemble", choices=service.list_ensembles())
     p.add_argument("--seed", type=int, dest="split_seed", help="Fresh train/dev partition")
     p.add_argument("--split-mode", choices=("random", "grouped"))
     p.add_argument("--start-seed", type=int, help="Initial labels within train")
@@ -61,6 +62,8 @@ def main():
         c = service.get_run_metadata()["config"]
         title = (f"{c['dataset']}  /  {c['model']}  /  {c['policy']}  /  "
                  f"{c.get('split_mode', 'random')} split {c['split_seed']}")
+        if c.get("ensemble", "dynamic") != "dynamic":
+            title = f"{c['dataset']} / {c['ensemble']} / {c['policy']} / {c['split_seed']}"
         plot_learning_curves(service.get_learning_curves(), plot, view=view,
                              mode=mode, metric=metric, title=title)
 

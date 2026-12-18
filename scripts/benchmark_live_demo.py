@@ -10,6 +10,7 @@ def main():
     p.add_argument("--output", type=Path, required=True, help="New directory for results")
     p.add_argument("--seed", type=int, default=2026)
     p.add_argument("--split-mode", choices=("random", "grouped"), default="random")
+    p.add_argument("--ensemble", choices=SimulationService.list_ensembles(), default="dynamic")
     p.add_argument("--model", choices=SimulationService.list_models(), default="phase30")
     p.add_argument("--policy", choices=SimulationService.list_policies(), default="calibrated_hybrid")
     p.add_argument("--random-seeds", type=int, nargs="+", default=[0])
@@ -22,7 +23,7 @@ def main():
     for line in service.list_datasets():
         start = perf_counter()
         progress(service.initialize_simulation(dataset=line, split_seed=args.seed,
-                 model=args.model, split_mode=args.split_mode, policy=args.policy, random_seeds=args.random_seeds))
+                 model=args.model, ensemble=args.ensemble, split_mode=args.split_mode, policy=args.policy, random_seeds=args.random_seeds))
         summary = service.run_full_simulation(progress)
         seconds = perf_counter()-start
         path = args.output/f"{line}.json"

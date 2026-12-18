@@ -29,7 +29,7 @@ def main():
     for r in rows:
         c = r["config"]
         rand = [v for k, v in r["final_pds"].items() if k.startswith("random:")]
-        group = (c["model"], c["policy"], c["dataset"], c.get("split_mode", "random"),
+        group = (c["model"], c.get("ensemble", "dynamic"), c["policy"], c["dataset"], c.get("split_mode", "random"),
                  c["start_seed"], tuple(c["random_seeds"]))
         if (group, c["split_seed"]) in seen:
             p.error("Duplicate benchmark split within one protocol")
@@ -40,13 +40,13 @@ def main():
             ridge_gap=r["alc_auc"]["selected"]-r["alc_auc"]["ridge"],
             rho_raw=r["final_spearman"]["raw"], rho_cal=r["final_spearman"]["calibrated"]))
     table = []
-    for (model, policy, line, mode, start, random_seeds), v in sorted(out.items()):
+    for (model, ensemble, policy, line, mode, start, random_seeds), v in sorted(out.items()):
         g = np.array([x["gain"] for x in v])
         fg = np.array([x["final_gain"] for x in v])
         sd = np.array([x["rand_sd"] for x in v], dtype=float)
         table.append(dict(
             split_mode=mode, start_seed=start, random_seeds=list(random_seeds),
-            model=model, policy=policy, dataset=line, n_split_seeds=len(v), seeds=[x["seed"] for x in v],
+            model=model, ensemble=ensemble, policy=policy, dataset=line, n_split_seeds=len(v), seeds=[x["seed"] for x in v],
             selected_alc_mean=float(np.mean([x["alc"] for x in v])),
             random_alc_mean=float(np.mean([x["rand_alc"] for x in v])),
             alc_gain_mean=g.mean(), alc_gain_sd=g.std(ddof=1) if len(g) > 1 else None,
