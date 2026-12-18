@@ -1,0 +1,111 @@
+{
+  "dataset": "79766954:620e1b0352f02d0f",
+  "line": "K562",
+  "config": {
+    "split_seed": 20261218,
+    "model_seeds": [
+      20261218,
+      7,
+      101
+    ],
+    "fold_seed": 1701,
+    "folds": 3,
+    "epochs": 12,
+    "rank": 128,
+    "tree_seed": 87,
+    "xgb": {
+      "n_estimators": 80,
+      "max_depth": 4,
+      "learning_rate": 0.06,
+      "min_child_weight": 6,
+      "subsample": 0.85,
+      "colsample_bytree": 0.8,
+      "reg_lambda": 5,
+      "max_bin": 64
+    },
+    "reference": "run_20261218T085512Z",
+    "blend_grid": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        5,
+        4,
+        1
+      ],
+      [
+        4,
+        5,
+        1
+      ],
+      [
+        3,
+        6,
+        1
+      ],
+      [
+        2,
+        7,
+        1
+      ],
+      [
+        1,
+        8,
+        1
+      ],
+      [
+        3,
+        5,
+        2
+      ],
+      [
+        2,
+        6,
+        2
+      ],
+      [
+        6,
+        2,
+        2
+      ],
+      [
+        5,
+        2,
+        3
+      ],
+      [
+        2,
+        4,
+        4
+      ],
+      [
+        2,
+        2,
+        6
+      ]
+    ],
+    "calibrations": [
+      "raw",
+      "consensus",
+      "light_tail"
+    ],
+    "robustness_seeds": [
+      7,
+      101,
+      9137
+    ]
+  },
+  "cell_eval2": "0.22.0",
+  "xgboost": "3.0.0",
+  "torch": "2.7.0+cu118",
+  "numpy": "2.4.6",
+  "sklearn": "1.9.1",
+  "code_sha256": "06aef58072be14b3db1e1f4223357f2d7360ea7a45abf9b32163a2e4b189f27b",
+  "selection": "OOF training folds for blend, validation for correction only",
+  "panel": "dev",
+  "final_scored": false,
+  "de_source": "control z, BH 5%, abs shift",
+  "official_wilcoxon_des": null
+}

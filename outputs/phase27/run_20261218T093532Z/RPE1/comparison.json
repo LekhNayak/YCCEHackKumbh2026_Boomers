@@ -1,0 +1,10 @@
+{
+  "source": "Verified archived Phase 2.6 prediction and target order",
+  "reference": "run_20261218T085512Z",
+  "n_train": 1077,
+  "n_validation": 359,
+  "n_dev": 359,
+  "omitted_target_columns": 317,
+  "n_panel_genes": 8747,
+  "checkpoint_verified": true
+}

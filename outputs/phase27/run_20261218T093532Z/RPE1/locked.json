@@ -1,0 +1,44 @@
+{
+  "weights": [
+    0.1,
+    0.8,
+    0.1
+  ],
+  "order": [
+    "mlp",
+    "kernel",
+    "xgboost"
+  ],
+  "correction": "raw",
+  "validation": {
+    "chosen": "raw",
+    "scores": {
+      "raw": {
+        "pds_cosine": 0.5802197289180062,
+        "mae": 0.15469607710838318,
+        "des_offtarget_proxy": 0.06480489711014778
+      },
+      "consensus": {
+        "pds_cosine": 0.5759947713231975,
+        "mae": 0.1544780731201172,
+        "des_offtarget_proxy": 0.06412313515913086
+      },
+      "light_tail": {
+        "pds_cosine": 0.5781500443503835,
+        "mae": 0.15461555123329163,
+        "des_offtarget_proxy": 0.061186274380692005
+      },
+      "mean": {
+        "pds_cosine": 0.5,
+        "mae": 0.16016161441802979,
+        "des_offtarget_proxy": 0.006956649919674109
+      },
+      "ridge": {
+        "pds_cosine": 0.5311619800501082,
+        "mae": 0.15947850048542023,
+        "des_offtarget_proxy": 0.03456807409600838
+      }
+    },
+    "passed_filter": true
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "mean": {
+    "difference": {
+      "pds_cosine": 0.07678062899737015,
+      "pds_l1": 0.08455361727953181,
+      "mae": -0.006084454828573449,
+      "des_overlap_proxy": 0.09567347768209479,
+      "des_offtarget_proxy": 0.07733455839077323,
+      "direction_at_de_proxy": 0.00614075779315193,
+      "delta_pearson_degs_proxy": 0.034201431988765685
+    },
+    "wins": {
+      "pds_cosine": true,
+      "pds_l1": true,
+      "mae": true,
+      "des_overlap_proxy": true,
+      "des_offtarget_proxy": true
+    }
+  },
+  "ridge": {
+    "difference": {
+      "pds_cosine": 0.049368979629946685,
+      "pds_l1": 0.04641228739048553,
+      "mae": -0.005472189486554979,
+      "des_overlap_proxy": 0.06100452255793519,
+      "des_offtarget_proxy": 0.04252430131256888,
+      "direction_at_de_proxy": 0.022150161967520066,
+      "delta_pearson_degs_proxy": 0.05004135645244001
+    },
+    "wins": {
+      "pds_cosine": true,
+      "pds_l1": true,
+      "mae": true,
+      "des_overlap_proxy": true,
+      "des_offtarget_proxy": true
+    }
+  },
+  "phase26": {
+    "difference": {
+      "pds_cosine": -0.00494078834752032,
+      "pds_l1": -0.009461415166275078,
+      "mae": -0.0015468276672908343,
+      "des_overlap_proxy": -0.01828762051680878,
+      "des_offtarget_proxy": -0.014472914791420932,
+      "direction_at_de_proxy": -0.006936037372044623,
+      "delta_pearson_degs_proxy": 9.926500980694808e-05
+    },
+    "wins": {
+      "pds_cosine": false,
+      "pds_l1": false,
+      "mae": true,
+      "des_overlap_proxy": false,
+      "des_offtarget_proxy": false
+    }
+  },
+  "official_cell_level_gate": "UNVERIFIED"
+}
