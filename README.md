@@ -176,3 +176,7 @@ used automatically when present, and helps most in the Phase 2 loop.
 
 The five-way split reserves a **`final`** partition that is read only when
 `run_phase15.py --score-final` is passed. Phase 2 never touches it.
+
+## Stage 2 ensemble comparison
+
+See the [paired ensemble comparison](docs/ENSEMBLE_SWEEP.md) for the six MLP and kernel ridge configurations, the historical and fresh split seeds, and how to read the results.
