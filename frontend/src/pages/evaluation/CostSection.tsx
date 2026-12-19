@@ -6,6 +6,7 @@ import { Empty, Notice, Stat } from '../../components/ui'
 import { fmt, fmtSigned, modelLabel, policyLabel } from '../../lib/format'
 import { parseArchive, type SplitLine } from './archive'
 import { dollars, fmtMoney, labelsSaved, maeReduction, netAvoided, withinNoise } from './cost'
+import { useCostAssumptions } from '../../state/costAssumptions'
 import { SectionHead } from './SectionHead'
 
 const BASELINES = ['mean', 'ridge']
@@ -155,11 +156,7 @@ function Stage2Cost({ rate }: { rate: number | null }) {
 }
 
 export function CostSection() {
-  const [raw, setRaw] = useState('')
-  const parsed = raw.trim() === '' ? NaN : Number(raw)
-  const rate = Number.isFinite(parsed) && parsed >= 0 ? parsed : null
-  const [validate, setValidate] = useState('10')
-  const validatePct = validate.trim() === '' ? 0 : Number(validate)
+  const { rate: raw, setRate: setRaw, validate, setValidate, rateValue: rate, validatePct } = useCostAssumptions()
   const input = (
     <div className="eval-controls">
       <label>
@@ -169,7 +166,7 @@ export function CostSection() {
       </label>
       <label>
         <span className="xs muted">Cost per experiment (assumption)</span>
-        <input className="field" type="number" min={0} inputMode="decimal" placeholder="e.g. 1500"
+        <input className="field" type="number" min={0} inputMode="decimal"
           value={raw} onChange={e => setRaw(e.target.value)} aria-label="Cost per experiment in dollars" />
       </label>
     </div>
@@ -177,7 +174,7 @@ export function CostSection() {
   return (
     <section className="card eval-section" data-tour="eval-cost">
       <SectionHead chip="Impact" title="What our decisions save" aside={input} />
-      <p className="eval-sub">Counts come from the data; the validation share and the dollar rate are your assumptions. Dollars appear only once you enter a rate.</p>
+      <p className="eval-sub">Counts come from the data. The validation share and the rate are assumptions, shared with the Overview. $30 is a published lower-bound estimate per perturbation (<a href="https://www.biorxiv.org/content/10.1101/2023.12.12.571389v1.full" target="_blank" rel="noreferrer">Huang et al. 2023</a>); use your lab's quote.</p>
       <h3 className="label-micro">Stage 1 · predicting instead of running the experiment</h3>
       <Stage1Cost rate={rate} validatePct={validatePct} />
       <h3 className="label-micro">Stage 2 · choosing which genes to label</h3>

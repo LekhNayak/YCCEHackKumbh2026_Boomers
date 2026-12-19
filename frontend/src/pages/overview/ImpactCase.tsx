@@ -1,13 +1,12 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { ArrowRight, FlaskConical, Target, TrendingDown } from 'lucide-react'
 import { Card, Notice } from '../../components/ui'
 import { fmt, fmtSigned, modelLabel } from '../../lib/format'
 import { useApp } from '../../state/app'
 import { bestModel } from '../predict/explorerData'
 import { useSim } from '../../state/sim'
-
-const inr = (v: number) => `₹${Math.round(v).toLocaleString('en-IN')}`
-const PRESETS = [{ label: 'Conservative', pct: 5 }, { label: 'Target', pct: 15 }, { label: 'Optimistic', pct: 30 }]
+import { useCostAssumptions } from '../../state/costAssumptions'
+import { dollars, fmtMoney, netAvoided } from '../evaluation/cost'
 
 /** The business case. Savings are a scenario the user controls, never presented as a measurement. */
 export function ImpactCase() {
@@ -16,17 +15,16 @@ export function ImpactCase() {
   const fixed = state?.fixed ?? { initial: 300, batch: 20, rounds: 10 }
   const planned = fixed.initial + fixed.batch * fixed.rounds        // labelled targets per screen in this protocol
   const library = state?.partition?.total
-  const [cost, setCost] = useState(20000)
+  const { rate, setRate, validate, setValidate, rateValue, validatePct } = useCostAssumptions()
   const [screens, setScreens] = useState(4)
-  const [pct, setPct] = useState(5)
-
-  const money = useMemo(() => {
-    const avoided = (planned * pct) / 100
-    return { avoided, perScreen: avoided * cost, yearly: avoided * cost * screens }
-  }, [planned, pct, cost, screens])
+  const [targets, setTargets] = useState('')
 
   const ev = evaluations[`${line}:${stage1.name ?? bestModel(config, line)}`]
     ?? Object.values(evaluations).find(e => e.cell_line === line)
+  // Same arithmetic as the Evaluation page: predicted targets minus the share still checked in the lab.
+  const predicted = targets.trim() === '' ? (ev?.n ?? planned) : Math.max(0, Math.round(Number(targets)) || 0)
+  const { checked, net } = netAvoided(predicted, validatePct)
+  const perScreen = dollars(net, rateValue)
   const cmp = state?.comparison
   const gain = cmp?.pds_gain_auc_absolute
   const sd = cmp?.random_auc_sd
@@ -52,27 +50,21 @@ export function ImpactCase() {
         </div>
 
         <div className="impact-calc">
-          <div className="label-micro">Savings estimator · scenario, not a measurement</div>
-          <div className="impact-presets" role="group" aria-label="Share of experiments avoided">
-            {PRESETS.map(p => (
-              <button key={p.pct} type="button" className={`impact-preset ${pct === p.pct ? 'on' : ''}`} onClick={() => setPct(p.pct)}>
-                <b>{p.pct}%</b><span>{p.label}</span>
-              </button>
-            ))}
-          </div>
-          <label className="impact-field">
-            <span>Experiments avoided: <b className="tnum">{pct}%</b> of {planned} per screen</span>
-            <input type="range" min={0} max={40} step={1} value={pct} onChange={e => setPct(+e.target.value)} />
-          </label>
+          <div className="label-micro">Savings estimator · net of lab validation</div>
           <div className="impact-inputs">
-            <label><span>Cost per perturbation (₹)</span><input className="field" type="number" min={0} step={1000} value={cost} onChange={e => setCost(Math.max(0, +e.target.value))} /></label>
+            <label><span>Targets predicted per screen</span><input className="field" type="number" min={0} step={1} placeholder={String(ev?.n ?? planned)} value={targets} onChange={e => setTargets(e.target.value)} /></label>
+            <label><span>Validated in the lab (%)</span><input className="field" type="number" min={0} max={100} step={1} value={validate} onChange={e => setValidate(e.target.value)} /></label>
+            <label><span>Cost per experiment ($)</span><input className="field" type="number" min={0} step={5} value={rate} onChange={e => setRate(e.target.value)} /></label>
             <label><span>Screens per year</span><input className="field" type="number" min={1} step={1} value={screens} onChange={e => setScreens(Math.max(1, +e.target.value))} /></label>
           </div>
           <div className="impact-result" aria-live="polite">
-            <div><span className="label-micro">Per screen</span><b className="tnum">{inr(money.perScreen)}</b><span className="xs muted">{Math.round(money.avoided)} fewer experiments</span></div>
-            <div><span className="label-micro">Per year</span><b className="tnum">{inr(money.yearly)}</b><span className="xs muted">{screens} screens</span></div>
+            <div><span className="label-micro">Per screen</span><b className="tnum">{fmtMoney(perScreen)}</b><span className="xs muted">{net} fewer experiments ({predicted} predicted − {checked} checked)</span></div>
+            <div><span className="label-micro">Per year</span><b className="tnum">{fmtMoney(perScreen === null ? null : perScreen * screens)}</b><span className="xs muted">{screens} screens</span></div>
           </div>
-          <p className="xs faint">Savings = {planned} × {pct}% × cost × screens. Cost is an assumption: use your lab's quote.</p>
+          <p className="xs faint">
+            Savings = (predicted − checked) × cost × screens. Defaults match the Evaluation page: {ev ? `${ev.n} held-out targets` : `${planned} labelled targets (run the Stage 1 scores for the held-out count)`}, $30 per perturbation is a published lower bound
+            (<a href="https://www.biorxiv.org/content/10.1101/2023.12.12.571389v1.full" target="_blank" rel="noreferrer">Huang et al. 2023</a>). Use your lab's quote.
+          </p>
         </div>
       </div>
 
@@ -82,7 +74,7 @@ export function ImpactCase() {
           <li>Stage 1: {ev ? <>PDS <b>{fmt(ev.scores.full.pds_cosine)}</b> against <b>{fmt(ev.scores.mean.pds_cosine)}</b> for Perturbation-Mean and <b>{fmt(ev.scores.ridge.pds_cosine)}</b> for Ridge-Linear ({modelLabel(ev.model)}, held-out development targets).</> : <>not computed yet. Run the Stage 1 scores below.</>}</li>
           <li>Stage 2: {cmp && gain !== undefined && gain !== null ? <>this run's ALC-AUC gain over Random is <b>{fmtSigned(gain, 4)}</b>{sd !== null && sd !== undefined && Math.abs(gain) < sd ? ', within Random seed variation.' : '.'}</> : <>no run yet. Open the Active Learning Lab.</>}</li>
         </ul>
-        <Notice>Archived benchmarks show the gain over Random is small and varies by split, so start with the conservative scenario.</Notice>
+        <Notice>Archived benchmarks show the gain over Random is small and varies by split, so these savings come from Stage 1 predictions, not from Stage 2 label choice.</Notice>
       </div>
     </Card>
   )
