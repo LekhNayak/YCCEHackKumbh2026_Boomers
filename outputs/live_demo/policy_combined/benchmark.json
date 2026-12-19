@@ -1,0 +1,102 @@
+[
+  {
+    "dataset": "K562",
+    "config": {
+      "dataset": "K562",
+      "model": "phase30",
+      "policy": "combined",
+      "split_seed": 2026,
+      "start_seed": 20261218,
+      "random_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "initial": 300,
+      "batch": 20,
+      "rounds": 10,
+      "split_mode": "random",
+      "ensemble": "dynamic"
+    },
+    "seconds": 68.85029149998445,
+    "alc_auc": {
+      "selected": 0.6082046773794346,
+      "random:0": 0.6060921279367881,
+      "random:1": 0.5995834442436384,
+      "random:2": 0.6037028864698768,
+      "random:3": 0.6021822478133158,
+      "random:4": 0.6090405908367074,
+      "ridge": 0.5672729374185684,
+      "mean": 0.5
+    },
+    "random_mean": 0.6041202594600652,
+    "random_sd": 0.0036266619572735185,
+    "gain": 0.004084417919369421,
+    "final_pds": {
+      "selected": 0.6164313033245071,
+      "random:0": 0.6131215063253898,
+      "random:1": 0.6095280124406338,
+      "random:2": 0.6109570041608876,
+      "random:3": 0.6053671247846004,
+      "random:4": 0.6172298575211197,
+      "ridge": 0.56683688479805,
+      "mean": 0.5
+    },
+    "final_spearman": {
+      "raw": 0.21852171132487647,
+      "calibrated": 0.21852171132487647
+    }
+  },
+  {
+    "dataset": "RPE1",
+    "config": {
+      "dataset": "RPE1",
+      "model": "phase30",
+      "policy": "combined",
+      "split_seed": 2026,
+      "start_seed": 20261218,
+      "random_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "initial": 300,
+      "batch": 20,
+      "rounds": 10,
+      "split_mode": "random",
+      "ensemble": "dynamic"
+    },
+    "seconds": 79.81233990000328,
+    "alc_auc": {
+      "selected": 0.5579796973799558,
+      "random:0": 0.557845695246296,
+      "random:1": 0.5582969798512661,
+      "random:2": 0.5577605390516799,
+      "random:3": 0.5568320339449018,
+      "random:4": 0.555263776716135,
+      "ridge": 0.5210193153269047,
+      "mean": 0.5
+    },
+    "random_mean": 0.5571998049620557,
+    "random_sd": 0.001206114692526974,
+    "gain": 0.0007798924179001077,
+    "final_pds": {
+      "selected": 0.5602153716873376,
+      "random:0": 0.5611257216663296,
+      "random:1": 0.5639034562176125,
+      "random:2": 0.5640979754438928,
+      "random:3": 0.5603243024540545,
+      "random:4": 0.558620314031839,
+      "ridge": 0.5189306111016013,
+      "mean": 0.5
+    },
+    "final_spearman": {
+      "raw": 0.03525627861557389,
+      "calibrated": 0.26401203865153494
+    }
+  }
+]

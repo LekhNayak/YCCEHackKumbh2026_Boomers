@@ -21,7 +21,7 @@ const worseRun = {
 
 const calibrated = {
   K562: {
-    means: { gain: 0.03, calibrated_hybrid: 0.61, random_mean_5: 0.58, ridge: 0.55 },
+    means: { gain: 0.03, calibrated_hybrid: 0.61, hybrid: 0.612, random_mean_5: 0.58, ridge: 0.55 },
     gain_sd: 0.01,
     wins: 4,
     splits: [{ seed: 1, gain: 0.02 }, { seed: 2, gain: 0.05 }],
@@ -76,7 +76,7 @@ describe('parseArchive: calibrated comparison', () => {
     const archive = parseArchive([{ id: 'calibrated_comparison', path: 'x', data: calibrated }] as BenchmarkSource[])
     expect(archive.skipped).toEqual([])
     expect(archive.splits).toEqual([{
-      dataset: 'K562', selected: 0.61, random: 0.58, ridge: 0.55,
+      dataset: 'K562', selected: 0.61, hybrid: 0.612, random: 0.58, ridge: 0.55,
       gain: 0.03, gainSd: 0.01, wins: 4, n: 2,
       splitGains: [{ seed: 1, gain: 0.02 }, { seed: 2, gain: 0.05 }],
     }])

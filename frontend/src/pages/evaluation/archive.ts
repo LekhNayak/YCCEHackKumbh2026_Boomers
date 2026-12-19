@@ -25,7 +25,7 @@ export interface ArchiveRun {
   rhoRaw: number | null; rhoCal: number | null
 }
 export interface SplitLine {
-  dataset: string; selected: number | null; random: number | null; ridge: number | null
+  dataset: string; selected: number | null; hybrid: number | null; random: number | null; ridge: number | null
   gain: number | null; gainSd: number | null; wins: number; n: number
   splitGains: { seed: number | null; gain: number | null }[]
 }
@@ -62,7 +62,7 @@ function parseSplit(dataset: string, v: unknown): SplitLine | null {
   if (gain === null || wins === null || !Array.isArray(v.splits)) return null
   const splits = (v.splits as unknown[]).filter(isObj)
   return {
-    dataset, selected: num(m.calibrated_hybrid), random: num(m.random_mean_5), ridge: num(m.ridge),
+    dataset, selected: num(m.calibrated_hybrid), hybrid: num(m.hybrid), random: num(m.random_mean_5), ridge: num(m.ridge),
     gain, gainSd: num(v.gain_sd), wins, n: splits.length,
     splitGains: splits.map(s => ({ seed: num(s.seed), gain: num(s.gain) })),
   }
