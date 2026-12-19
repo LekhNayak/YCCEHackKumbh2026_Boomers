@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="860" viewBox="0 0 1600 860" font-family="Roboto, Poppins, Calibri, sans-serif">
+<rect width="1600" height="860" fill="#FFFFFF"/>
+<circle cx="46" cy="44" r="17" fill="#0039D3"/><circle cx="46" cy="44" r="7" fill="#FFFFFF"/>
+<text x="76" y="56" font-size="34" font-weight="700" fill="#0E1A3F">VCNext — biologist triage</text>
+<rect x="1130" y="24" width="446" height="40" rx="20" fill="#EDF0F6"/>
+<text x="1152" y="51" font-size="18" fill="#56617F">live oracle swap · K562 to RPE1 mid-session</text>
+<rect x="24.0" y="92" width="505.3333333333333" height="548" rx="10" fill="#FFFFFF" stroke="#DDE5F4" stroke-width="2"/>
+<rect x="24.0" y="92" width="505.3333333333333" height="46" rx="10" fill="#EDF0F6"/>
+<rect x="24.0" y="124" width="505.3333333333333" height="14" fill="#EDF0F6"/>
+<text x="44.0" y="122" font-size="19" font-weight="700" fill="#56617F" letter-spacing="1.2">PREDICT</text>
+<text x="44.0" y="168" font-size="18" fill="#56617F">PDS-cosine, K562 dev panel</text>
+<text x="50.0" y="214" font-size="17" font-weight="700" fill="#0E1A3F">vcnext</text>
+<rect x="50.0" y="224" width="355" height="22" rx="5" fill="#EDF0F6"/>
+<rect x="50.0" y="224" width="285" height="22" rx="5" fill="#0039D3"/>
+<text x="503.33333333333326" y="241" font-size="18" font-weight="700" fill="#56617F" text-anchor="end">0.802</text>
+<text x="50.0" y="282" font-size="17" font-weight="700" fill="#0E1A3F">phase30</text>
+<rect x="50.0" y="292" width="355" height="22" rx="5" fill="#EDF0F6"/>
+<rect x="50.0" y="292" width="237" height="22" rx="5" fill="#8FA6D8"/>
+<text x="503.33333333333326" y="309" font-size="18" font-weight="700" fill="#56617F" text-anchor="end">0.667</text>
+<text x="50.0" y="350" font-size="17" font-weight="700" fill="#0E1A3F">Ridge-Linear</text>
+<rect x="50.0" y="360" width="355" height="22" rx="5" fill="#EDF0F6"/>
+<rect x="50.0" y="360" width="201" height="22" rx="5" fill="#B9C4D8"/>
+<text x="503.33333333333326" y="377" font-size="18" font-weight="700" fill="#56617F" text-anchor="end">0.567</text>
+<text x="50.0" y="418" font-size="17" font-weight="700" fill="#0E1A3F">Perturbation-Mean</text>
+<rect x="50.0" y="428" width="355" height="22" rx="5" fill="#EDF0F6"/>
+<rect x="50.0" y="428" width="178" height="22" rx="5" fill="#C9D0DC"/>
+<text x="503.33333333333326" y="445" font-size="18" font-weight="700" fill="#56617F" text-anchor="end">0.500</text>
+<text x="50.0" y="474" font-size="17" fill="#56617F">both mandatory baselines cleared</text>
+<rect x="50.0" y="498" width="453.3333333333333" height="118" rx="8" fill="#EEF3FF" stroke="#DDE5F4"/>
+<text x="70.0" y="532" font-size="20" font-weight="700" fill="#0E1A3F">Also reported</text>
+<text x="70.0" y="562" font-size="18" fill="#56617F">MAE 0.110 · PDS-L1 0.705</text>
+<text x="70.0" y="590" font-size="18" fill="#56617F">8,563 readout genes per target</text>
+<rect x="547.3333333333333" y="92" width="505.3333333333333" height="548" rx="10" fill="#FFFFFF" stroke="#DDE5F4" stroke-width="2"/>
+<rect x="547.3333333333333" y="92" width="505.3333333333333" height="46" rx="10" fill="#EDF0F6"/>
+<rect x="547.3333333333333" y="124" width="505.3333333333333" height="14" fill="#EDF0F6"/>
+<text x="567.3333333333333" y="122" font-size="19" font-weight="700" fill="#56617F" letter-spacing="1.2">TRUST IT</text>
+<text x="567.3333333333333" y="168" font-size="18" fill="#56617F">Calibrated per-gene σ</text>
+<text x="575.3333333333333" y="216" font-size="18" fill="#0E1A3F" font-weight="700">vcnext</text>
+<rect x="697.3333333333333" y="198" width="255" height="22" rx="5" fill="#EDF0F6"/>
+<rect x="697.3333333333333" y="198" width="222" height="22" rx="5" fill="#0039D3"/>
+<text x="1018.6666666666665" y="216" font-size="18" fill="#56617F" text-anchor="end">0.391</text>
+<text x="575.3333333333333" y="262" font-size="18" fill="#0E1A3F" font-weight="700">phase30</text>
+<rect x="697.3333333333333" y="244" width="255" height="22" rx="5" fill="#EDF0F6"/>
+<rect x="697.3333333333333" y="244" width="119" height="22" rx="5" fill="#8FA6D8"/>
+<text x="1018.6666666666665" y="262" font-size="18" fill="#56617F" text-anchor="end">0.209</text>
+<text x="575.3333333333333" y="308" font-size="18" fill="#0E1A3F" font-weight="700">phase26</text>
+<rect x="697.3333333333333" y="290" width="255" height="22" rx="5" fill="#EDF0F6"/>
+<rect x="697.3333333333333" y="290" width="135" height="22" rx="5" fill="#8FA6D8"/>
+<text x="1018.6666666666665" y="308" font-size="18" fill="#56617F" text-anchor="end">0.238</text>
+<text x="575.3333333333333" y="350" font-size="17" fill="#56617F">ρ between σ and real error, K562</text>
+<rect x="575.3333333333333" y="382" width="449.3333333333333" height="118" rx="8" fill="#FFF1E7" stroke="#C44A00" stroke-width="2"/>
+<text x="595.3333333333333" y="416" font-size="20" font-weight="700" fill="#C44A00">Significance calls</text>
+<text x="595.3333333333333" y="446" font-size="18" fill="#56617F">BH at α = 0.05 → 604 called</text>
+<text x="595.3333333333333" y="472" font-size="18" fill="#56617F">607 actually observed</text>
+<rect x="1070.6666666666665" y="92" width="505.3333333333333" height="548" rx="10" fill="#FFFFFF" stroke="#DDE5F4" stroke-width="2"/>
+<rect x="1070.6666666666665" y="92" width="505.3333333333333" height="46" rx="10" fill="#EDF0F6"/>
+<rect x="1070.6666666666665" y="124" width="505.3333333333333" height="14" fill="#EDF0F6"/>
+<text x="1090.6666666666665" y="122" font-size="19" font-weight="700" fill="#56617F" letter-spacing="1.2">CHOOSE</text>
+<text x="1090.6666666666665" y="168" font-size="18" fill="#56617F">10 rounds × 20 genes</text>
+<rect x="1098.6666666666665" y="196" width="449.3333333333333" height="46" rx="8" fill="#EEF3FF" stroke="#DDE5F4"/>
+<circle cx="1124.6666666666665" cy="219.0" r="9" fill="#0039D3"/>
+<text x="1146.6666666666665" y="226.0" font-size="19" font-weight="700" fill="#0E1A3F">Round 1</text>
+<text x="1541.9999999999998" y="226.0" font-size="17" fill="#56617F" text-anchor="end">20 genes picked</text>
+<rect x="1098.6666666666665" y="254" width="449.3333333333333" height="46" rx="8" fill="#EEF3FF" stroke="#DDE5F4"/>
+<circle cx="1124.6666666666665" cy="277.0" r="9" fill="#0039D3"/>
+<text x="1146.6666666666665" y="284.0" font-size="19" font-weight="700" fill="#0E1A3F">Round 2</text>
+<text x="1541.9999999999998" y="284.0" font-size="17" fill="#56617F" text-anchor="end">20 revealed, refit</text>
+<rect x="1098.6666666666665" y="312" width="449.3333333333333" height="46" rx="8" fill="#EEF3FF" stroke="#DDE5F4"/>
+<circle cx="1124.6666666666665" cy="335.0" r="9" fill="#0039D3"/>
+<text x="1146.6666666666665" y="342.0" font-size="19" font-weight="700" fill="#0E1A3F">…</text>
+<text x="1541.9999999999998" y="342.0" font-size="17" fill="#56617F" text-anchor="end">budget 200 total</text>
+<rect x="1098.6666666666665" y="370" width="449.3333333333333" height="46" rx="8" fill="#EEF3FF" stroke="#DDE5F4"/>
+<circle cx="1124.6666666666665" cy="393.0" r="9" fill="#0039D3"/>
+<text x="1146.6666666666665" y="400.0" font-size="19" font-weight="700" fill="#0E1A3F">Round 10</text>
+<text x="1541.9999999999998" y="400.0" font-size="17" fill="#56617F" text-anchor="end">500 labels held</text>
+<rect x="1098.6666666666665" y="442" width="449.3333333333333" height="118" rx="8" fill="#E8F5EE" stroke="#1E7B4F" stroke-width="2"/>
+<text x="1118.6666666666665" y="476" font-size="20" font-weight="700" fill="#1E7B4F">Scored against random</text>
+<text x="1118.6666666666665" y="506" font-size="18" fill="#56617F">Uniform Random, 5 mandated seeds</text>
+<rect x="24.0" y="662" width="374.5" height="174" rx="9" fill="#EEF3FF" stroke="#DDE5F4" stroke-width="1.6"/>
+<text x="46.0" y="745.0" font-size="26" font-weight="700" fill="#0E1A3F">2,057 × 8,563</text>
+<text x="46.0" y="775.0" font-size="16" fill="#56617F">predicted values per cell line</text>
+<rect x="416.5" y="662" width="374.5" height="174" rx="9" fill="#EEF3FF" stroke="#DDE5F4" stroke-width="1.6"/>
+<text x="438.5" y="745.0" font-size="26" font-weight="700" fill="#0E1A3F">5 / 5</text>
+<text x="438.5" y="775.0" font-size="16" fill="#56617F">split seeds on every shipped gate</text>
+<rect x="809.0" y="662" width="374.5" height="174" rx="9" fill="#EEF3FF" stroke="#DDE5F4" stroke-width="1.6"/>
+<text x="831.0" y="745.0" font-size="26" font-weight="700" fill="#0E1A3F">CPU only</text>
+<text x="831.0" y="775.0" font-size="16" fill="#56617F">no GPU · 7 GB RAM · no PyG</text>
+<rect x="1201.5" y="662" width="374.5" height="174" rx="9" fill="#EEF3FF" stroke="#DDE5F4" stroke-width="1.6"/>
+<text x="1223.5" y="745.0" font-size="26" font-weight="700" fill="#0E1A3F">cell-eval2 0.22.0</text>
+<text x="1223.5" y="775.0" font-size="16" fill="#56617F">native scoring, not a re-implementation</text>
+</svg>
