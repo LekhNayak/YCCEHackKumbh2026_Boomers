@@ -1,0 +1,1572 @@
+{
+  "arms": {
+    "gnn": {
+      "layers": 2,
+      "use_degree": true,
+      "use_go": true,
+      "use_spectral": true
+    },
+    "gnn_nogo": {
+      "layers": 2,
+      "use_degree": true,
+      "use_go": false,
+      "use_spectral": true
+    },
+    "mlp": {
+      "layers": 0,
+      "use_degree": false,
+      "use_go": true,
+      "use_spectral": false
+    }
+  },
+  "elapsed_s": 1261.3,
+  "epochs": 300,
+  "graph": {
+    "genes_without_go": 2059,
+    "isolated_nodes": 1368,
+    "n_edges_undirected": 233357,
+    "n_go_annotations": 472711,
+    "n_go_terms_kept": 10681,
+    "n_go_terms_seen": 20684,
+    "n_nodes": 16213,
+    "n_symbols_unresolved": 20364
+  },
+  "lines": {
+    "K562": {
+      "arms": {
+        "gnn": {
+          "gain": 2.8,
+          "gain_sweep": [
+            {
+              "eligible": true,
+              "gain": 1.0,
+              "no_mae_cost": true,
+              "val_mae": 0.1129528358578682,
+              "val_pds_cosine": 0.584562686504434,
+              "val_pds_l1": 0.5237569873492204
+            },
+            {
+              "eligible": true,
+              "gain": 1.2,
+              "no_mae_cost": true,
+              "val_mae": 0.11244022846221924,
+              "val_pds_cosine": 0.6021203715378473,
+              "val_pds_l1": 0.529126213592233
+            },
+            {
+              "eligible": true,
+              "gain": 1.4,
+              "no_mae_cost": true,
+              "val_mae": 0.11203881353139877,
+              "val_pds_cosine": 0.6226621275164964,
+              "val_pds_l1": 0.5345479762955491
+            },
+            {
+              "eligible": true,
+              "gain": 1.6,
+              "no_mae_cost": true,
+              "val_mae": 0.11175033450126648,
+              "val_pds_cosine": 0.6482473836842769,
+              "val_pds_l1": 0.5404005379733535
+            },
+            {
+              "eligible": true,
+              "gain": 1.8,
+              "no_mae_cost": true,
+              "val_mae": 0.1115737035870552,
+              "val_pds_cosine": 0.6685369646534696,
+              "val_pds_l1": 0.5463161434035221
+            },
+            {
+              "eligible": true,
+              "gain": 2.0,
+              "no_mae_cost": true,
+              "val_mae": 0.11150731891393661,
+              "val_pds_cosine": 0.685947547598033,
+              "val_pds_l1": 0.5527781280208465
+            },
+            {
+              "eligible": true,
+              "gain": 2.4,
+              "no_mae_cost": true,
+              "val_mae": 0.11170066893100739,
+              "val_pds_cosine": 0.712058168368848,
+              "val_pds_l1": 0.5654919514142814
+            },
+            {
+              "eligible": true,
+              "gain": 2.8,
+              "no_mae_cost": true,
+              "val_mae": 0.11231203377246857,
+              "val_pds_cosine": 0.7285125877358888,
+              "val_pds_l1": 0.5779325852141386
+            },
+            {
+              "eligible": false,
+              "gain": 3.2,
+              "no_mae_cost": false,
+              "val_mae": 0.1133173406124115,
+              "val_pds_cosine": 0.7400390871264658,
+              "val_pds_l1": 0.5892699533476232
+            },
+            {
+              "eligible": false,
+              "gain": 3.6,
+              "no_mae_cost": false,
+              "val_mae": 0.11468570679426193,
+              "val_pds_cosine": 0.747793468667255,
+              "val_pds_l1": 0.6002921027192872
+            },
+            {
+              "eligible": false,
+              "gain": 4.0,
+              "no_mae_cost": false,
+              "val_mae": 0.11639102548360825,
+              "val_pds_cosine": 0.7529315344849327,
+              "val_pds_l1": 0.6103055520531249
+            },
+            {
+              "eligible": false,
+              "gain": 5.0,
+              "no_mae_cost": false,
+              "val_mae": 0.1219807118177414,
+              "val_pds_cosine": 0.7598558399529274,
+              "val_pds_l1": 0.6344513092085907
+            },
+            {
+              "eligible": false,
+              "gain": 6.0,
+              "no_mae_cost": false,
+              "val_mae": 0.12921778857707977,
+              "val_pds_cosine": 0.7638486109359897,
+              "val_pds_l1": 0.6513575421342411
+            },
+            {
+              "eligible": false,
+              "gain": 8.0,
+              "no_mae_cost": false,
+              "val_mae": 0.14764361083507538,
+              "val_pds_cosine": 0.7673790610683815,
+              "val_pds_l1": 0.6715840793510696
+            },
+            {
+              "eligible": false,
+              "gain": 10.0,
+              "no_mae_cost": false,
+              "val_mae": 0.16985787451267242,
+              "val_pds_cosine": 0.7680094985920228,
+              "val_pds_l1": 0.6873660320262263
+            },
+            {
+              "eligible": false,
+              "gain": 12.0,
+              "no_mae_cost": false,
+              "val_mae": 0.19457928836345673,
+              "val_pds_cosine": 0.7683037027697223,
+              "val_pds_l1": 0.6970117261379398
+            },
+            {
+              "eligible": false,
+              "gain": 16.0,
+              "no_mae_cost": false,
+              "val_mae": 0.2484927475452423,
+              "val_pds_cosine": 0.7682826881856009,
+              "val_pds_l1": 0.7108603370739294
+            },
+            {
+              "eligible": false,
+              "gain": 20.0,
+              "no_mae_cost": false,
+              "val_mae": 0.3057190775871277,
+              "val_pds_cosine": 0.7680935569285084,
+              "val_pds_l1": 0.7209053082839492
+            }
+          ],
+          "n_features": 322,
+          "per_seed": [
+            {
+              "best_epoch": 7,
+              "dev_pds_cosine_g1": 0.5869793636783929,
+              "dev_pds_l1_g1": 0.5198587819947044,
+              "seed": 0,
+              "val_cos": 0.5355
+            },
+            {
+              "best_epoch": 12,
+              "dev_pds_cosine_g1": 0.6422372126255621,
+              "dev_pds_l1_g1": 0.5354831252889506,
+              "seed": 1,
+              "val_cos": 0.5323
+            },
+            {
+              "best_epoch": 8,
+              "dev_pds_cosine_g1": 0.6020047913251797,
+              "dev_pds_l1_g1": 0.5230109696129114,
+              "seed": 2,
+              "val_cos": 0.5405
+            }
+          ]
+        },
+        "gnn_nogo": {
+          "gain": 1.0,
+          "gain_sweep": [
+            {
+              "eligible": true,
+              "gain": 1.0,
+              "no_mae_cost": true,
+              "val_mae": 0.11204198747873306,
+              "val_pds_cosine": 0.581820283276594,
+              "val_pds_l1": 0.561478165847098
+            },
+            {
+              "eligible": false,
+              "gain": 1.2,
+              "no_mae_cost": false,
+              "val_mae": 0.1123223826289177,
+              "val_pds_cosine": 0.6066910435842474,
+              "val_pds_l1": 0.5748224267641744
+            },
+            {
+              "eligible": false,
+              "gain": 1.4,
+              "no_mae_cost": false,
+              "val_mae": 0.1130627989768982,
+              "val_pds_cosine": 0.6367418988778213,
+              "val_pds_l1": 0.5865590719959651
+            },
+            {
+              "eligible": false,
+              "gain": 1.6,
+              "no_mae_cost": false,
+              "val_mae": 0.11425267904996872,
+              "val_pds_cosine": 0.6584814861513891,
+              "val_pds_l1": 0.5936620014289916
+            },
+            {
+              "eligible": false,
+              "gain": 1.8,
+              "no_mae_cost": false,
+              "val_mae": 0.11587145924568176,
+              "val_pds_cosine": 0.671300382465431,
+              "val_pds_l1": 0.5986319505736982
+            },
+            {
+              "eligible": false,
+              "gain": 2.0,
+              "no_mae_cost": false,
+              "val_mae": 0.11788296699523926,
+              "val_pds_cosine": 0.6789601983776742,
+              "val_pds_l1": 0.6027928382297314
+            },
+            {
+              "eligible": false,
+              "gain": 2.4,
+              "no_mae_cost": false,
+              "val_mae": 0.12293554842472076,
+              "val_pds_cosine": 0.683846089185895,
+              "val_pds_l1": 0.6105892489387635
+            },
+            {
+              "eligible": false,
+              "gain": 2.8,
+              "no_mae_cost": false,
+              "val_mae": 0.12913303077220917,
+              "val_pds_cosine": 0.6868826965914345,
+              "val_pds_l1": 0.6149602824360105
+            },
+            {
+              "eligible": false,
+              "gain": 3.2,
+              "no_mae_cost": false,
+              "val_mae": 0.13624471426010132,
+              "val_pds_cosine": 0.6881120497625351,
+              "val_pds_l1": 0.6174505106543943
+            },
+            {
+              "eligible": false,
+              "gain": 3.6,
+              "no_mae_cost": false,
+              "val_mae": 0.14408722519874573,
+              "val_pds_cosine": 0.6879439330895641,
+              "val_pds_l1": 0.6197411003236246
+            },
+            {
+              "eligible": false,
+              "gain": 4.0,
+              "no_mae_cost": false,
+              "val_mae": 0.15251906216144562,
+              "val_pds_cosine": 0.6879229185054428,
+              "val_pds_l1": 0.6220106754087337
+            },
+            {
+              "eligible": false,
+              "gain": 5.0,
+              "no_mae_cost": false,
+              "val_mae": 0.1755194365978241,
+              "val_pds_cosine": 0.6877022653721683,
+              "val_pds_l1": 0.6274009162358677
+            },
+            {
+              "eligible": false,
+              "gain": 6.0,
+              "no_mae_cost": false,
+              "val_mae": 0.20045696198940277,
+              "val_pds_cosine": 0.6861261715630648,
+              "val_pds_l1": 0.633967973773799
+            },
+            {
+              "eligible": false,
+              "gain": 8.0,
+              "no_mae_cost": false,
+              "val_mae": 0.2538905143737793,
+              "val_pds_cosine": 0.6842663808683226,
+              "val_pds_l1": 0.6419219938637415
+            },
+            {
+              "eligible": false,
+              "gain": 10.0,
+              "no_mae_cost": false,
+              "val_mae": 0.31014397740364075,
+              "val_pds_cosine": 0.682459126633884,
+              "val_pds_l1": 0.6478901357542134
+            },
+            {
+              "eligible": false,
+              "gain": 12.0,
+              "no_mae_cost": false,
+              "val_mae": 0.3680236339569092,
+              "val_pds_cosine": 0.6817026016055142,
+              "val_pds_l1": 0.6526814609338881
+            },
+            {
+              "eligible": false,
+              "gain": 16.0,
+              "no_mae_cost": false,
+              "val_mae": 0.48651358485221863,
+              "val_pds_cosine": 0.6809670911612659,
+              "val_pds_l1": 0.6595112007733366
+            },
+            {
+              "eligible": false,
+              "gain": 20.0,
+              "no_mae_cost": false,
+              "val_mae": 0.6069915890693665,
+              "val_pds_cosine": 0.6803681755138066,
+              "val_pds_l1": 0.6640923801117975
+            }
+          ],
+          "n_features": 66,
+          "per_seed": [
+            {
+              "best_epoch": 265,
+              "dev_pds_cosine_g1": 0.5784789644012945,
+              "dev_pds_l1_g1": 0.5487433278695415,
+              "seed": 0,
+              "val_cos": 0.4538
+            },
+            {
+              "best_epoch": 236,
+              "dev_pds_cosine_g1": 0.5851826167360148,
+              "dev_pds_l1_g1": 0.5533139999159417,
+              "seed": 1,
+              "val_cos": 0.46002
+            },
+            {
+              "best_epoch": 271,
+              "dev_pds_cosine_g1": 0.5829235489429664,
+              "dev_pds_l1_g1": 0.5538183499348548,
+              "seed": 2,
+              "val_cos": 0.45748
+            }
+          ]
+        },
+        "mlp": {
+          "gain": 6.0,
+          "gain_sweep": [
+            {
+              "eligible": true,
+              "gain": 1.0,
+              "no_mae_cost": true,
+              "val_mae": 0.11496895551681519,
+              "val_pds_cosine": 0.5475454965746229,
+              "val_pds_l1": 0.5112743243811205
+            },
+            {
+              "eligible": true,
+              "gain": 1.2,
+              "no_mae_cost": true,
+              "val_mae": 0.11460697650909424,
+              "val_pds_cosine": 0.5546484260076493,
+              "val_pds_l1": 0.5135754213424116
+            },
+            {
+              "eligible": true,
+              "gain": 1.4,
+              "no_mae_cost": true,
+              "val_mae": 0.11426632851362228,
+              "val_pds_cosine": 0.5612470054217628,
+              "val_pds_l1": 0.5159395620560668
+            },
+            {
+              "eligible": true,
+              "gain": 1.6,
+              "no_mae_cost": true,
+              "val_mae": 0.11394725739955902,
+              "val_pds_cosine": 0.5677405119152692,
+              "val_pds_l1": 0.5184928340268146
+            },
+            {
+              "eligible": true,
+              "gain": 1.8,
+              "no_mae_cost": true,
+              "val_mae": 0.11365014314651489,
+              "val_pds_cosine": 0.5729836506535535,
+              "val_pds_l1": 0.5211827007943513
+            },
+            {
+              "eligible": true,
+              "gain": 2.0,
+              "no_mae_cost": true,
+              "val_mae": 0.11337531358003616,
+              "val_pds_cosine": 0.5787626612869331,
+              "val_pds_l1": 0.5240301769427982
+            },
+            {
+              "eligible": true,
+              "gain": 2.4,
+              "no_mae_cost": true,
+              "val_mae": 0.11289297789335251,
+              "val_pds_cosine": 0.5891123439667129,
+              "val_pds_l1": 0.5300823771697558
+            },
+            {
+              "eligible": true,
+              "gain": 2.8,
+              "no_mae_cost": true,
+              "val_mae": 0.11250220984220505,
+              "val_pds_cosine": 0.6000924641701341,
+              "val_pds_l1": 0.5368385659647795
+            },
+            {
+              "eligible": true,
+              "gain": 3.2,
+              "no_mae_cost": true,
+              "val_mae": 0.11220318078994751,
+              "val_pds_cosine": 0.6109359895767663,
+              "val_pds_l1": 0.5436577985121673
+            },
+            {
+              "eligible": true,
+              "gain": 3.6,
+              "no_mae_cost": true,
+              "val_mae": 0.11199426651000977,
+              "val_pds_cosine": 0.6206762493170259,
+              "val_pds_l1": 0.5500882612533098
+            },
+            {
+              "eligible": true,
+              "gain": 4.0,
+              "no_mae_cost": true,
+              "val_mae": 0.11187514662742615,
+              "val_pds_cosine": 0.6308052788635313,
+              "val_pds_l1": 0.5564451729500273
+            },
+            {
+              "eligible": true,
+              "gain": 5.0,
+              "no_mae_cost": true,
+              "val_mae": 0.1119624450802803,
+              "val_pds_cosine": 0.6535220442987433,
+              "val_pds_l1": 0.5701676963812886
+            },
+            {
+              "eligible": true,
+              "gain": 6.0,
+              "no_mae_cost": true,
+              "val_mae": 0.1125737875699997,
+              "val_pds_cosine": 0.6751565586517043,
+              "val_pds_l1": 0.5825242718446602
+            },
+            {
+              "eligible": false,
+              "gain": 8.0,
+              "no_mae_cost": false,
+              "val_mae": 0.1152777373790741,
+              "val_pds_cosine": 0.6988189803723784,
+              "val_pds_l1": 0.6016475433951161
+            },
+            {
+              "eligible": false,
+              "gain": 10.0,
+              "no_mae_cost": false,
+              "val_mae": 0.11977929621934891,
+              "val_pds_cosine": 0.7128672298575212,
+              "val_pds_l1": 0.619457403437986
+            },
+            {
+              "eligible": false,
+              "gain": 12.0,
+              "no_mae_cost": false,
+              "val_mae": 0.12578554451465607,
+              "val_pds_cosine": 0.7220716177026857,
+              "val_pds_l1": 0.6317719497331148
+            },
+            {
+              "eligible": false,
+              "gain": 16.0,
+              "no_mae_cost": false,
+              "val_mae": 0.14111873507499695,
+              "val_pds_cosine": 0.7335665952170807,
+              "val_pds_l1": 0.6514205858866053
+            },
+            {
+              "eligible": false,
+              "gain": 20.0,
+              "no_mae_cost": false,
+              "val_mae": 0.1594686657190323,
+              "val_pds_cosine": 0.7399392678518892,
+              "val_pds_l1": 0.6645441936704073
+            }
+          ],
+          "n_features": 256,
+          "per_seed": [
+            {
+              "best_epoch": 10,
+              "dev_pds_cosine_g1": 0.5448030933467827,
+              "dev_pds_l1_g1": 0.5088051107468583,
+              "seed": 0,
+              "val_cos": 0.50352
+            },
+            {
+              "best_epoch": 15,
+              "dev_pds_cosine_g1": 0.5670785525154457,
+              "dev_pds_l1_g1": 0.5151094859832723,
+              "seed": 1,
+              "val_cos": 0.50377
+            },
+            {
+              "best_epoch": 12,
+              "dev_pds_cosine_g1": 0.5512755852561677,
+              "dev_pds_l1_g1": 0.51020258059093,
+              "seed": 2,
+              "val_cos": 0.50686
+            }
+          ]
+        }
+      },
+      "blend_floor": 0.005,
+      "blend_margin_on_val": {
+        "ensemble_cos": 0.00834,
+        "ensemble_l1": 0.0
+      },
+      "dev_off_panel": 30,
+      "dev_targets_with_edge": 299,
+      "ensemble_weight": {
+        "ensemble_cos": 0.4,
+        "ensemble_l1": 0.0
+      },
+      "error_correlation": {
+        "gnn_vs_mean": 0.9251,
+        "gnn_vs_mlp": 0.9669,
+        "gnn_vs_vcnext": 0.786,
+        "vcnext_vs_mean": 0.7358
+      },
+      "gates_on_dev": {
+        "gnn": {
+          "beats_mean_mae": true,
+          "beats_mean_pds_cosine": true,
+          "beats_mean_pds_l1": true,
+          "beats_ridge_pds_l1": true,
+          "mae_margin_vs_mean": 0.004595
+        },
+        "gnn_nogo": {
+          "beats_mean_mae": true,
+          "beats_mean_pds_cosine": true,
+          "beats_mean_pds_l1": true,
+          "beats_ridge_pds_l1": true,
+          "mae_margin_vs_mean": 0.003772
+        },
+        "mlp": {
+          "beats_mean_mae": true,
+          "beats_mean_pds_cosine": true,
+          "beats_mean_pds_l1": true,
+          "beats_ridge_pds_l1": true,
+          "mae_margin_vs_mean": 0.003988
+        }
+      },
+      "mae_gate_val": 0.117131,
+      "n_dev": 309,
+      "n_train": 926,
+      "n_val": 309,
+      "scores": {
+        "ensemble_cos": {
+          "control_floor_l2": 12.98555,
+          "delta_pearson_degs": 0.6442666214913029,
+          "des_surrogate": 0.8284325504894444,
+          "dispersion": 2.243455171585083,
+          "label": "vcnext+gnn w=0.4",
+          "mae": 0.10363417863845825,
+          "mae_measurable": 0.1280551254749298,
+          "measurable_frac": 0.4628,
+          "measurable_n": 143,
+          "n": 309,
+          "pds_cosine": 0.808662211574833,
+          "pds_cosine_measurable": 0.8621097212646508,
+          "pds_l1": 0.6616546883537173,
+          "pds_l1_measurable": 0.7354476509406087
+        },
+        "ensemble_l1": {
+          "control_floor_l2": 12.98555,
+          "delta_pearson_degs": 0.6198998545580287,
+          "des_surrogate": 0.8152000445494266,
+          "dispersion": 2.4659852981567383,
+          "label": "vcnext+gnn w=0.0",
+          "mae": 0.10988529771566391,
+          "mae_measurable": 0.13209988176822662,
+          "measurable_frac": 0.4628,
+          "measurable_n": 143,
+          "n": 309,
+          "pds_cosine": 0.8020741394527803,
+          "pds_cosine_measurable": 0.8598443809711416,
+          "pds_l1": 0.7048816878913966,
+          "pds_l1_measurable": 0.7796217866640401
+        },
+        "gnn": {
+          "control_floor_l2": 12.98555,
+          "delta_pearson_degs": 0.5008035039663444,
+          "des_surrogate": 0.7588033804368068,
+          "dispersion": 2.380465269088745,
+          "label": "gnn",
+          "mae": 0.1080050989985466,
+          "mae_measurable": 0.13782232999801636,
+          "measurable_frac": 0.4628,
+          "measurable_n": 143,
+          "n": 309,
+          "pds_cosine": 0.7577859034169714,
+          "pds_cosine_measurable": 0.7972027972027972,
+          "pds_l1": 0.5771865674778296,
+          "pds_l1_measurable": 0.6126760563380281
+        },
+        "gnn_nogo": {
+          "control_floor_l2": 12.98555,
+          "delta_pearson_degs": 0.5170128451295104,
+          "des_surrogate": 0.7926379208359887,
+          "dispersion": 1.0505750179290771,
+          "label": "gnn_nogo",
+          "mae": 0.10882756859064102,
+          "mae_measurable": 0.13880448043346405,
+          "measurable_frac": 0.4628,
+          "measurable_n": 143,
+          "n": 309,
+          "pds_cosine": 0.5819358634892615,
+          "pds_cosine_measurable": 0.657441150398897,
+          "pds_l1": 0.5519585592401127,
+          "pds_l1_measurable": 0.5952427853836304
+        },
+        "mean": {
+          "control_floor_l2": 12.98555,
+          "delta_pearson_degs": 0.44848241026550983,
+          "des_surrogate": 0.76034128246537,
+          "dispersion": 2.2964725303609157e-06,
+          "label": "mean",
+          "mae": 0.112599678337574,
+          "mae_measurable": 0.14606864750385284,
+          "measurable_frac": 0.4628,
+          "measurable_n": 143,
+          "n": 309,
+          "pds_cosine": 0.4999999999999999,
+          "pds_cosine_measurable": 0.5,
+          "pds_l1": 0.5,
+          "pds_l1_measurable": 0.5
+        },
+        "mlp": {
+          "control_floor_l2": 12.98555,
+          "delta_pearson_degs": 0.5059273046664176,
+          "des_surrogate": 0.7704592242153956,
+          "dispersion": 2.231449604034424,
+          "label": "mlp",
+          "mae": 0.10861146450042725,
+          "mae_measurable": 0.13771547377109528,
+          "measurable_frac": 0.4628,
+          "measurable_n": 143,
+          "n": 309,
+          "pds_cosine": 0.7063842306560754,
+          "pds_cosine_measurable": 0.775632817886339,
+          "pds_l1": 0.5784999789854159,
+          "pds_l1_measurable": 0.618191667487442
+        },
+        "ridge": {
+          "control_floor_l2": 12.98555,
+          "delta_pearson_degs": 0.4477023230090624,
+          "des_surrogate": 0.7480932676980228,
+          "dispersion": 1.0407397747039795,
+          "label": "ridge",
+          "mae": 0.1129763126373291,
+          "mae_measurable": 0.14319823682308197,
+          "measurable_frac": 0.4628,
+          "measurable_n": 143,
+          "n": 309,
+          "pds_cosine": 0.5667213045853823,
+          "pds_cosine_measurable": 0.6033684625233922,
+          "pds_l1": 0.5378682805867272,
+          "pds_l1_measurable": 0.5577661774844874
+        },
+        "vcnext": {
+          "control_floor_l2": 12.98555,
+          "delta_pearson_degs": 0.6198998545580287,
+          "des_surrogate": 0.8152000445494266,
+          "dispersion": 2.4659852981567383,
+          "label": "vcnext",
+          "mae": 0.10988529771566391,
+          "mae_measurable": 0.13209988176822662,
+          "measurable_frac": 0.4628,
+          "measurable_n": 143,
+          "n": 309,
+          "pds_cosine": 0.8020741394527803,
+          "pds_cosine_measurable": 0.8598443809711416,
+          "pds_l1": 0.7048816878913966,
+          "pds_l1_measurable": 0.7796217866640401
+        }
+      },
+      "weight_sweep": [
+        {
+          "val_mae": 0.11368108540773392,
+          "val_pds_cosine": 0.7648047745135124,
+          "val_pds_l1": 0.694363888538646,
+          "w": 0.0
+        },
+        {
+          "val_mae": 0.11138607561588287,
+          "val_pds_cosine": 0.7691022569663346,
+          "val_pds_l1": 0.6893098810574539,
+          "w": 0.1
+        },
+        {
+          "val_mae": 0.10952575504779816,
+          "val_pds_cosine": 0.7719707476989031,
+          "val_pds_l1": 0.6829529693607364,
+          "w": 0.2
+        },
+        {
+          "val_mae": 0.10813570022583008,
+          "val_pds_cosine": 0.772853360232001,
+          "val_pds_l1": 0.6753351826167361,
+          "w": 0.3
+        },
+        {
+          "val_mae": 0.10723515599966049,
+          "val_pds_cosine": 0.7731475644097003,
+          "val_pds_l1": 0.6655003572479301,
+          "w": 0.4
+        },
+        {
+          "val_mae": 0.10684406757354736,
+          "val_pds_cosine": 0.7708779893245913,
+          "val_pds_l1": 0.6527339973941916,
+          "w": 0.5
+        },
+        {
+          "val_mae": 0.1069670170545578,
+          "val_pds_cosine": 0.7700479132517968,
+          "val_pds_l1": 0.6383284999789854,
+          "w": 0.6
+        },
+        {
+          "val_mae": 0.10759072005748749,
+          "val_pds_cosine": 0.7673790610683814,
+          "val_pds_l1": 0.6241751775732358,
+          "w": 0.7
+        },
+        {
+          "val_mae": 0.1087014302611351,
+          "val_pds_cosine": 0.7620833858697936,
+          "val_pds_l1": 0.6076051779935275,
+          "w": 0.8
+        },
+        {
+          "val_mae": 0.11028362065553665,
+          "val_pds_cosine": 0.7517231958979531,
+          "val_pds_l1": 0.5919177909469172,
+          "w": 0.9
+        },
+        {
+          "val_mae": 0.11231203377246857,
+          "val_pds_cosine": 0.7285125877358888,
+          "val_pds_l1": 0.5779325852141386,
+          "w": 1.0
+        }
+      ]
+    },
+    "RPE1": {
+      "arms": {
+        "gnn": {
+          "gain": 2.0,
+          "gain_sweep": [
+            {
+              "eligible": true,
+              "gain": 1.0,
+              "no_mae_cost": true,
+              "val_mae": 0.15117986500263214,
+              "val_pds_cosine": 0.5643703023606853,
+              "val_pds_l1": 0.5544264795132352
+            },
+            {
+              "eligible": true,
+              "gain": 1.2,
+              "no_mae_cost": true,
+              "val_mae": 0.15037204325199127,
+              "val_pds_cosine": 0.5773175020619038,
+              "val_pds_l1": 0.5673814599835048
+            },
+            {
+              "eligible": true,
+              "gain": 1.4,
+              "no_mae_cost": true,
+              "val_mae": 0.14994075894355774,
+              "val_pds_cosine": 0.5954233516440764,
+              "val_pds_l1": 0.5807176981372839
+            },
+            {
+              "eligible": true,
+              "gain": 1.6,
+              "no_mae_cost": true,
+              "val_mae": 0.149907648563385,
+              "val_pds_cosine": 0.6163224973156347,
+              "val_pds_l1": 0.5925133440189227
+            },
+            {
+              "eligible": true,
+              "gain": 1.8,
+              "no_mae_cost": true,
+              "val_mae": 0.15028534829616547,
+              "val_pds_cosine": 0.6455237235648371,
+              "val_pds_l1": 0.6028073014736777
+            },
+            {
+              "eligible": true,
+              "gain": 2.0,
+              "no_mae_cost": true,
+              "val_mae": 0.15107394754886627,
+              "val_pds_cosine": 0.6724918690963415,
+              "val_pds_l1": 0.6124554550971818
+            },
+            {
+              "eligible": false,
+              "gain": 2.4,
+              "no_mae_cost": false,
+              "val_mae": 0.15384913980960846,
+              "val_pds_cosine": 0.7096294797777812,
+              "val_pds_l1": 0.630872535441403
+            },
+            {
+              "eligible": false,
+              "gain": 2.8,
+              "no_mae_cost": false,
+              "val_mae": 0.1580994725227356,
+              "val_pds_cosine": 0.7251987986492586,
+              "val_pds_l1": 0.6471888081417967
+            },
+            {
+              "eligible": false,
+              "gain": 3.2,
+              "no_mae_cost": false,
+              "val_mae": 0.16363708674907684,
+              "val_pds_cosine": 0.7351114984205039,
+              "val_pds_l1": 0.6603772116836027
+            },
+            {
+              "eligible": false,
+              "gain": 3.6,
+              "no_mae_cost": false,
+              "val_mae": 0.1702733188867569,
+              "val_pds_cosine": 0.7414606059662937,
+              "val_pds_l1": 0.671488149888735
+            },
+            {
+              "eligible": false,
+              "gain": 4.0,
+              "no_mae_cost": false,
+              "val_mae": 0.17783357203006744,
+              "val_pds_cosine": 0.7453587712609514,
+              "val_pds_l1": 0.6798369150806866
+            },
+            {
+              "eligible": false,
+              "gain": 5.0,
+              "no_mae_cost": false,
+              "val_mae": 0.19986848533153534,
+              "val_pds_cosine": 0.7498015903891939,
+              "val_pds_l1": 0.6940990647515601
+            },
+            {
+              "eligible": false,
+              "gain": 6.0,
+              "no_mae_cost": false,
+              "val_mae": 0.22514642775058746,
+              "val_pds_cosine": 0.7503773672989839,
+              "val_pds_l1": 0.7040039837537543
+            },
+            {
+              "eligible": false,
+              "gain": 8.0,
+              "no_mae_cost": false,
+              "val_mae": 0.28174686431884766,
+              "val_pds_cosine": 0.7511632249731565,
+              "val_pds_l1": 0.7153794681066277
+            },
+            {
+              "eligible": false,
+              "gain": 10.0,
+              "no_mae_cost": false,
+              "val_mae": 0.3431061804294586,
+              "val_pds_cosine": 0.7527427210905525,
+              "val_pds_l1": 0.7204369679899162
+            },
+            {
+              "eligible": false,
+              "gain": 12.0,
+              "no_mae_cost": false,
+              "val_mae": 0.40716981887817383,
+              "val_pds_cosine": 0.7530617326216524,
+              "val_pds_l1": 0.7234559063817868
+            },
+            {
+              "eligible": false,
+              "gain": 16.0,
+              "no_mae_cost": false,
+              "val_mae": 0.5397401452064514,
+              "val_pds_cosine": 0.7531706633883694,
+              "val_pds_l1": 0.7262336409330699
+            },
+            {
+              "eligible": false,
+              "gain": 20.0,
+              "no_mae_cost": false,
+              "val_mae": 0.6754577159881592,
+              "val_pds_cosine": 0.7530228287763963,
+              "val_pds_l1": 0.7289102254866872
+            }
+          ],
+          "n_features": 322,
+          "per_seed": [
+            {
+              "best_epoch": 21,
+              "dev_pds_cosine_g1": 0.5629386408552621,
+              "dev_pds_l1_g1": 0.5496101834705341,
+              "seed": 0,
+              "val_cos": 0.46733
+            },
+            {
+              "best_epoch": 34,
+              "dev_pds_cosine_g1": 0.6042778668243569,
+              "dev_pds_l1_g1": 0.5765394251567826,
+              "seed": 1,
+              "val_cos": 0.46607
+            },
+            {
+              "best_epoch": 7,
+              "dev_pds_cosine_g1": 0.5211014456668898,
+              "dev_pds_l1_g1": 0.5126048458629651,
+              "seed": 2,
+              "val_cos": 0.45951
+            }
+          ]
+        },
+        "gnn_nogo": {
+          "gain": 1.0,
+          "gain_sweep": [
+            {
+              "eligible": true,
+              "gain": 1.0,
+              "no_mae_cost": true,
+              "val_mae": 0.15609076619148254,
+              "val_pds_cosine": 0.5359471530166041,
+              "val_pds_l1": 0.5316910723455907
+            },
+            {
+              "eligible": false,
+              "gain": 1.2,
+              "no_mae_cost": false,
+              "val_mae": 0.15640871226787567,
+              "val_pds_cosine": 0.5407012029068953,
+              "val_pds_l1": 0.5406389567544857
+            },
+            {
+              "eligible": false,
+              "gain": 1.4,
+              "no_mae_cost": false,
+              "val_mae": 0.1571223884820938,
+              "val_pds_cosine": 0.5462333297023078,
+              "val_pds_l1": 0.5496179642395854
+            },
+            {
+              "eligible": false,
+              "gain": 1.6,
+              "no_mae_cost": false,
+              "val_mae": 0.1582408845424652,
+              "val_pds_cosine": 0.5530959680054777,
+              "val_pds_l1": 0.5565506294642162
+            },
+            {
+              "eligible": false,
+              "gain": 1.8,
+              "no_mae_cost": false,
+              "val_mae": 0.15976747870445251,
+              "val_pds_cosine": 0.5599430447705451,
+              "val_pds_l1": 0.5631409408505936
+            },
+            {
+              "eligible": false,
+              "gain": 2.0,
+              "no_mae_cost": false,
+              "val_mae": 0.161696195602417,
+              "val_pds_cosine": 0.5780644558908202,
+              "val_pds_l1": 0.5687819984127231
+            },
+            {
+              "eligible": false,
+              "gain": 2.4,
+              "no_mae_cost": false,
+              "val_mae": 0.16667459905147552,
+              "val_pds_cosine": 0.5954233516440766,
+              "val_pds_l1": 0.5783756866528688
+            },
+            {
+              "eligible": false,
+              "gain": 2.8,
+              "no_mae_cost": false,
+              "val_mae": 0.17296600341796875,
+              "val_pds_cosine": 0.6065576321563623,
+              "val_pds_l1": 0.5856118018704969
+            },
+            {
+              "eligible": false,
+              "gain": 3.2,
+              "no_mae_cost": false,
+              "val_mae": 0.1803518831729889,
+              "val_pds_cosine": 0.6149686435007237,
+              "val_pds_l1": 0.5920464978758501
+            },
+            {
+              "eligible": false,
+              "gain": 3.6,
+              "no_mae_cost": false,
+              "val_mae": 0.18864749372005463,
+              "val_pds_cosine": 0.6195748587790417,
+              "val_pds_l1": 0.5991269977124539
+            },
+            {
+              "eligible": false,
+              "gain": 4.0,
+              "no_mae_cost": false,
+              "val_mae": 0.1977064609527588,
+              "val_pds_cosine": 0.623714227914287,
+              "val_pds_l1": 0.603803239912233
+            },
+            {
+              "eligible": false,
+              "gain": 5.0,
+              "no_mae_cost": false,
+              "val_mae": 0.2229013293981552,
+              "val_pds_cosine": 0.6262429778559313,
+              "val_pds_l1": 0.6104557974510201
+            },
+            {
+              "eligible": false,
+              "gain": 6.0,
+              "no_mae_cost": false,
+              "val_mae": 0.25073179602622986,
+              "val_pds_cosine": 0.6307091392913277,
+              "val_pds_l1": 0.6146807550458288
+            },
+            {
+              "eligible": false,
+              "gain": 8.0,
+              "no_mae_cost": false,
+              "val_mae": 0.3112756311893463,
+              "val_pds_cosine": 0.639563654471608,
+              "val_pds_l1": 0.6194270241670686
+            },
+            {
+              "eligible": false,
+              "gain": 10.0,
+              "no_mae_cost": false,
+              "val_mae": 0.3757452666759491,
+              "val_pds_cosine": 0.6434229159210096,
+              "val_pds_l1": 0.6216445433466644
+            },
+            {
+              "eligible": false,
+              "gain": 12.0,
+              "no_mae_cost": false,
+              "val_mae": 0.4425024390220642,
+              "val_pds_cosine": 0.6454225735671714,
+              "val_pds_l1": 0.6220958279516348
+            },
+            {
+              "eligible": false,
+              "gain": 16.0,
+              "no_mae_cost": false,
+              "val_mae": 0.5798850059509277,
+              "val_pds_cosine": 0.6460372543222171,
+              "val_pds_l1": 0.623379654845085
+            },
+            {
+              "eligible": false,
+              "gain": 20.0,
+              "no_mae_cost": false,
+              "val_mae": 0.720125138759613,
+              "val_pds_cosine": 0.6459361043245514,
+              "val_pds_l1": 0.6247801932743032
+            }
+          ],
+          "n_features": 66,
+          "per_seed": [
+            {
+              "best_epoch": 244,
+              "dev_pds_cosine_g1": 0.5304150262211916,
+              "dev_pds_l1_g1": 0.5314187454287982,
+              "seed": 0,
+              "val_cos": 0.29905
+            },
+            {
+              "best_epoch": 240,
+              "dev_pds_cosine_g1": 0.5306406685236769,
+              "dev_pds_l1_g1": 0.5356047991783507,
+              "seed": 1,
+              "val_cos": 0.3051
+            },
+            {
+              "best_epoch": 250,
+              "dev_pds_cosine_g1": 0.5303683416068845,
+              "dev_pds_l1_g1": 0.5312786915858764,
+              "seed": 2,
+              "val_cos": 0.30412
+            }
+          ]
+        },
+        "mlp": {
+          "gain": 12.0,
+          "gain_sweep": [
+            {
+              "eligible": true,
+              "gain": 1.0,
+              "no_mae_cost": true,
+              "val_mae": 0.15798373520374298,
+              "val_pds_cosine": 0.5182692457322482,
+              "val_pds_l1": 0.5091968690185338
+            },
+            {
+              "eligible": true,
+              "gain": 1.2,
+              "no_mae_cost": true,
+              "val_mae": 0.15758785605430603,
+              "val_pds_cosine": 0.5214593610432455,
+              "val_pds_l1": 0.5109475420550568
+            },
+            {
+              "eligible": true,
+              "gain": 1.4,
+              "no_mae_cost": true,
+              "val_mae": 0.15720292925834656,
+              "val_pds_cosine": 0.5249295840400865,
+              "val_pds_l1": 0.5126281881701188
+            },
+            {
+              "eligible": true,
+              "gain": 1.6,
+              "no_mae_cost": true,
+              "val_mae": 0.15682898461818695,
+              "val_pds_cosine": 0.5287188185680273,
+              "val_pds_l1": 0.5143399573613856
+            },
+            {
+              "eligible": true,
+              "gain": 1.8,
+              "no_mae_cost": true,
+              "val_mae": 0.15646669268608093,
+              "val_pds_cosine": 0.532181260795817,
+              "val_pds_l1": 0.516215122702728
+            },
+            {
+              "eligible": true,
+              "gain": 2.0,
+              "no_mae_cost": true,
+              "val_mae": 0.15611614286899567,
+              "val_pds_cosine": 0.5358537837879895,
+              "val_pds_l1": 0.5180202611226093
+            },
+            {
+              "eligible": true,
+              "gain": 2.4,
+              "no_mae_cost": true,
+              "val_mae": 0.15545035898685455,
+              "val_pds_cosine": 0.5433855682295637,
+              "val_pds_l1": 0.5218639610339085
+            },
+            {
+              "eligible": true,
+              "gain": 2.8,
+              "no_mae_cost": true,
+              "val_mae": 0.15483339130878448,
+              "val_pds_cosine": 0.5523178911003563,
+              "val_pds_l1": 0.5253964301831594
+            },
+            {
+              "eligible": true,
+              "gain": 3.2,
+              "no_mae_cost": true,
+              "val_mae": 0.15426762402057648,
+              "val_pds_cosine": 0.561802648573785,
+              "val_pds_l1": 0.5295980454708143
+            },
+            {
+              "eligible": true,
+              "gain": 3.6,
+              "no_mae_cost": true,
+              "val_mae": 0.1537550985813141,
+              "val_pds_cosine": 0.5694433637820762,
+              "val_pds_l1": 0.5332472261558332
+            },
+            {
+              "eligible": true,
+              "gain": 4.0,
+              "no_mae_cost": true,
+              "val_mae": 0.15329718589782715,
+              "val_pds_cosine": 0.5761270443970682,
+              "val_pds_l1": 0.537293226062464
+            },
+            {
+              "eligible": true,
+              "gain": 5.0,
+              "no_mae_cost": true,
+              "val_mae": 0.1524094045162201,
+              "val_pds_cosine": 0.5903814132988905,
+              "val_pds_l1": 0.547299295062324
+            },
+            {
+              "eligible": true,
+              "gain": 6.0,
+              "no_mae_cost": true,
+              "val_mae": 0.15191903710365295,
+              "val_pds_cosine": 0.6006286861393381,
+              "val_pds_l1": 0.5572275563716718
+            },
+            {
+              "eligible": true,
+              "gain": 8.0,
+              "no_mae_cost": true,
+              "val_mae": 0.15216372907161713,
+              "val_pds_cosine": 0.621737912575279,
+              "val_pds_l1": 0.5769129020712407
+            },
+            {
+              "eligible": true,
+              "gain": 10.0,
+              "no_mae_cost": true,
+              "val_mae": 0.1538899689912796,
+              "val_pds_cosine": 0.6369804391466052,
+              "val_pds_l1": 0.5945985901246479
+            },
+            {
+              "eligible": true,
+              "gain": 12.0,
+              "no_mae_cost": true,
+              "val_mae": 0.15690164268016815,
+              "val_pds_cosine": 0.6531566580040771,
+              "val_pds_l1": 0.6128600550878449
+            },
+            {
+              "eligible": false,
+              "gain": 16.0,
+              "no_mae_cost": false,
+              "val_mae": 0.16614195704460144,
+              "val_pds_cosine": 0.6871197149126219,
+              "val_pds_l1": 0.6390345621761254
+            },
+            {
+              "eligible": false,
+              "gain": 20.0,
+              "no_mae_cost": false,
+              "val_mae": 0.17868191003799438,
+              "val_pds_cosine": 0.7071396336813931,
+              "val_pds_l1": 0.6575605732870637
+            }
+          ],
+          "n_features": 256,
+          "per_seed": [
+            {
+              "best_epoch": 13,
+              "dev_pds_cosine_g1": 0.5212726225860165,
+              "dev_pds_l1_g1": 0.5088233921040756,
+              "seed": 0,
+              "val_cos": 0.4274
+            },
+            {
+              "best_epoch": 11,
+              "dev_pds_cosine_g1": 0.5157949611739624,
+              "dev_pds_l1_g1": 0.5060767806289974,
+              "seed": 1,
+              "val_cos": 0.41864
+            },
+            {
+              "best_epoch": 12,
+              "dev_pds_cosine_g1": 0.5178101803582267,
+              "dev_pds_l1_g1": 0.507158307527116,
+              "seed": 2,
+              "val_cos": 0.43249
+            }
+          ]
+        }
+      },
+      "blend_floor": 0.005,
+      "blend_margin_on_val": {
+        "ensemble_cos": 0.0008,
+        "ensemble_l1": 0.0
+      },
+      "dev_off_panel": 42,
+      "dev_targets_with_edge": 343,
+      "ensemble_weight": {
+        "ensemble_cos": 0.0,
+        "ensemble_l1": 0.0
+      },
+      "error_correlation": {
+        "gnn_vs_mean": 0.9026,
+        "gnn_vs_mlp": 0.9209,
+        "gnn_vs_vcnext": 0.7766,
+        "vcnext_vs_mean": 0.7449
+      },
+      "gates_on_dev": {
+        "gnn": {
+          "beats_mean_mae": true,
+          "beats_mean_pds_cosine": true,
+          "beats_mean_pds_l1": true,
+          "beats_ridge_pds_l1": true,
+          "mae_margin_vs_mean": 0.005939
+        },
+        "gnn_nogo": {
+          "beats_mean_mae": true,
+          "beats_mean_pds_cosine": true,
+          "beats_mean_pds_l1": true,
+          "beats_ridge_pds_l1": false,
+          "mae_margin_vs_mean": 0.004485
+        },
+        "mlp": {
+          "beats_mean_mae": true,
+          "beats_mean_pds_cosine": true,
+          "beats_mean_pds_l1": true,
+          "beats_ridge_pds_l1": true,
+          "mae_margin_vs_mean": 0.000924
+        }
+      },
+      "mae_gate_val": 0.160162,
+      "n_dev": 359,
+      "n_train": 1077,
+      "n_val": 359,
+      "scores": {
+        "ensemble_cos": {
+          "control_floor_l2": 15.51091,
+          "delta_pearson_degs": 0.6381185458813351,
+          "des_surrogate": 0.797982601513038,
+          "dispersion": 1.195917010307312,
+          "label": "vcnext+gnn w=0.0",
+          "mae": 0.15356115996837616,
+          "mae_measurable": 0.17904029786586761,
+          "measurable_frac": 0.663,
+          "measurable_n": 238,
+          "n": 359,
+          "pds_cosine": 0.6922472417173713,
+          "pds_cosine_measurable": 0.7442293373045422,
+          "pds_l1": 0.6803893496833228,
+          "pds_l1_measurable": 0.7028330319469559
+        },
+        "ensemble_l1": {
+          "control_floor_l2": 15.51091,
+          "delta_pearson_degs": 0.6381185458813351,
+          "des_surrogate": 0.797982601513038,
+          "dispersion": 1.195917010307312,
+          "label": "vcnext+gnn w=0.0",
+          "mae": 0.15356115996837616,
+          "mae_measurable": 0.17904029786586761,
+          "measurable_frac": 0.663,
+          "measurable_n": 238,
+          "n": 359,
+          "pds_cosine": 0.6922472417173713,
+          "pds_cosine_measurable": 0.7442293373045422,
+          "pds_l1": 0.6803893496833228,
+          "pds_l1_measurable": 0.7028330319469559
+        },
+        "gnn": {
+          "control_floor_l2": 15.51091,
+          "delta_pearson_degs": 0.5701274558673648,
+          "des_surrogate": 0.7774377472124294,
+          "dispersion": 0.9739546179771423,
+          "label": "gnn",
+          "mae": 0.15529398620128632,
+          "mae_measurable": 0.17981162667274475,
+          "measurable_frac": 0.663,
+          "measurable_n": 238,
+          "n": 359,
+          "pds_cosine": 0.644714523583511,
+          "pds_cosine_measurable": 0.6797326525546926,
+          "pds_l1": 0.5958123900966371,
+          "pds_l1_measurable": 0.6062830195369286
+        },
+        "gnn_nogo": {
+          "control_floor_l2": 15.51091,
+          "delta_pearson_degs": 0.6169297294625671,
+          "des_surrogate": 0.802254569151611,
+          "dispersion": 0.4470626711845398,
+          "label": "gnn_nogo",
+          "mae": 0.15674853324890137,
+          "mae_measurable": 0.1814773678779602,
+          "measurable_frac": 0.663,
+          "measurable_n": 238,
+          "n": 359,
+          "pds_cosine": 0.5304772723736014,
+          "pds_cosine_measurable": 0.5584866858135659,
+          "pds_l1": 0.5326247646317361,
+          "pds_l1_measurable": 0.5442151544161968
+        },
+        "mean": {
+          "control_floor_l2": 15.51091,
+          "delta_pearson_degs": 0.6074659609063611,
+          "des_surrogate": 0.7957122853491367,
+          "dispersion": 2.6701763999881223e-06,
+          "label": "mean",
+          "mae": 0.16123329102993011,
+          "mae_measurable": 0.18553081154823303,
+          "measurable_frac": 0.663,
+          "measurable_n": 238,
+          "n": 359,
+          "pds_cosine": 0.5,
+          "pds_cosine_measurable": 0.49999999999999994,
+          "pds_l1": 0.5,
+          "pds_l1_measurable": 0.5
+        },
+        "mlp": {
+          "control_floor_l2": 15.51091,
+          "delta_pearson_degs": 0.5684313030206147,
+          "des_surrogate": 0.7670197073360485,
+          "dispersion": 1.2166163921356201,
+          "label": "mlp",
+          "mae": 0.16030970215797424,
+          "mae_measurable": 0.18527448177337646,
+          "measurable_frac": 0.663,
+          "measurable_n": 238,
+          "n": 359,
+          "pds_cosine": 0.6356265853316941,
+          "pds_cosine_measurable": 0.6685724922880545,
+          "pds_l1": 0.598691274645586,
+          "pds_l1_measurable": 0.6135694784242812
+        },
+        "ridge": {
+          "control_floor_l2": 15.51091,
+          "delta_pearson_degs": 0.591626011730265,
+          "des_surrogate": 0.7797028811747686,
+          "dispersion": 0.5406214594841003,
+          "label": "ridge",
+          "mae": 0.1606210321187973,
+          "mae_measurable": 0.18496578931808472,
+          "measurable_frac": 0.663,
+          "measurable_n": 238,
+          "n": 359,
+          "pds_cosine": 0.5274116493674235,
+          "pds_cosine_measurable": 0.5445165407935325,
+          "pds_l1": 0.5381491106580975,
+          "pds_l1_measurable": 0.5409353614863667
+        },
+        "vcnext": {
+          "control_floor_l2": 15.51091,
+          "delta_pearson_degs": 0.6381185458813351,
+          "des_surrogate": 0.797982601513038,
+          "dispersion": 1.195917010307312,
+          "label": "vcnext",
+          "mae": 0.15356115996837616,
+          "mae_measurable": 0.17904029786586761,
+          "measurable_frac": 0.663,
+          "measurable_n": 238,
+          "n": 359,
+          "pds_cosine": 0.6922472417173713,
+          "pds_cosine_measurable": 0.7442293373045422,
+          "pds_l1": 0.6803893496833228,
+          "pds_l1_measurable": 0.7028330319469559
+        }
+      },
+      "weight_sweep": [
+        {
+          "val_mae": 0.15142345428466797,
+          "val_pds_cosine": 0.682482376558099,
+          "val_pds_l1": 0.6848788534258726,
+          "w": 0.0
+        },
+        {
+          "val_mae": 0.1488746851682663,
+          "val_pds_cosine": 0.6776894228225518,
+          "val_pds_l1": 0.6808328535192418,
+          "w": 0.1
+        },
+        {
+          "val_mae": 0.14688007533550262,
+          "val_pds_cosine": 0.6766701420768428,
+          "val_pds_l1": 0.67568976517639,
+          "w": 0.2
+        },
+        {
+          "val_mae": 0.14545151591300964,
+          "val_pds_cosine": 0.676086584398002,
+          "val_pds_l1": 0.6713636575839156,
+          "w": 0.3
+        },
+        {
+          "val_mae": 0.14458920061588287,
+          "val_pds_cosine": 0.6756586421001852,
+          "val_pds_l1": 0.6655825461788643,
+          "w": 0.4
+        },
+        {
+          "val_mae": 0.1442917138338089,
+          "val_pds_cosine": 0.6758375997883631,
+          "val_pds_l1": 0.6574749848275003,
+          "w": 0.5
+        },
+        {
+          "val_mae": 0.14456234872341156,
+          "val_pds_cosine": 0.6766467997696893,
+          "val_pds_l1": 0.6485271004186054,
+          "w": 0.6
+        },
+        {
+          "val_mae": 0.14538700878620148,
+          "val_pds_cosine": 0.6785608689562878,
+          "val_pds_l1": 0.6406918659840337,
+          "w": 0.7
+        },
+        {
+          "val_mae": 0.1467587798833847,
+          "val_pds_cosine": 0.6813619458147243,
+          "val_pds_l1": 0.6314716546583464,
+          "w": 0.8
+        },
+        {
+          "val_mae": 0.14866064488887787,
+          "val_pds_cosine": 0.6832837957703739,
+          "val_pds_l1": 0.6221658548730956,
+          "w": 0.9
+        },
+        {
+          "val_mae": 0.15107394754886627,
+          "val_pds_cosine": 0.6724918690963415,
+          "val_pds_l1": 0.6124554550971818,
+          "w": 1.0
+        }
+      ]
+    }
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "split_seed": 20261218
+}
