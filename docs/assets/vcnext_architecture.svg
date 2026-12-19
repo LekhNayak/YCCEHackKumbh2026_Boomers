@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="600" viewBox="0 0 1320 600" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4A5560"/>
+    </marker>
+    <marker id="aAmb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9A6B16"/>
+    </marker>
+    <style>
+      .stage{font-size:17px;font-weight:700;letter-spacing:.09em;fill:#4A5560}
+      .t{font-size:14.5px;font-weight:650;fill:#13153D}
+      .s{font-size:12.5px;fill:#3C4450}
+      .tiny{font-size:11.5px;fill:#5A646E}
+      .box{rx:4;ry:4;stroke-width:1.6}
+      .data{fill:#CFE9E5;stroke:#2F6F68}
+      .model{fill:#D9DCF5;stroke:#3B3F8F}
+      .cal{fill:#E8EAFA;stroke:#5A5FA8}
+      .dec{fill:#F7E3C2;stroke:#9A6B16}
+      .infra{fill:#EDEFF2;stroke:#8A939D}
+      .edge{stroke:#4A5560;stroke-width:2;fill:none}
+      .loop{stroke:#9A6B16;stroke-width:3.4;fill:none}
+    </style>
+  </defs>
+  <rect width="1320" height="600" fill="#FFFFFF"/>
+
+  <text class="stage" x="25"  y="26">DATA &amp; PRIORS</text>
+  <text class="stage" x="345" y="26">STAGE 1 PREDICTORS</text>
+  <text class="stage" x="665" y="26">CALIBRATION &amp; SCORING</text>
+  <text class="stage" x="985" y="26">DECIDE</text>
+
+  <!-- ============ column 1: data ============ -->
+  <rect class="box data" x="25" y="40" width="300" height="78"/>
+  <text class="t" x="41" y="66">Replogle K562 bulk · .h5ad</text>
+  <text class="s" x="41" y="88">2,057 targets × 8,563 readout genes</text>
+  <text class="tiny" x="41" y="107">CRISPRi essential screen</text>
+
+  <rect class="box data" x="25" y="128" width="300" height="78"/>
+  <text class="t" x="41" y="154">Replogle RPE1 bulk · .h5ad</text>
+  <text class="s" x="41" y="176">2,393 targets × 8,747 readout genes</text>
+  <text class="tiny" x="41" y="195">the paired screen — donor prior</text>
+
+  <rect class="box data" x="25" y="216" width="300" height="78"/>
+  <text class="t" x="41" y="242">Frozen priors</text>
+  <text class="s" x="41" y="264">GO · 10,681 terms, true-path closure</text>
+  <text class="s" x="41" y="283">STRING v12 · 16,213 nodes / 233k edges</text>
+
+  <rect class="box infra" x="25" y="306" width="300" height="62"/>
+  <text class="t" x="41" y="330" font-size="13.5">Input is already the target</text>
+  <text class="s" x="41" y="351">z-scored Δ vs non-targeting controls</text>
+
+  <!-- ============ column 2: models ============ -->
+  <rect class="box" x="345" y="34" width="300" height="344" fill="#FAFBFF" stroke="#3B3F8F" stroke-dasharray="5 4"/>
+  <text class="stage" x="361" y="54" font-size="13px" fill="#3B3F8F">MODEL REGISTRY</text>
+
+  <rect class="box model" x="361" y="64" width="268" height="72"/>
+  <rect x="556" y="72" width="66" height="17" rx="8.5" fill="#3B3F8F"/>
+  <text x="589" y="84.5" font-size="10.5px" font-weight="700" fill="#FFFFFF" text-anchor="middle">SHIPPED</text>
+  <text class="t" x="375" y="88">vcnext — paired screen</text>
+  <text class="s" x="375" y="109">kernel regression, donor rank 32</text>
+  <text class="tiny" x="375" y="127">+ per-gene dispersion reallocation</text>
+
+  <rect class="box model" x="361" y="146" width="268" height="60"/>
+  <text class="t" x="375" y="170">phase30 — panel geometry</text>
+  <text class="s" x="375" y="191">36 features: 32 SVD + 4 row stats</text>
+
+  <rect class="box model" x="361" y="216" width="268" height="70"/>
+  <text class="t" x="375" y="240">prior GNN — 2-layer GCN</text>
+  <text class="s" x="375" y="260">322 node features over STRING</text>
+  <text class="tiny" x="375" y="278">no expression input at all</text>
+
+  <rect class="box model" x="361" y="296" width="268" height="62"/>
+  <text class="t" x="375" y="320">Mandatory baselines</text>
+  <text class="s" x="375" y="341">Perturbation-Mean · Ridge-Linear</text>
+
+  <!-- ============ column 3: calibration ============ -->
+  <rect class="box cal" x="665" y="40" width="300" height="68"/>
+  <text class="t" x="681" y="64">Deviation gain</text>
+  <text class="s" x="681" y="85">amplitude only · gated on 5/5 seeds</text>
+  <text class="tiny" x="681" y="102">K562 g = 1.4 · RPE1 g = 1.3</text>
+
+  <rect class="box cal" x="665" y="126" width="300" height="68"/>
+  <text class="t" x="681" y="150">Calibrated per-gene σ</text>
+  <text class="s" x="681" y="171">ρ(σ, error) = 0.391 / 0.404</text>
+  <text class="tiny" x="681" y="188">drives Stage 2 acquisition</text>
+
+  <rect class="box cal" x="665" y="212" width="300" height="68"/>
+  <text class="t" x="681" y="236">Significance z-scale</text>
+  <text class="s" x="681" y="257">Benjamini-Hochberg at α = 0.05</text>
+  <text class="tiny" x="681" y="274">604 calls vs 607 observed (K562)</text>
+
+  <rect class="box" x="665" y="298" width="300" height="78" fill="#DCE3EC" stroke="#4A5F7A" stroke-width="1.6" rx="4"/>
+  <text class="t" x="681" y="321">cell-eval2 0.22.0 — native</text>
+  <text class="s" x="681" y="341">pds_cosine · pds_l1 · expr_mae · de_wilcoxon</text>
+  <text class="tiny" x="681" y="360">CPU only — GPU deps are optional extras</text>
+
+  <!-- ============ column 4: decide ============ -->
+  <rect class="box dec" x="985" y="40" width="300" height="104"/>
+  <text class="t" x="1001" y="66" fill="#3A2704">Biologist triage dashboard</text>
+  <text class="s" x="1001" y="88">React + Vite + FastAPI</text>
+  <text class="s" x="1001" y="107">ranked DEGs with confidence</text>
+  <text class="tiny" x="1001" y="127">live oracle swap · K562 to RPE1</text>
+
+  <rect class="box dec" x="985" y="180" width="300" height="104"/>
+  <text class="t" x="1001" y="206" fill="#3A2704">Acquisition loop</text>
+  <text class="s" x="1001" y="228">20 genes × 10 rounds = 200 budget</text>
+  <text class="s" x="1001" y="247">9 policies, 5 mandated random seeds</text>
+  <text class="tiny" x="1001" y="267">scored vs Uniform Random on ALC-AUC</text>
+
+  <!-- ============ edges ============ -->
+  <path class="edge" d="M325 79  L353 92"  marker-end="url(#a)"/>
+  <path class="edge" d="M325 167 L353 106" marker-end="url(#a)"/>
+  <path class="edge" d="M325 255 L353 251" marker-end="url(#a)"/>
+  <path class="edge" d="M645 100 L657 72"  marker-end="url(#a)"/>
+  <path class="edge" d="M815 108 L815 122" marker-end="url(#a)"/>
+  <path class="edge" d="M815 194 L815 208" marker-end="url(#a)"/>
+  <path class="edge" d="M815 280 L815 294" marker-end="url(#a)"/>
+  <path class="edge" d="M965 337 L977 337 Q989 337 989 325 L989 240 L981 240" marker-end="url(#a)"/>
+  <path class="edge" d="M1135 180 L1135 152" marker-end="url(#a)"/>
+
+  <!-- the loop: the point of the diagram -->
+  <path class="loop" d="M1135 284 L1135 442 Q1135 457 1120 457 L510 457 Q495 457 495 442 L495 390" marker-end="url(#aAmb)"/>
+  <rect x="690" y="445" width="250" height="24" rx="4" fill="#FFFFFF" stroke="#9A6B16" stroke-width="1.4"/>
+  <text x="815" y="462" font-size="13px" font-weight="700" fill="#9A6B16" text-anchor="middle">reveal 20 labels  →  refit</text>
+
+  <!-- leakage guard, annotating the data -> model edge -->
+  <path class="edge" d="M240 497 L240 380 L353 330" stroke-dasharray="4 4" stroke-width="1.6" marker-end="url(#a)"/>
+  <rect x="25" y="505" width="420" height="56" rx="4" fill="#F4F5F7" stroke="#8A939D" stroke-width="1.4"/>
+  <path d="M46 528 a8 8 0 0 1 16 0 v5 h-3.5 v-5 a4.5 4.5 0 0 0 -9 0 v5 H46 z" fill="#5A646E"/>
+  <rect x="45" y="532" width="18" height="13" rx="2" fill="#5A646E"/>
+  <text class="t" x="76" y="528" font-size="13px">Leakage guard</text>
+  <text class="s" x="76" y="548" font-size="12px">train_idx only · final_idx blocked at query time</text>
+
+  <rect x="475" y="505" width="810" height="56" rx="4" fill="#F4F5F7" stroke="#8A939D" stroke-width="1.4"/>
+  <text class="t" x="493" y="528" font-size="13px">Selection discipline</text>
+  <text class="s" x="493" y="548" font-size="12px">train fits weights · val selects gain, stopping epoch and blend weight · dev reported once · final never read</text>
+</svg>
