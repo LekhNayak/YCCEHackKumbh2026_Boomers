@@ -9,10 +9,11 @@ Template followed: `JalSetu_BOOMERS_HackKumbh-1.pptx` — same 7 slides, same la
 fonts, colours, chip and card shapes, same section headings. The original file is never
 modified.
 
-> **Open item — read this before the deck is final.** Slide 6 leads on wet-lab cost. I have
-> *not* put a rupee or dollar figure per Perturb-seq experiment on it, because I have no
-> citable source for one. The hero stat is the library-fraction framing instead, which is
-> derived from our own data. Supply a costing source and I will add the figure.
+> **Costing source — resolved.** Slide 6 leads on wet-lab cost and now carries a dollar
+> figure, because one is published: **$30 per perturbation**, the lower-bound estimate in
+> Huang et al. 2023 (bioRxiv `10.1101/2023.12.12.571389`), already used by the dashboard in
+> `frontend/src/state/costAssumptions.ts`. It is labelled a lower bound on the slide, and
+> the dashboard lets a lab substitute its own quote.
 
 ---
 
@@ -226,18 +227,21 @@ Question line: **"What changes, and for whom?"**
 
 | Who | Today | With VCNext |
 |---|---|---|
-| **Wet lab** | A fixed budget of 200 knockdowns is spent on an unranked library of 2,057 candidates | All 2,057 ranked before one well is pipetted; the acquisition order is scored against the mandated 5-seed random baseline, not assumed to beat it |
+| **Wet lab** | A $6,000 budget of 200 knockdowns spent on an unranked library of 2,057 candidates — a full screen would cost $61,710 | All 2,057 ranked before one well is pipetted; the acquisition order is scored against the mandated 5-seed random baseline, not assumed to beat it |
 | **Computational biologist** | Mean-prediction scores a respectable MSE while telling no knockdown from another | **0.80 / 0.69 PDS** against the baseline's 0.500, with the collapse trap measured at 52.9% rather than hand-waved |
 | **Biologist triage** | 8,563 numbers per target and no way to know which to believe | Ranked differentially-expressed genes with calibrated confidence — ρ(σ, error) **0.391 / 0.404**, nearly double the next model's 0.209 / 0.295 |
 | **Reviewer / judge** | "Trust the model" | Every claim carries a gate, a seed, and a published negative — including the ones that cost us a result |
 
 ### Hero stat
 
-> **200 of 2,057**
-> The wet-lab budget is **9.7%** of the library. We rank all of it first.
+> **$61,710**
+> what a full K562 essential screen costs at the published lower bound.
+> The budget buys **$6,000** of it — **9.7%**. We rank all 2,057 targets first.
 
-*Derived from the handbook's 200-query Stage 2 budget and our 2,057 K562 targets. No
-external cost source is claimed.*
+*2,057 targets × $30/perturbation, the lower-bound estimate in Huang et al. 2023
+(bioRxiv `10.1101/2023.12.12.571389`); 200-query budget from the handbook's Stage 2 spec.
+A lower bound, labelled as such — the dashboard lets a lab enter its own rate
+(`frontend/src/state/costAssumptions.ts`). RPE1 at the same rate: $71,790.*
 
 ### `HOW WE'LL MEASURE IT` (5 chips)
 
@@ -249,7 +253,7 @@ external cost source is claimed.*
 | Area | Copy |
 |---|---|
 | **Scientific** | A target that was never screened gets a real predicted profile instead of the library average — including the 189 / 286 off-panel targets that no other model here can represent at all. |
-| **Economic** | The budget buys information, not coverage. Rank first, pipette second; the acquisition order is validated against random rather than presumed better than it. |
+| **Economic** | The budget buys information, not coverage. At $30 a perturbation a full K562 screen is $61,710; the 200-query budget is $6,000 of it. Rank first, pipette second — and the acquisition order is validated against random rather than presumed better than it. |
 | **Methodological** | Three ablation arms separate *what the graph is worth* from *what the annotation is worth* — the control most published GNN work on this task omits. |
 | **Open science** | Negatives are published alongside positives: the magnitude head, the bilinear model, per-target gain, and Stage 2 for `vcnext` are all recorded as the failures they were. |
 
@@ -259,11 +263,11 @@ external cost source is claimed.*
 |---|---|
 | **2,057** | CRISPRi targets |
 | **8,563** | readout genes |
-| **200** | wet-lab query budget |
+| **200** | wet-lab query budget · $6,000 |
 | **17.6 M** | predicted expression values per cell line |
 
 Caption: *targets × readout genes. Every one carries a calibrated σ and a BH-adjusted
-significance call.*
+significance call — for 9.7% of the cost of running the library.*
 
 ---
 
@@ -300,6 +304,7 @@ significance call.*
 - **Data:** Replogle et al. (2022), genome-scale Perturb-seq — `K562_essential_normalized_bulk_01.h5ad`, `rpe1_normalized_bulk_01.h5ad`
 - **Evaluation:** `ArcInstitute/cell-eval2` 0.22.0 (`pds_cosine`, `pds_l1`, `expr_mae`, `de_wilcoxon_*`)
 - **Frozen priors:** Gene Ontology (`goa_human.gaf`, `go-basic.obo`) · STRING v12 (9606)
+- **Costing:** Huang et al. 2023, bioRxiv `10.1101/2023.12.12.571389` — $30/perturbation lower bound
 - **Prior art, acknowledged:** Luan, Chen, Yu & Yang, bioRxiv `10.64898/2026.10.20.760514v1` (Oct 2026) — cross-background same-target transfer. Our contribution is the calibration, not the transfer.
 
 ---
