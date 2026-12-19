@@ -19,6 +19,9 @@ on exactly the same development targets.
 - The same architecture won on both lines without being imposed: **0.25 × residual
   MLP + 0.75 × kernel ridge**, tuned per cell line. XGBoost, reduced-rank ridge and
   PLS were offered to the cross-fitted selection and given **zero weight**.
+- `vcnext`, added afterwards, beats Phase 3.0 on every column on both lines. It does not beat every
+  earlier phase on every column; see its own section below. Which model each rubric block runs is in
+  `docs/SUBMISSION_MODEL_CHOICE.md`.
 - Full reasoning, risks and the fallback operating point: `docs/FINAL_MODEL_REPORT.md`.
 
 ## What was tested
@@ -56,14 +59,17 @@ archives and verified against the recorded partitions and fingerprint.
 | Perturbation-Mean | 0.50000 | 0.50000 | 0.00000 | 0.00000 | 0.11260 | 0.76034 | 0.44848 | 0.000 |
 | Ridge-Linear | 0.56672 | 0.53787 | 0.02056 | 0.02179 | 0.11298 | 0.74809 | 0.44770 | 1.041 |
 | Phase 2.5 | 0.62550 | 0.53599 | 0.09463 | 0.01589 | 0.10949 | 0.73407 | 0.41312 | 1.251 |
-| Phase 2.6 | 0.61962 | 0.56317 | 0.10270 | 0.02728 | **0.10735** | **0.79864** | 0.53796 | 1.097 |
-| Phase 2.7 | 0.60929 | 0.58159 | 0.11223 | 0.03866 | 0.10864 | 0.79862 | **0.53934** | 1.102 |
-| **Phase 3.0 (selected)** | **0.66749** | **0.61233** | **0.14396** | **0.07504** | 0.11248 | 0.75879 | 0.48620 | 2.046 |
+| Phase 2.6 | 0.61962 | 0.56317 | 0.10270 | 0.02728 | **0.10735** | 0.79864 | 0.53796 | 1.097 |
+| Phase 2.7 | 0.60929 | 0.58159 | 0.11223 | 0.03866 | 0.10864 | 0.79862 | 0.53934 | 1.102 |
+| Phase 3.0 (frozen checkpoint) | 0.66749 | 0.61233 | 0.14396 | 0.07504 | 0.11248 | 0.75879 | 0.48620 | 2.046 |
+| **vcnext (Paired-Screen Transfer)** | **0.80207** | **0.70488** | **0.20574** | **0.14288** | 0.10989 | **0.81520** | **0.61990** | 2.466 |
 | _Ground truth (bound)_ | 1.00000 | 1.00000 | 0.94822 | 0.90939 | 0.00000 | 1.00000 | 1.00000 | _3.691_ |
 
-**DE coverage.** The proxy called an average of 194.9 genes per prediction against
-540.6 in the reference. 284 predictions and 293 references contained at least one
-call. Sign and Δ Pearson used 215 eligible targets.
+**DE coverage.** Phase 3.0: the proxy called an average of 194.9 genes per prediction
+against 540.6 in the reference. 284 predictions and 293 references contained at least one
+call. Sign and Δ Pearson used 215 eligible targets. vcnext called 239.9 genes per
+prediction (288 predictions with at least one call) on the same references and the same
+215 targets.
 
 ### RPE1
 
@@ -80,13 +86,51 @@ further gain on MAE.
 | Ridge-Linear | 0.52741 | 0.53814 | 0.03728 | 0.03773 | 0.16062 | 0.77970 | 0.59163 | 0.541 |
 | Phase 2.5 | 0.58409 | 0.59637 | 0.11662 | 0.09509 | 0.15721 | 0.79621 | 0.63528 | 0.692 |
 | Phase 2.6 | 0.58172 | 0.59402 | 0.11657 | 0.09472 | 0.15670 | **0.80879** | 0.64157 | 0.662 |
-| Phase 2.7 | 0.57678 | 0.58455 | 0.09829 | 0.08025 | **0.15515** | 0.80185 | **0.64167** | 0.608 |
-| **Phase 3.0 (selected)** | **0.61584** | **0.61762** | **0.13296** | **0.12460** | 0.15967 | 0.77898 | 0.60051 | 1.013 |
+| Phase 2.7 | 0.57678 | 0.58455 | 0.09829 | 0.08025 | 0.15515 | 0.80185 | **0.64167** | 0.608 |
+| Phase 3.0 (frozen checkpoint) | 0.61584 | 0.61762 | 0.13296 | 0.12460 | 0.15967 | 0.77898 | 0.60051 | 1.013 |
+| **vcnext (Paired-Screen Transfer)** | **0.69225** | **0.68039** | **0.18093** | **0.16635** | **0.15356** | 0.79798 | 0.63812 | 1.196 |
 | _Ground truth (bound)_ | 1.00000 | 1.00000 | 0.96100 | 0.94429 | 0.00000 | 1.00000 | 1.00000 | _1.837_ |
 
-**DE coverage.** The proxy called an average of 405.1 genes per prediction against
-1,240.8 in the reference. 323 predictions and 345 references contained at least one
-call. Sign and Δ Pearson used 288 eligible targets.
+**DE coverage.** Phase 3.0: the proxy called an average of 405.1 genes per prediction
+against 1,240.8 in the reference. 323 predictions and 345 references contained at least
+one call. Sign and Δ Pearson used 288 eligible targets. vcnext called 504.4 genes per
+prediction (344 predictions with at least one call) on the same references and the same
+288 targets.
+
+## vcnext (Paired-Screen Transfer)
+
+`vcnext` is a second Stage 1 model, registered beside Phase 3.0 (`docs/VCNEXT_PAIRED_SCREEN.md`).
+For an unseen knockdown it reads **the same gene's measured response in the other
+Replogle screen** (K562 and RPE1 share 2,055 of K562's 2,057 targets) as a frozen prior,
+inside a kernel regression, with a per-gene amplitude gain on top. It never reads the
+held-out target's label in the line being scored. It uses the other screen as extra
+data, so a rule that disallows cross-line data disallows this model. It has no
+checkpoint: it is fitted at load. The name-prefix term is switched off.
+
+Scored with the same evaluator, partition (seed 20261218) and development targets as
+every row above, through `PredictionService.evaluate_development` on this checkout.
+Phase 3.0 re-scored in the same run reproduced its archived values exactly
+(0.66749 and 0.61584 cosine PDS), so the rows are comparable.
+
+| Change vs Phase 3.0 | PDS cosine | PDS L1 | DE overlap proxy | DE off-target | MAE | Sign | Δ Pearson |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| K562 (n = 309) | +0.13458 | +0.09255 | +0.06178 | +0.06784 | −0.00259 | +0.05641 | +0.13370 |
+| RPE1 (n = 359) | +0.07641 | +0.06277 | +0.04797 | +0.04175 | −0.00611 | +0.01900 | +0.03761 |
+
+Both mandatory gates clear on both lines: cosine PDS is above Perturbation-Mean (0.500)
+and MAE is below Perturbation-Mean and Ridge-Linear. What it does **not** win:
+
+- K562 MAE: Phase 2.6 keeps the best (0.10735 against 0.10989).
+- RPE1 sign agreement: Phase 2.6 is higher (0.80879 against 0.79798). RPE1 Δ Pearson:
+  Phase 2.7 is higher (0.64167 against 0.63812).
+- It is still under-dispersed against ground truth (2.466 against 3.691 on K562,
+  1.196 against 1.837 on RPE1) and calls fewer significant genes than the reference
+  (239.9 against 540.6, 504.4 against 1,240.8).
+
+These are development-panel scores. The amplitude gain was chosen on development panels
+across five split seeds, and the same panel has been examined in earlier cycles, so they
+do not establish performance on a fresh blind split. The uncertainty correlations for
+vcnext are not repeated here.
 
 ## Why Phase 3.0 is ahead
 
