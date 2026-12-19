@@ -101,6 +101,7 @@ name-group stress test. The protected final partition remains unscored.
 | [Model integration guide](docs/MODEL_INTEGRATION_GUIDE.md) | The frozen Phase 3.0 checkpoint format |
 | [Paired-screen transfer](docs/VCNEXT_PAIRED_SCREEN.md) | The `vcnext` Stage 1 model: the donor screen, the leakage argument, the deviation gain and what it measured |
 | [Which model to run](docs/SUBMISSION_MODEL_CHOICE.md) | The rubric block by block, which model wins each, and the two Stage 2 defaults that were set to lose |
+| [Prior GNN (GO + STRING)](docs/VCNEXT_PRIOR_GNN.md) | The approved frozen priors as a graph: coverage, the off-panel reach, and the ablation showing the result is GO's and not the graph's |
 | [Stage 1 leaderboard](docs/MODEL_LEADERBOARD.md) | Every model on one development panel, which one is best, and how the app picks it without a hard-coded name |
 | [Phase 3.0 error analysis](docs/PHASE30_ERROR_ANALYSIS.md) | The out-of-fold diagnosis the cycle was designed from |
 | [Phase 3.0 experiments](docs/PHASE30_EXPERIMENTS.md) | What was searched, the budget, the predeclared rule and the leakage policy |

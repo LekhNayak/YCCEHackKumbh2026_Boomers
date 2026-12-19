@@ -1,0 +1,207 @@
+{
+  "built_at": "2026-12-19T07:51:18",
+  "cache": {
+    "key_changes_with_params": true,
+    "roundtrip_identical": true
+  },
+  "elapsed_s": 48.1,
+  "go_evidence": {
+    "with_iea_direct": {
+      "annotations": 168639,
+      "genes_annotated": 14414,
+      "median_terms_per_gene": 7.0,
+      "terms": 6997,
+      "unresolved_symbols": 20364
+    },
+    "with_iea_propagated": {
+      "annotations": 472711,
+      "genes_annotated": 14154,
+      "median_terms_per_gene": 19.0,
+      "terms": 10681,
+      "unresolved_symbols": 20364
+    },
+    "without_iea_direct": {
+      "annotations": 135330,
+      "genes_annotated": 14274,
+      "median_terms_per_gene": 6.0,
+      "terms": 6007,
+      "unresolved_symbols": 3931
+    },
+    "without_iea_propagated": {
+      "annotations": 433285,
+      "genes_annotated": 14033,
+      "median_terms_per_gene": 18.0,
+      "terms": 9885,
+      "unresolved_symbols": 3931
+    }
+  },
+  "graph": {
+    "component_sizes_top10": [
+      14724,
+      4,
+      4,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "degree": {
+      "p0": 0.0,
+      "p100": 766.0,
+      "p25": 3.0,
+      "p50": 13.0,
+      "p75": 34.0,
+      "p90": 72.0,
+      "p99": 240.0
+    },
+    "degree_mean": 28.786,
+    "embedding_dim": 64,
+    "genes_without_go": 2059,
+    "go_annotations_by_aspect": {
+      "C": 60976,
+      "F": 70548,
+      "P": 341121
+    },
+    "go_term_sizes": {
+      "p0": 5.0,
+      "p100": 500.0,
+      "p25": 8.0,
+      "p50": 16.0,
+      "p75": 42.0,
+      "p90": 115.0,
+      "p99": 396.4
+    },
+    "go_terms_by_aspect": {
+      "C": 1146,
+      "F": 1947,
+      "P": 7581
+    },
+    "go_terms_per_gene": {
+      "p0": 0.0,
+      "p100": 606.0,
+      "p25": 7.0,
+      "p50": 19.0,
+      "p75": 37.0,
+      "p90": 67.0,
+      "p99": 175.88
+    },
+    "isolated_nodes": 1368,
+    "largest_component": 14724,
+    "largest_component_pct": 90.82,
+    "n_components": 1424,
+    "n_edges_undirected": 233357,
+    "n_go_annotations": 472711,
+    "n_go_terms_kept": 10681,
+    "n_go_terms_seen": 20684,
+    "n_nodes": 16213,
+    "n_symbols_unresolved": 20364,
+    "singleton_components": 1368,
+    "weighted_degree": {
+      "p0": 0.0,
+      "p100": 653.746,
+      "p25": 2.868,
+      "p50": 10.917,
+      "p75": 29.428,
+      "p90": 61.6474,
+      "p99": 211.955
+    }
+  },
+  "lines": {
+    "K562": {
+      "n_panel_genes": 8563,
+      "n_targets": 2057,
+      "off_panel_reached_by_edge": 147,
+      "off_panel_reached_pct": 77.78,
+      "off_panel_targets": 189,
+      "off_panel_with_go": 144,
+      "panel_genes_in_graph": 8563,
+      "panel_genes_in_graph_pct": 100.0,
+      "target_degree": {
+        "p0": 0.0,
+        "p100": 589.0,
+        "p25": 19.0,
+        "p50": 45.0,
+        "p75": 100.0,
+        "p90": 174.4,
+        "p99": 352.84
+      },
+      "target_go_terms": {
+        "p0": 0.0,
+        "p100": 308.0,
+        "p25": 13.0,
+        "p50": 22.0,
+        "p75": 39.0,
+        "p90": 65.0,
+        "p99": 146.44
+      },
+      "targets_in_graph": 2057,
+      "targets_in_graph_pct": 100.0,
+      "targets_isolated_in_graph": 66,
+      "targets_with_both": 1920,
+      "targets_with_both_pct": 93.34,
+      "targets_with_edge": 1991,
+      "targets_with_edge_pct": 96.79,
+      "targets_with_go": 1958,
+      "targets_with_go_pct": 95.19,
+      "targets_with_neither": 28
+    },
+    "RPE1": {
+      "n_panel_genes": 8747,
+      "n_targets": 2393,
+      "off_panel_reached_by_edge": 238,
+      "off_panel_reached_pct": 83.22,
+      "off_panel_targets": 286,
+      "off_panel_with_go": 235,
+      "panel_genes_in_graph": 8747,
+      "panel_genes_in_graph_pct": 100.0,
+      "target_degree": {
+        "p0": 0.0,
+        "p100": 589.0,
+        "p25": 16.0,
+        "p50": 42.0,
+        "p75": 96.0,
+        "p90": 164.8,
+        "p99": 339.16
+      },
+      "target_go_terms": {
+        "p0": 0.0,
+        "p100": 308.0,
+        "p25": 13.0,
+        "p50": 22.0,
+        "p75": 39.0,
+        "p90": 65.0,
+        "p99": 150.08
+      },
+      "targets_in_graph": 2393,
+      "targets_in_graph_pct": 100.0,
+      "targets_isolated_in_graph": 94,
+      "targets_with_both": 2214,
+      "targets_with_both_pct": 92.52,
+      "targets_with_edge": 2299,
+      "targets_with_edge_pct": 96.07,
+      "targets_with_go": 2272,
+      "targets_with_go_pct": 94.94,
+      "targets_with_neither": 36
+    }
+  },
+  "params": {
+    "embedding_dim": 64,
+    "exclude_iea": false,
+    "include_neighbours": true,
+    "max_term": 500,
+    "min_score": 700,
+    "min_term": 5,
+    "n_seed": 10268,
+    "propagate": true,
+    "seed_sha": "8a5702dd9cbedd23"
+  },
+  "sources": {
+    "aliases": "9606.protein.aliases.v12.0.txt.gz",
+    "gaf": "goa_human.gaf.gz",
+    "links": "9606.protein.links.v12.0.txt.gz",
+    "obo": "go-basic.obo"
+  }
+}

@@ -114,3 +114,46 @@ curl -s -X POST localhost:8000/api/prediction/evaluate -H 'X-Session: leaderboar
 The `scores.full` block is the `vcnext` row; `scores.mean` and `scores.ridge` are recomputed
 in the same call and should match the baseline rows above, which is the cross-check that the
 two sources are on the same partition.
+
+---
+
+## The prior GNN — scored, and deliberately not in the tables above
+
+`outputs/vcnext/scripts/29_gnn.py` adds a model built only on the handbook's approved frozen
+priors: GO annotations and the STRING interaction graph, with **no expression input of any
+kind**. It is kept out of the tables above because it is not a shipped model and does not
+compete for the dashboard's `recommended_model` — see
+[the prior GNN](VCNEXT_PRIOR_GNN.md) for the full argument. Same split seed (`20261218`),
+same evaluator, same development partition, so the baseline rows are the ones already in the
+tables above and agree to the digit.
+
+| | PDS (cos) ↑ | PDS (L1) ↑ | MAE ↓ | Direction ↑ | Δ Pearson ↑ | Dispersion |
+|---|---|---|---|---|---|---|
+| **K562** | | | | | | |
+| Perturbation-Mean | 0.500 | 0.500 | 0.1126 | 0.760 | 0.448 | 0.00 |
+| Ridge-Linear | 0.567 | 0.538 | 0.1130 | 0.748 | 0.448 | 1.04 |
+| gnn (GO + STRING) | **0.758** | **0.577** | **0.108** | 0.759 | 0.501 | 2.38 |
+| mlp (GO alone, zero hops) | 0.706 | 0.579 | 0.109 | 0.771 | 0.506 | 2.23 |
+| gnn_nogo (graph alone) | 0.582 | 0.552 | 0.109 | 0.793 | 0.517 | 1.05 |
+| vcnext (shipped) | 0.802 | 0.705 | 0.110 | 0.815 | 0.621 | 2.47 |
+| **RPE1** | | | | | | |
+| Perturbation-Mean | 0.500 | 0.500 | 0.1612 | 0.796 | 0.607 | 0.00 |
+| Ridge-Linear | 0.527 | 0.538 | 0.1606 | 0.780 | 0.592 | 0.54 |
+| gnn (GO + STRING) | **0.645** | **0.596** | **0.155** | 0.777 | 0.570 | 0.97 |
+| mlp (GO alone, zero hops) | 0.636 | 0.599 | 0.160 | 0.767 | 0.568 | 1.22 |
+| gnn_nogo (graph alone) | 0.531 | 0.533 | 0.157 | 0.802 | 0.617 | 0.45 |
+| vcnext (shipped) | 0.692 | 0.680 | 0.154 | 0.798 | 0.638 | 1.20 |
+
+Two things to read off this table:
+
+1. **The GNN clears both mandatory baselines on both lines** on PDS-cosine, PDS-L1 and MAE,
+   using no measured expression at all. The donor-free control elsewhere in this project
+   reached 0.577 PDS-L1 *with* expression; this reaches 0.577 / 0.596 without it.
+2. **The graph itself is nearly redundant.** `gnn − mlp` is −0.0013 (K562) and −0.0029
+   (RPE1) on PDS-L1 — the zero-hop control matches it. Message passing helps only
+   PDS-cosine (+0.051 / +0.009), and the two arms' errors correlate 0.967 / 0.921. The
+   result is carried by GO annotations, not by the graph, and is presented that way.
+
+`DES overlap` and `Calls` are absent because this model has no fitted significance z-scale;
+those two columns are only meaningful for a model that has been through
+`fit_z_scale`, and the GNN has not, since it is not shipped.
